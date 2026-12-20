@@ -1,0 +1,2193 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
+    <title>Sourabh Mazumdar — Sculptor & Artist</title>
+    <link rel="icon" type="image/png" href="logo.svg">
+
+    <!-- Google Fonts: Inter & Material Symbols Outlined -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,300..500,0..1,-50..200" rel="stylesheet">
+
+    <!-- Tailwind CSS & EmailJS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script type="text/javascript" src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script>
+
+    <!-- Prevent Light/Dark Flash on Reload -->
+    <script>
+        (function() {
+            const savedTheme = localStorage.getItem('theme') || 'dark';
+            if (savedTheme === 'dark') {
+                document.documentElement.classList.add('dark');
+                document.documentElement.classList.remove('light');
+            } else {
+                document.documentElement.classList.add('light');
+                document.documentElement.classList.remove('dark');
+            }
+        })();
+    </script>
+
+    <!-- Tailwind M3 Monochrome Theme Configuration -->
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', '-apple-system', 'BlinkMacSystemFont', 'sans-serif'],
+                        mono: ['ui-monospace', 'SFMono-Regular', 'Menlo', 'Monaco', 'Consolas', 'monospace'],
+                    },
+                    colors: {
+                        m3: {
+                            bg: 'var(--md-bg)',
+                            surface: 'var(--md-surface)',
+                            low: 'var(--md-surface-low)',
+                            container: 'var(--md-surface-container)',
+                            high: 'var(--md-surface-high)',
+                            on: 'var(--md-on-surface)',
+                            variant: 'var(--md-on-surface-variant)',
+                            outline: 'var(--md-outline-variant)',
+                            primary: 'var(--md-primary)',
+                            onPrimary: 'var(--md-on-primary)',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        /* Strictly Monochrome Matte Material You Surface Hierarchy */
+        :root, .light {
+            --md-bg: #F5F5F5;
+            --md-surface: #FFFFFF;
+            --md-surface-low: #F0F0F0;
+            --md-surface-container: #EBEBEB;
+            --md-surface-high: #E2E2E2;
+            --md-on-surface: #171717;
+            --md-on-surface-variant: #5C5C5C;
+            --md-outline-variant: #E0E0E0;
+            --md-primary: #171717;
+            --md-on-primary: #FFFFFF;
+        }
+
+        .dark {
+            --md-bg: #141414;
+            --md-surface: #1E1E1E;
+            --md-surface-low: #191919;
+            --md-surface-container: #2A2A2A;
+            --md-surface-high: #333333;
+            --md-on-surface: #F2F2F2;
+            --md-on-surface-variant: #A0A0A0;
+            --md-outline-variant: #2E2E2E;
+            --md-primary: #E8E8E8;
+            --md-on-primary: #141414;
+        }
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", sans-serif;
+            background-color: var(--md-bg);
+            color: var(--md-on-surface);
+            letter-spacing: -0.015em;
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
+        }
+
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 350, 'GRAD' 0, 'opsz' 24;
+            vertical-align: middle;
+            line-height: 1;
+            user-select: none;
+        }
+
+        /* Animations */
+        @keyframes m3FadeSlide {
+            0% { opacity: 0; transform: translateY(10px); }
+            100% { opacity: 1; transform: translateY(0); }
+        }
+
+        @keyframes m3ModalPop {
+            0% { opacity: 0; transform: scale(0.97) translateY(8px); }
+            100% { opacity: 1; transform: scale(1) translateY(0); }
+        }
+
+        .view-section {
+            transition: opacity 0.25s ease, transform 0.25s ease;
+        }
+        .hidden-view { display: none !important; opacity: 0; }
+        .visible-view { display: block !important; animation: m3FadeSlide 0.35s cubic-bezier(0.2, 0, 0, 1) forwards; }
+
+        .modal-animated {
+            animation: m3ModalPop 0.22s cubic-bezier(0.2, 0, 0, 1) forwards;
+        }
+
+        /* Flat Matte M3 Cards */
+        .m3-card {
+            background-color: var(--md-surface);
+            border: 1px solid var(--md-outline-variant);
+            border-radius: 24px;
+            transition: border-color 0.2s ease, background-color 0.2s ease, transform 0.2s ease;
+        }
+        .m3-card-interactive:hover {
+            border-color: var(--md-on-surface-variant);
+            transform: translateY(-2px);
+        }
+
+        /* M3 Active Nav Pill */
+        .nav-btn {
+            color: var(--md-on-surface-variant);
+            border-radius: 9999px;
+            transition: background-color 0.2s ease, color 0.2s ease;
+        }
+        .nav-btn:hover {
+            background-color: var(--md-surface-container);
+            color: var(--md-on-surface);
+        }
+        .nav-btn-active {
+            background-color: var(--md-primary) !important;
+            color: var(--md-on-primary) !important;
+            font-weight: 500;
+        }
+        .nav-btn-active .material-symbols-outlined {
+            font-variation-settings: 'FILL' 1, 'wght' 400, 'GRAD' 0, 'opsz' 20;
+        }
+
+        /* Top-Left Logo Inversion (dark ink on light, crisp white on dark) */
+        .logo-mark {
+            transition: filter 0.2s ease, opacity 0.2s ease;
+        }
+        .dark .logo-mark {
+            filter: invert(1) brightness(1.1);
+        }
+        .admin-active-dot .logo-mark {
+            filter: none;
+        }
+        .dark .admin-active-dot .logo-mark {
+            filter: none;
+        }
+
+        /* Circular Hold Progress Ring Overlay */
+        #admin-hold-ring {
+            position: absolute;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            transform: rotate(-90deg);
+            pointer-events: none;
+            opacity: 0;
+            transition: opacity 0.18s ease;
+        }
+        #admin-login-dot.is-holding #admin-hold-ring {
+            opacity: 1;
+        }
+        #admin-hold-ring-circle {
+            stroke: var(--md-primary);
+            stroke-linecap: round;
+            transition: stroke-dashoffset 0.04s linear;
+        }
+
+        /* M3 Switch */
+        .toggle-checkbox:checked {
+            right: 0;
+            border-color: var(--md-primary);
+        }
+        .toggle-checkbox:checked + .toggle-label {
+            background-color: var(--md-primary);
+        }
+
+        /* Scrollbars */
+        ::-webkit-scrollbar { width: 5px; height: 5px; }
+        ::-webkit-scrollbar-track { background: transparent; }
+        ::-webkit-scrollbar-thumb { background: var(--md-outline-variant); border-radius: 9999px; }
+        .no-scrollbar::-webkit-scrollbar { display: none; }
+        .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+    </style>
+</head>
+<body class="bg-m3-bg text-m3-on font-sans min-h-screen transition-colors duration-200 selection:bg-m3-primary selection:text-m3-onPrimary">
+
+    <!-- Matte Tonal Material You Header Bar -->
+    <header class="fixed top-0 left-0 right-0 z-40 px-3 sm:px-6 pt-3">
+        <div class="max-w-7xl mx-auto bg-m3-surface border border-m3-outline rounded-[24px] sm:rounded-full px-4 sm:px-5 py-2.5 flex flex-col sm:flex-row justify-between items-center gap-2.5 sm:gap-4">
+            <!-- Brand & Mobile Utilities -->
+            <div class="w-full sm:w-auto flex justify-between items-center">
+                <div class="flex items-center gap-3">
+                    <!-- Top-Left Logo Button (Home on click, Admin when signed in, 10s Space+Hold for Auth) -->
+                    <button id="admin-login-dot" type="button" title="Home / Admin Access" class="relative w-10 h-10 rounded-full flex items-center justify-center bg-m3-container hover:bg-m3-high border border-m3-outline active:scale-95 transition-all cursor-pointer focus:outline-none overflow-visible p-2 shrink-0">
+                        <img id="logo-svg" src="logo.svg" alt="Sourabh Mazumdar" class="logo-mark w-full h-full object-contain relative z-10" />
+                        <svg id="admin-hold-ring" viewBox="0 0 40 40" aria-hidden="true">
+                            <circle cx="20" cy="20" r="18" fill="none" stroke="var(--md-outline-variant)" stroke-width="2" opacity="0.45" />
+                            <circle id="admin-hold-ring-circle" cx="20" cy="20" r="18" fill="none" stroke-width="2.5" stroke-dasharray="113.097" stroke-dashoffset="113.097" />
+                        </svg>
+                    </button>
+                    <span onclick="switchTab('home')" class="text-xs sm:text-sm font-semibold tracking-[0.1em] uppercase text-m3-on cursor-pointer select-none hover:opacity-80 transition-opacity">
+                        Sourabh Mazumdar
+                    </span>
+                </div>
+
+                <!-- Mobile View Badge & Theme Toggle -->
+                <div class="flex items-center gap-2 sm:hidden">
+                    <span id="mobile-current-tab" class="text-[10px] font-mono uppercase tracking-wider text-m3-variant bg-m3-container border border-m3-outline px-2.5 py-1 rounded-full">Home</span>
+                    <button onclick="toggleTheme()" aria-label="Toggle theme" class="w-9 h-9 rounded-full bg-m3-container border border-m3-outline text-m3-on flex items-center justify-center hover:bg-m3-high active:scale-95 transition-all cursor-pointer">
+                        <span class="material-symbols-outlined text-[18px] hidden dark:inline-block">light_mode</span>
+                        <span class="material-symbols-outlined text-[18px] inline-block dark:hidden">dark_mode</span>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Rounded Pill Navigation Bar -->
+            <nav class="w-full sm:w-auto flex items-center justify-between sm:justify-end gap-2">
+                <div class="flex items-center gap-1 overflow-x-auto no-scrollbar pb-0.5 sm:pb-0">
+                    <button id="nav-home-btn" onclick="switchTab('home')" class="nav-btn nav-btn-active flex items-center gap-1.5 shrink-0 px-3.5 py-2 text-xs tracking-wide cursor-pointer">
+                        <span class="material-symbols-outlined text-[17px]">home</span>
+                        <span>Home</span>
+                    </button>
+                    <button id="nav-bio-btn" onclick="switchTab('bio')" class="nav-btn flex items-center gap-1.5 shrink-0 px-3.5 py-2 text-xs tracking-wide cursor-pointer">
+                        <span class="material-symbols-outlined text-[17px]">person</span>
+                        <span>Bio</span>
+                    </button>
+                    <button id="nav-gallery-btn" onclick="switchTab('gallery')" class="nav-btn flex items-center gap-1.5 shrink-0 px-3.5 py-2 text-xs tracking-wide cursor-pointer">
+                        <span class="material-symbols-outlined text-[17px]">grid_view</span>
+                        <span>Gallery</span>
+                    </button>
+                    <button id="nav-timeline-btn" onclick="switchTab('timeline')" class="nav-btn flex items-center gap-1.5 shrink-0 px-3.5 py-2 text-xs tracking-wide cursor-pointer">
+                        <span class="material-symbols-outlined text-[17px]">workspace_premium</span>
+                        <span>History</span>
+                    </button>
+                    <button id="nav-contact-btn" onclick="switchTab('contact')" class="nav-btn flex items-center gap-1.5 shrink-0 px-3.5 py-2 text-xs tracking-wide cursor-pointer">
+                        <span class="material-symbols-outlined text-[17px]">mail</span>
+                        <span>Contact</span>
+                    </button>
+                    <button id="nav-admin-btn" onclick="switchTab('admin')" class="hidden nav-btn flex items-center gap-1.5 shrink-0 px-3.5 py-2 text-xs tracking-wide cursor-pointer">
+                        <span class="material-symbols-outlined text-[17px]">admin_panel_settings</span>
+                        <span>Admin</span>
+                    </button>
+                </div>
+
+                <!-- Desktop Circular Theme Toggle -->
+                <button onclick="toggleTheme()" aria-label="Toggle theme" title="Toggle Dark/Light Mode" class="hidden sm:flex w-9 h-9 rounded-full bg-m3-container border border-m3-outline text-m3-on items-center justify-center hover:bg-m3-high active:scale-95 transition-all cursor-pointer shrink-0 ml-1">
+                    <span class="material-symbols-outlined text-[18px] hidden dark:inline-block">light_mode</span>
+                    <span class="material-symbols-outlined text-[18px] inline-block dark:hidden">dark_mode</span>
+                </button>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Main Content Container -->
+    <main class="pt-32 sm:pt-32 pb-28 px-4 sm:px-8 max-w-7xl mx-auto w-full">
+
+        <!-- HOME VIEW -->
+        <section id="view-home" class="view-section visible-view space-y-8 max-w-4xl mx-auto">
+            <div class="border-b border-m3-outline pb-6">
+                <p class="text-[11px] font-mono uppercase tracking-[0.2em] text-m3-variant mb-1.5">Featured Exhibition</p>
+                <h2 class="text-2xl sm:text-4xl font-light text-m3-on tracking-tight">Current &amp; Upcoming Exhibit</h2>
+                <p class="text-m3-variant text-xs sm:text-sm mt-2">Featured exhibition poster, timeline, and location details.</p>
+            </div>
+
+            <div id="home-poster-container" class="space-y-6">
+                <div class="m3-card py-20 text-center text-m3-variant font-mono text-xs sm:text-sm">
+                    Loading exhibit information...
+                </div>
+            </div>
+        </section>
+
+        <!-- BIOGRAPHY VIEW -->
+        <section id="view-bio" class="view-section hidden-view space-y-10 sm:space-y-14 max-w-5xl mx-auto">
+            <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 border-b border-m3-outline pb-10">
+                <div class="space-y-4">
+                    <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full border border-m3-outline bg-m3-container text-m3-on text-xs tracking-wider uppercase font-medium">
+                        <span class="material-symbols-outlined text-[16px]">palette</span>
+                        <span>Sculptor &amp; Artist</span>
+                    </div>
+                    <h1 class="text-4xl sm:text-5xl md:text-6xl font-light tracking-tight text-m3-on leading-[1.08]">
+                        Sourabh Mazumdar
+                    </h1>
+                </div>
+
+                <div class="flex-shrink-0">
+                    <button onclick="switchTab('gallery')" class="w-full sm:w-auto px-7 py-3.5 rounded-full bg-m3-primary text-m3-onPrimary font-medium text-xs sm:text-sm tracking-wide group cursor-pointer shadow-md hover:opacity-90 active:scale-[0.98] transition-all flex items-center justify-center gap-2.5">
+                        <span>Enter Gallery</span>
+                        <span class="material-symbols-outlined text-[18px] transition-transform duration-300 group-hover:translate-x-1">arrow_forward</span>
+                    </button>
+                </div>
+            </div>
+
+            <div class="m3-card p-6 sm:p-10 md:p-12">
+                <div class="grid grid-cols-1 md:grid-cols-12 gap-8 md:gap-10 items-start">
+                    <div class="md:col-span-4 flex justify-center md:justify-start">
+                        <div class="w-40 h-40 sm:w-48 sm:h-48 md:w-full md:h-auto md:aspect-square rounded-[24px] overflow-hidden border border-m3-outline bg-m3-container shadow-md">
+                            <img src="pfp.jpeg" alt="Sourabh Mazumdar" onerror="this.onerror=null;this.src='https://placehold.co/400x400/1f1f1f/f2f2f2?text=SM';" class="w-full h-full object-cover object-top grayscale hover:grayscale-0 transition-all duration-500" />
+                        </div>
+                    </div>
+                    <div class="md:col-span-8 space-y-5 text-m3-on/90 font-normal leading-relaxed text-sm sm:text-base md:text-lg">
+                        <p>Born on 11 October in Allahabad, Uttar Pradesh, Sourabh Mazumdar is a sculptor whose artistic journey has been shaped by a sustained engagement with form, material and the expressive possibilities of sculpture.</p>
+                        <p>Mazumdar began his formal education in art at the Government College of Arts &amp; Crafts, Lucknow University, where he studied Fine Arts with a focus on Sculpture and Drawing from 1988 to 1993. He subsequently pursued postgraduate studies in sculpture at the College of Art, University of Delhi, completing his M.F.A. (Post Graduate Diploma) between 1998 and 2000.</p>
+                        <p>An important chapter in his artistic development came in 1997, when he was invited to Switzerland by the Margaret Arp Foundation, with sponsorship from Pro Helvetia, Switzerland, to deepen his understanding of marble sculpture.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- GALLERY VIEW -->
+        <section id="view-gallery" class="view-section hidden-view space-y-8 w-full">
+            <div class="flex flex-col lg:flex-row justify-between items-start lg:items-end gap-5 border-b border-m3-outline pb-6">
+                <div>
+                    <p class="text-[11px] font-mono uppercase tracking-[0.2em] text-m3-variant mb-1">Archive</p>
+                    <h2 class="text-2xl sm:text-4xl font-light text-m3-on tracking-tight">Collection</h2>
+                    <p class="text-m3-variant text-xs sm:text-sm mt-1">Paintings and Sculptures by Sourabh Mazumdar</p>
+                </div>
+
+                <div class="flex flex-wrap items-center gap-3 w-full lg:w-auto justify-between lg:justify-end">
+                    <!-- M3 Pill Search Bar -->
+                    <div class="relative flex-1 sm:flex-initial sm:w-72">
+                        <span class="material-symbols-outlined text-m3-variant absolute left-4 top-1/2 -translate-y-1/2 pointer-events-none text-[18px]">search</span>
+                        <input
+                            type="text"
+                            id="gallery-search-input"
+                            oninput="handleGallerySearch(this.value)"
+                            placeholder="Search title, medium, year..."
+                            class="w-full bg-m3-surface border border-m3-outline rounded-full pl-11 pr-10 py-2.5 text-xs text-m3-on placeholder-m3-variant focus:outline-none focus:border-m3-primary transition-colors"
+                        />
+                        <button
+                            type="button"
+                            id="clear-search-btn"
+                            onclick="clearGallerySearch()"
+                            class="hidden absolute right-3 top-1/2 -translate-y-1/2 text-m3-variant hover:text-m3-on cursor-pointer p-1 rounded-full hover:bg-m3-container transition-colors"
+                            title="Clear search"
+                        >
+                            <span class="material-symbols-outlined text-[16px]">close</span>
+                        </button>
+                    </div>
+
+                    <div class="flex items-center gap-2 text-xs font-mono shrink-0">
+                        <span class="text-m3-variant uppercase tracking-widest text-[10px] hidden sm:inline">Sort:</span>
+
+                        <!-- Custom M3 Floating Dropdown Menu -->
+                        <div class="relative" id="custom-sort-dropdown">
+                            <button type="button" onclick="toggleCustomSortMenu()" class="bg-m3-surface border border-m3-outline hover:bg-m3-container rounded-full px-4 py-2.5 text-m3-on focus:outline-none transition-colors cursor-pointer flex items-center gap-1.5">
+                                <span id="selected-sort-label">Year</span>
+                                <span class="material-symbols-outlined text-[16px] text-m3-variant">expand_more</span>
+                            </button>
+
+                            <div id="sort-menu-options" class="hidden absolute right-0 mt-2 w-40 bg-m3-surface border border-m3-outline rounded-2xl shadow-xl py-1.5 z-30">
+                                <button onclick="selectCustomSort('year', 'Year')" class="w-full text-left px-4 py-2.5 hover:bg-m3-container text-m3-on text-xs transition-colors cursor-pointer flex items-center justify-between">
+                                    <span>Year</span>
+                                </button>
+                                <button onclick="selectCustomSort('title', 'Name')" class="w-full text-left px-4 py-2.5 hover:bg-m3-container text-m3-on text-xs transition-colors cursor-pointer flex items-center justify-between">
+                                    <span>Name</span>
+                                </button>
+                                <button onclick="selectCustomSort('medium', 'Medium')" class="w-full text-left px-4 py-2.5 hover:bg-m3-container text-m3-on text-xs transition-colors cursor-pointer flex items-center justify-between">
+                                    <span>Medium</span>
+                                </button>
+                                <button onclick="selectCustomSort('price', 'Price')" class="w-full text-left px-4 py-2.5 hover:bg-m3-container text-m3-on text-xs transition-colors cursor-pointer flex items-center justify-between">
+                                    <span>Price</span>
+                                </button>
+                            </div>
+                        </div>
+
+                        <button id="sort-order-btn" onclick="toggleSortOrder()" class="px-4 py-2.5 bg-m3-surface border border-m3-outline hover:bg-m3-container rounded-full text-m3-on transition-colors flex items-center gap-1.5 cursor-pointer">
+                            <span id="sort-order-label">DESC</span>
+                            <span class="material-symbols-outlined text-[16px]">swap_vert</span>
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <div id="gallery-grouped-sections" class="space-y-12">
+                <div class="m3-card py-20 text-center text-m3-variant font-mono text-xs sm:text-sm">
+                    Loading collection items...
+                </div>
+            </div>
+        </section>
+
+        <!-- TIMELINE / HISTORY VIEW -->
+        <section id="view-timeline" class="view-section hidden-view space-y-10 max-w-5xl mx-auto">
+            <div class="border-b border-m3-outline pb-6">
+                <p class="text-[11px] font-mono uppercase tracking-[0.2em] text-m3-variant mb-1">Milestones</p>
+                <h2 class="text-2xl sm:text-4xl font-light text-m3-on tracking-tight">Curriculum Vitae &amp; History</h2>
+                <p class="text-m3-variant text-xs sm:text-sm mt-1">Exhibitions, international residencies, and artistic milestones.</p>
+            </div>
+
+            <div id="history-container" class="space-y-6 text-xs sm:text-sm">
+                <div class="m3-card p-10 text-center text-m3-variant font-mono text-xs">Loading history entries...</div>
+            </div>
+        </section>
+
+        <!-- CONTACT VIEW -->
+        <section id="view-contact" class="view-section hidden-view space-y-10 w-full max-w-5xl mx-auto">
+            <div class="border-b border-m3-outline pb-6">
+                <p class="text-[11px] font-mono uppercase tracking-[0.2em] text-m3-variant mb-1">Inquiries</p>
+                <h2 class="text-2xl sm:text-4xl font-light text-m3-on tracking-tight">Get in Touch</h2>
+                <p class="text-m3-variant text-xs sm:text-sm mt-1">Contact for enquiries, exhibition details, or collaborations.</p>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-3 gap-6 items-start">
+                <div class="m3-card p-6 sm:p-8 space-y-6 lg:col-span-1">
+                    <div class="space-y-1.5">
+                        <h3 class="text-[10px] font-mono uppercase tracking-widest text-m3-variant">Phone</h3>
+                        <p class="text-sm font-medium text-m3-on">8447505205</p>
+                    </div>
+
+                    <div class="border-t border-m3-outline pt-5 space-y-1.5">
+                        <h3 class="text-[10px] font-mono uppercase tracking-widest text-m3-variant">Email Addresses</h3>
+                        <p class="text-sm font-medium text-m3-on leading-relaxed break-all">Sourabh.111066@gmail.com<br>Sourabh.mzmdr@gmail.com</p>
+                    </div>
+
+                    <div class="border-t border-m3-outline pt-5 space-y-3">
+                        <h3 class="text-[10px] font-mono uppercase tracking-widest text-m3-variant">Social Networks</h3>
+                        <div id="contact-socials-list" class="flex flex-wrap gap-2.5">
+                            <span class="text-xs text-m3-variant font-mono">No socials added yet.</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="lg:col-span-2 m3-card p-6 sm:p-8">
+                    <form id="contact-form" class="space-y-4 font-mono text-xs">
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                            <div class="space-y-1.5">
+                                <label class="text-m3-variant block text-[10px] uppercase tracking-wider">Your Name *</label>
+                                <input type="text" id="contact-user-name" name="user_name" required placeholder="John Doe" class="w-full bg-m3-low border border-m3-outline rounded-2xl p-3.5 text-m3-on font-sans text-xs sm:text-sm focus:outline-none focus:border-m3-primary transition-colors" />
+                            </div>
+                            <div class="space-y-1.5">
+                                <label class="text-m3-variant block text-[10px] uppercase tracking-wider">Your Email *</label>
+                                <input type="email" id="contact-user-email" name="user_email" required placeholder="john@example.com" class="w-full bg-m3-low border border-m3-outline rounded-2xl p-3.5 text-m3-on font-sans text-xs sm:text-sm focus:outline-none focus:border-m3-primary transition-colors" />
+                            </div>
+                        </div>
+                        <div class="space-y-1.5">
+                            <label class="text-m3-variant block text-[10px] uppercase tracking-wider">Subject</label>
+                            <input type="text" id="contact-subject" name="subject" placeholder="Inquiry regarding artwork" class="w-full bg-m3-low border border-m3-outline rounded-2xl p-3.5 text-m3-on font-sans text-xs sm:text-sm focus:outline-none focus:border-m3-primary transition-colors" />
+                        </div>
+                        <div class="space-y-1.5">
+                            <label class="text-m3-variant block text-[10px] uppercase tracking-wider">Message *</label>
+                            <textarea id="contact-message" name="message" rows="5" required placeholder="Write your message here..." class="w-full bg-m3-low border border-m3-outline rounded-2xl p-3.5 text-m3-on font-sans text-xs sm:text-sm focus:outline-none focus:border-m3-primary transition-colors"></textarea>
+                        </div>
+                        <div id="contact-status" class="hidden p-3.5 rounded-2xl text-xs font-mono border border-m3-outline bg-m3-container text-m3-on"></div>
+                        <button type="submit" id="contact-submit-btn" class="w-full py-3.5 bg-m3-primary text-m3-onPrimary font-medium rounded-full text-xs uppercase tracking-wider hover:opacity-90 active:scale-[0.99] transition-all cursor-pointer shadow-sm">
+                            Send Message
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </section>
+
+        <!-- ADMIN CONSOLE VIEW -->
+        <section id="view-admin" class="view-section hidden-view space-y-8 max-w-5xl mx-auto">
+            <div class="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4 border-b border-m3-outline pb-6">
+                <div>
+                    <p class="text-[11px] font-mono uppercase tracking-[0.2em] text-m3-variant mb-1">Workspace</p>
+                    <h2 class="text-2xl sm:text-4xl font-light text-m3-on tracking-tight">Admin Console</h2>
+                    <p class="text-m3-variant text-xs sm:text-sm mt-1">Manage gallery records, home exhibit poster, history, socials &amp; credentials.</p>
+                </div>
+                <button onclick="logoutAdmin()" class="px-5 py-2.5 border border-m3-outline bg-m3-surface hover:bg-m3-primary hover:text-m3-onPrimary text-m3-on rounded-full text-xs font-mono uppercase tracking-wider cursor-pointer transition-all flex items-center gap-2">
+                    <span class="material-symbols-outlined text-[16px]">logout</span>
+                    <span>Sign Out</span>
+                </button>
+            </div>
+
+            <!-- Monochrome M3 Action Buttons -->
+            <div class="flex flex-wrap gap-3">
+                <button onclick="openHomePosterModal()" class="px-5 py-3 bg-m3-primary text-m3-onPrimary font-medium rounded-full text-xs uppercase tracking-wider cursor-pointer shadow-sm hover:opacity-90 active:scale-95 transition-all flex items-center gap-2">
+                    <span class="material-symbols-outlined text-[18px]">image</span>
+                    <span>Manage Home Poster</span>
+                </button>
+                <button onclick="openArtworkModal()" class="px-5 py-3 bg-m3-primary text-m3-onPrimary font-medium rounded-full text-xs uppercase tracking-wider cursor-pointer shadow-sm hover:opacity-90 active:scale-95 transition-all flex items-center gap-2">
+                    <span class="material-symbols-outlined text-[18px]">add</span>
+                    <span>Add Artwork</span>
+                </button>
+                <button onclick="openHistoryModal()" class="px-5 py-3 bg-m3-surface border border-m3-outline text-m3-on font-medium rounded-full text-xs uppercase tracking-wider cursor-pointer hover:bg-m3-container active:scale-95 transition-all flex items-center gap-2">
+                    <span class="material-symbols-outlined text-[18px]">workspace_premium</span>
+                    <span>Add History Item</span>
+                </button>
+                <button onclick="openSocialModal()" class="px-5 py-3 bg-m3-surface border border-m3-outline text-m3-on font-medium rounded-full text-xs uppercase tracking-wider cursor-pointer hover:bg-m3-container active:scale-95 transition-all flex items-center gap-2">
+                    <span class="material-symbols-outlined text-[18px]">share</span>
+                    <span>Add Social Media</span>
+                </button>
+                <button onclick="openAddAdminModal()" class="px-5 py-3 bg-m3-surface border border-m3-outline text-m3-on font-medium rounded-full text-xs uppercase tracking-wider cursor-pointer hover:bg-m3-container active:scale-95 transition-all flex items-center gap-2">
+                    <span class="material-symbols-outlined text-[18px]">person_add</span>
+                    <span>Add New Admin</span>
+                </button>
+            </div>
+
+            <!-- Monochrome M3 Accordions (History, Socials, Admins) -->
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6 pt-2">
+                <!-- History Accordion -->
+                <div class="m3-card p-6 space-y-4">
+                    <button type="button" id="history-toggle-btn" class="w-full flex justify-between items-center text-left focus:outline-none cursor-pointer group">
+                        <h3 class="text-[11px] font-mono uppercase tracking-widest text-m3-variant group-hover:text-m3-on transition-colors">Managed History</h3>
+                        <span id="history-chevron" class="material-symbols-outlined text-m3-variant transition-transform duration-300">expand_more</span>
+                    </button>
+                    <div id="admin-history-wrapper" class="hidden pt-3 border-t border-m3-outline">
+                        <div id="admin-history-list" class="space-y-2.5 font-mono text-xs max-h-60 overflow-y-auto pr-1">
+                            <div class="text-m3-variant text-[11px]">Loading history...</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Socials Accordion -->
+                <div class="m3-card p-6 space-y-4">
+                    <button type="button" id="socials-toggle-btn" class="w-full flex justify-between items-center text-left focus:outline-none cursor-pointer group">
+                        <h3 class="text-[11px] font-mono uppercase tracking-widest text-m3-variant group-hover:text-m3-on transition-colors">Managed Socials</h3>
+                        <span id="socials-chevron" class="material-symbols-outlined text-m3-variant transition-transform duration-300">expand_more</span>
+                    </button>
+                    <div id="admin-socials-wrapper" class="hidden pt-3 border-t border-m3-outline">
+                        <div id="admin-socials-list" class="space-y-2.5 font-mono text-xs max-h-60 overflow-y-auto pr-1">
+                            <div class="text-m3-variant text-[11px]">Loading socials...</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Admin Users Accordion -->
+                <div class="m3-card p-6 space-y-4">
+                    <button type="button" id="admins-toggle-btn" class="w-full flex justify-between items-center text-left focus:outline-none cursor-pointer group">
+                        <h3 class="text-[11px] font-mono uppercase tracking-widest text-m3-variant group-hover:text-m3-on transition-colors">Admin Accounts</h3>
+                        <span id="admins-chevron" class="material-symbols-outlined text-m3-variant transition-transform duration-300">expand_more</span>
+                    </button>
+                    <div id="admin-list-wrapper" class="hidden pt-3 border-t border-m3-outline">
+                        <div id="admin-list" class="space-y-2.5 font-mono text-xs max-h-60 overflow-y-auto pr-1">
+                            <div class="text-m3-variant text-[11px]">Loading admins...</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- MODAL: ADD HISTORY RECORD -->
+    <div id="history-modal-overlay" class="fixed inset-0 z-50 bg-black/60 backdrop-blur-md hidden justify-center items-center p-4" onclick="closeHistoryModal()">
+        <div class="modal-animated max-w-md w-full bg-m3-surface p-6 sm:p-8 rounded-[28px] space-y-5 shadow-2xl border border-m3-outline" onclick="event.stopPropagation()">
+            <div class="flex justify-between items-center border-b border-m3-outline pb-3.5">
+                <h3 class="text-xs font-mono uppercase tracking-widest text-m3-on">Add History Entry</h3>
+                <button onclick="closeHistoryModal()" class="w-8 h-8 rounded-full hover:bg-m3-container text-m3-variant hover:text-m3-on flex items-center justify-center cursor-pointer transition-colors">
+                    <span class="material-symbols-outlined text-[18px]">close</span>
+                </button>
+            </div>
+            <form id="history-form" class="space-y-4 font-mono text-xs">
+                <div>
+                    <label class="text-m3-variant block mb-1.5 text-[10px] uppercase">Category *</label>
+                    <input type="text" id="hist-category" required placeholder="e.g. SOLO EXHIBITIONS, FORMAL EDUCATION" class="w-full p-3.5 border border-m3-outline rounded-2xl bg-m3-low text-m3-on focus:outline-none focus:border-m3-primary" />
+                </div>
+                <div>
+                    <label class="text-m3-variant block mb-1.5 text-[10px] uppercase">Year / Year Range *</label>
+                    <input type="text" id="hist-year" required placeholder="e.g. 1997 or 1988 - 1993" class="w-full p-3.5 border border-m3-outline rounded-2xl bg-m3-low text-m3-on focus:outline-none focus:border-m3-primary" />
+                </div>
+                <div>
+                    <label class="text-m3-variant block mb-1.5 text-[10px] uppercase">Description *</label>
+                    <textarea id="hist-desc" rows="3" required placeholder="e.g. Fine Arts (Sculpture & Drawing), Government College..." class="w-full p-3.5 border border-m3-outline rounded-2xl bg-m3-low text-m3-on focus:outline-none focus:border-m3-primary"></textarea>
+                </div>
+                <div class="pt-2 flex gap-3">
+                    <button type="button" onclick="closeHistoryModal()" class="w-1/3 py-3 border border-m3-outline rounded-full text-xs uppercase cursor-pointer hover:bg-m3-container text-m3-on transition-colors">Cancel</button>
+                    <button type="submit" class="w-2/3 py-3 bg-m3-primary text-m3-onPrimary rounded-full font-medium uppercase tracking-wider cursor-pointer hover:opacity-90 transition-opacity">Save History</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- MODAL: MANAGE HOME POSTER -->
+    <div id="home-poster-modal" class="fixed inset-0 z-50 bg-black/60 backdrop-blur-md hidden justify-center items-center p-4" onclick="closeHomePosterModal()">
+        <div class="modal-animated max-w-lg w-full bg-m3-surface p-6 sm:p-8 rounded-[28px] space-y-5 shadow-2xl border border-m3-outline max-h-[90vh] overflow-y-auto" onclick="event.stopPropagation()">
+            <div class="flex justify-between items-center border-b border-m3-outline pb-3.5">
+                <h3 class="text-xs font-mono uppercase tracking-widest text-m3-on">Update Home Page Exhibit</h3>
+                <button onclick="closeHomePosterModal()" class="w-8 h-8 rounded-full hover:bg-m3-container text-m3-variant hover:text-m3-on flex items-center justify-center cursor-pointer transition-colors">
+                    <span class="material-symbols-outlined text-[18px]">close</span>
+                </button>
+            </div>
+            <form id="home-poster-form" class="space-y-4 font-mono text-xs">
+                <div>
+                    <label class="text-m3-variant block mb-1.5 text-[10px] uppercase">Exhibit / Event Name *</label>
+                    <input type="text" id="hp-name" required placeholder="e.g. Contemporary Forms Solo Exhibition" class="w-full p-3.5 border border-m3-outline rounded-2xl bg-m3-low text-m3-on focus:outline-none focus:border-m3-primary" />
+                </div>
+                <div class="grid grid-cols-2 gap-3">
+                    <div>
+                        <label class="text-m3-variant block mb-1.5 text-[10px] uppercase">Start Date *</label>
+                        <input type="date" id="hp-start-date" required class="w-full p-3.5 border border-m3-outline rounded-2xl bg-m3-low text-m3-on focus:outline-none focus:border-m3-primary" />
+                    </div>
+                    <div>
+                        <label class="text-m3-variant block mb-1.5 text-[10px] uppercase">End Date *</label>
+                        <input type="date" id="hp-end-date" required class="w-full p-3.5 border border-m3-outline rounded-2xl bg-m3-low text-m3-on focus:outline-none focus:border-m3-primary" />
+                    </div>
+                </div>
+                <div>
+                    <label class="text-m3-variant block mb-1.5 text-[10px] uppercase">Location *</label>
+                    <input type="text" id="hp-location" required placeholder="e.g. Triveni Kala Sangam, New Delhi" class="w-full p-3.5 border border-m3-outline rounded-2xl bg-m3-low text-m3-on focus:outline-none focus:border-m3-primary" />
+                </div>
+                <div class="space-y-2">
+                    <label class="text-m3-variant block text-[10px] uppercase">Poster Image File *</label>
+                    <label class="flex flex-col items-center justify-center border-2 border-dashed border-m3-outline hover:border-m3-on-surface-variant rounded-2xl p-6 cursor-pointer bg-m3-low transition-colors">
+                        <span class="material-symbols-outlined text-3xl text-m3-variant mb-2">cloud_upload</span>
+                        <span id="hp-file-label" class="text-xs text-m3-variant text-center">Click to browse or drop poster image here</span>
+                        <input type="file" id="hp-file" accept="image/*" class="hidden" onchange="updateHomeFileLabel(this)" />
+                    </label>
+                    <input type="url" id="hp-url" placeholder="Or paste web image link..." class="w-full p-3.5 border border-m3-outline rounded-2xl bg-m3-low text-m3-on focus:outline-none focus:border-m3-primary" />
+                </div>
+                <div class="pt-2 flex gap-3">
+                    <button type="button" onclick="closeHomePosterModal()" class="w-1/3 py-3 border border-m3-outline rounded-full text-xs uppercase cursor-pointer hover:bg-m3-container text-m3-on transition-colors">Cancel</button>
+                    <button type="submit" id="hp-submit-btn" class="w-2/3 py-3 bg-m3-primary text-m3-onPrimary rounded-full font-medium uppercase tracking-wider cursor-pointer hover:opacity-90 transition-opacity">Save Exhibit</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- MODAL: ADD SOCIAL -->
+    <div id="social-modal-overlay" class="fixed inset-0 z-50 bg-black/60 backdrop-blur-md hidden justify-center items-center p-4" onclick="closeSocialModal()">
+        <div class="modal-animated max-w-md w-full bg-m3-surface p-6 sm:p-8 rounded-[28px] space-y-5 shadow-2xl border border-m3-outline" onclick="event.stopPropagation()">
+            <div class="flex justify-between items-center border-b border-m3-outline pb-3.5">
+                <h3 class="text-xs font-mono uppercase tracking-widest text-m3-on">Add Social Media Record</h3>
+                <button onclick="closeSocialModal()" class="w-8 h-8 rounded-full hover:bg-m3-container text-m3-variant hover:text-m3-on flex items-center justify-center cursor-pointer transition-colors">
+                    <span class="material-symbols-outlined text-[18px]">close</span>
+                </button>
+            </div>
+            <form id="social-form" class="space-y-3.5 font-mono text-xs">
+                <div>
+                    <label class="text-m3-variant block mb-1.5 text-[10px] uppercase">Quick Presets</label>
+                    <div class="grid grid-cols-3 gap-2">
+                        <button type="button" onclick="applySocialPreset('Instagram', 'https://upload.wikimedia.org/wikipedia/commons/e/e7/Instagram_logo_2016.svg')" class="py-2.5 border border-m3-outline rounded-full text-center hover:bg-m3-container text-m3-on transition-colors cursor-pointer">Instagram</button>
+                        <button type="button" onclick="applySocialPreset('Facebook', 'https://upload.wikimedia.org/wikipedia/commons/b/b8/2021_Facebook_icon.svg')" class="py-2.5 border border-m3-outline rounded-full text-center hover:bg-m3-container text-m3-on transition-colors cursor-pointer">Facebook</button>
+                        <button type="button" onclick="applySocialPreset('WhatsApp', 'https://upload.wikimedia.org/wikipedia/commons/6/6b/WhatsApp.svg')" class="py-2.5 border border-m3-outline rounded-full text-center hover:bg-m3-container text-m3-on transition-colors cursor-pointer">WhatsApp</button>
+                    </div>
+                </div>
+                <div>
+                    <label class="text-m3-variant block mb-1 text-[10px] uppercase">Platform Name *</label>
+                    <input type="text" id="social-name" required placeholder="Instagram" class="w-full p-3.5 border border-m3-outline rounded-2xl bg-m3-low text-m3-on focus:outline-none focus:border-m3-primary" />
+                </div>
+                <div>
+                    <label class="text-m3-variant block mb-1 text-[10px] uppercase">Profile URL *</label>
+                    <input type="url" id="social-link" required placeholder="https://instagram.com/..." class="w-full p-3.5 border border-m3-outline rounded-2xl bg-m3-low text-m3-on focus:outline-none focus:border-m3-primary" />
+                </div>
+                <div>
+                    <label class="text-m3-variant block mb-1 text-[10px] uppercase">Username *</label>
+                    <input type="text" id="social-username" required placeholder="@handle" class="w-full p-3.5 border border-m3-outline rounded-2xl bg-m3-low text-m3-on focus:outline-none focus:border-m3-primary" />
+                </div>
+                <div>
+                    <label class="text-m3-variant block mb-1 text-[10px] uppercase">Logo Image File or URL *</label>
+                    <input type="file" id="social-file" accept="image/*" class="w-full p-2.5 border border-m3-outline rounded-2xl text-xs text-m3-variant bg-m3-low mb-2" onchange="updateSocialFileLabel(this)" />
+                    <input type="url" id="social-logo-url" placeholder="Or paste logo image link..." class="w-full p-3.5 border border-m3-outline rounded-2xl bg-m3-low text-m3-on focus:outline-none focus:border-m3-primary" />
+                </div>
+                <div class="pt-2 flex gap-3">
+                    <button type="button" onclick="closeSocialModal()" class="w-1/3 py-3 border border-m3-outline rounded-full text-xs uppercase cursor-pointer hover:bg-m3-container text-m3-on transition-colors">Cancel</button>
+                    <button type="submit" id="social-submit-btn" class="w-2/3 py-3 bg-m3-primary text-m3-onPrimary rounded-full font-medium uppercase tracking-wider cursor-pointer hover:opacity-90 transition-opacity">Publish</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- MODAL: ADD ARTWORK -->
+    <div id="artwork-modal-overlay" class="fixed inset-0 z-50 bg-black/60 backdrop-blur-md hidden justify-center items-center p-4" onclick="closeArtworkModal()">
+        <div class="modal-animated max-w-lg w-full bg-m3-surface p-6 sm:p-8 rounded-[28px] space-y-5 shadow-2xl border border-m3-outline max-h-[90vh] overflow-y-auto" onclick="event.stopPropagation()">
+            <div class="flex justify-between items-center border-b border-m3-outline pb-3.5">
+                <h3 class="text-xs font-mono uppercase tracking-widest text-m3-on">Add Artwork Record</h3>
+                <button onclick="closeArtworkModal()" class="w-8 h-8 rounded-full hover:bg-m3-container text-m3-variant hover:text-m3-on flex items-center justify-center cursor-pointer transition-colors">
+                    <span class="material-symbols-outlined text-[18px]">close</span>
+                </button>
+            </div>
+            <form id="artwork-form" class="grid grid-cols-1 md:grid-cols-2 gap-4 font-mono text-xs">
+                <div class="md:col-span-2">
+                    <label class="text-m3-variant block mb-1 text-[10px] uppercase">Title *</label>
+                    <input type="text" id="art-title" required placeholder="Artwork Title" class="w-full p-3.5 border border-m3-outline rounded-2xl bg-m3-low text-m3-on focus:outline-none focus:border-m3-primary" />
+                </div>
+                <div class="md:col-span-2">
+                    <label class="text-m3-variant block mb-1 text-[10px] uppercase">Medium / Category *</label>
+                    <select id="art-category" onchange="handleCategoryChange()" class="w-full p-3.5 border border-m3-outline rounded-2xl bg-m3-low text-m3-on focus:outline-none focus:border-m3-primary cursor-pointer">
+                        <option value="Bronze" selected>Bronze</option>
+                        <option value="Terracotta">Terracotta</option>
+                        <option value="Painting">Painting</option>
+                        <option value="Stone">Stone</option>
+                        <option value="Wood">Wood</option>
+                        <option value="Mixed Medium">Mixed Medium</option>
+                        <option value="other">Other (Custom)</option>
+                    </select>
+                </div>
+                <div id="custom-category-wrapper" class="md:col-span-2 hidden">
+                    <label class="text-m3-variant block mb-1 text-[10px] uppercase">Custom Medium / Category *</label>
+                    <input type="text" id="art-custom-medium" placeholder="Enter custom medium..." class="w-full p-3.5 border border-m3-outline rounded-2xl bg-m3-low text-m3-on focus:outline-none focus:border-m3-primary" />
+                </div>
+                <div>
+                    <label class="text-m3-variant block mb-1 text-[10px] uppercase">Year</label>
+                    <input type="text" id="art-year" placeholder="1997" class="w-full p-3.5 border border-m3-outline rounded-2xl bg-m3-low text-m3-on focus:outline-none focus:border-m3-primary" />
+                </div>
+                <div>
+                    <label class="text-m3-variant block mb-1 text-[10px] uppercase">Price <span id="art-price-req-label" class="normal-case opacity-75">(if available)</span></label>
+                    <input type="text" id="art-price" placeholder="e.g. $1,200" class="w-full p-3.5 border border-m3-outline rounded-2xl bg-m3-low text-m3-on focus:outline-none focus:border-m3-primary" />
+                </div>
+                <div class="md:col-span-2">
+                    <label class="text-m3-variant block mb-1 text-[10px] uppercase">Dimensions</label>
+                    <input type="text" id="art-dimensions" placeholder="e.g. 24 x 36 in" class="w-full p-3.5 border border-m3-outline rounded-2xl bg-m3-low text-m3-on focus:outline-none focus:border-m3-primary" />
+                </div>
+
+                <div class="md:col-span-2 flex items-center justify-between py-2.5 border-y border-m3-outline">
+                    <span class="text-m3-on font-medium select-none">Mark as Sold</span>
+                    <div class="relative inline-block w-11 h-6 align-middle select-none">
+                        <input type="checkbox" name="toggle" id="art-sold" onchange="toggleSoldPriceRequirement(this.checked, 'art-price')" class="toggle-checkbox sr-only peer" />
+                        <label for="art-sold" class="toggle-label block w-11 h-6 rounded-full bg-m3-container border border-m3-outline cursor-pointer transition-colors relative after:content-[''] after:absolute after:top-0.5 after:left-0.5 after:bg-m3-on after:rounded-full after:h-4.5 after:w-4.5 after:transition-all peer-checked:bg-m3-primary peer-checked:after:translate-x-5 peer-checked:after:bg-m3-onPrimary"></label>
+                    </div>
+                </div>
+
+                <div class="md:col-span-2 space-y-2">
+                    <label class="text-m3-variant block text-[10px] uppercase">Image Files or URL (Multiple Allowed)</label>
+                    <label class="flex flex-col items-center justify-center border-2 border-dashed border-m3-outline hover:border-m3-on-surface-variant rounded-2xl p-6 cursor-pointer bg-m3-low transition-colors">
+                        <span class="material-symbols-outlined text-3xl text-m3-variant mb-2">cloud_upload</span>
+                        <span id="file-upload-label" class="text-xs text-m3-variant text-center">Click to browse or drop image files here</span>
+                        <input type="file" id="art-file" accept="image/*" multiple class="hidden" onchange="updateFilePreview(this)" />
+                    </label>
+                    <div id="art-file-preview" class="grid grid-cols-3 sm:grid-cols-4 gap-2 pt-2 hidden"></div>
+                    <input type="url" id="art-url" placeholder="Or paste single web image link..." class="w-full p-3.5 border border-m3-outline rounded-2xl bg-m3-low text-m3-on focus:outline-none focus:border-m3-primary" />
+                </div>
+                <div class="md:col-span-2">
+                    <label class="text-m3-variant block mb-1 text-[10px] uppercase">Description</label>
+                    <textarea id="art-desc" rows="2" placeholder="Artwork details..." class="w-full p-3.5 border border-m3-outline rounded-2xl bg-m3-low text-m3-on focus:outline-none focus:border-m3-primary"></textarea>
+                </div>
+                <div class="md:col-span-2 pt-2 flex gap-3">
+                    <button type="button" onclick="closeArtworkModal()" class="w-1/3 py-3 border border-m3-outline rounded-full text-xs uppercase cursor-pointer hover:bg-m3-container text-m3-on transition-colors">Cancel</button>
+                    <button type="submit" id="submit-btn" class="w-2/3 py-3 bg-m3-primary text-m3-onPrimary rounded-full font-medium uppercase tracking-wider cursor-pointer hover:opacity-90 transition-opacity">Publish Artwork</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- MODAL: ADD ADMIN -->
+    <div id="admin-modal-overlay" class="fixed inset-0 z-50 bg-black/60 backdrop-blur-md hidden justify-center items-center p-4" onclick="closeAddAdminModal()">
+        <div class="modal-animated max-w-sm w-full bg-m3-surface p-6 sm:p-8 rounded-[28px] space-y-5 shadow-2xl border border-m3-outline" onclick="event.stopPropagation()">
+            <div class="flex justify-between items-center border-b border-m3-outline pb-3.5">
+                <h3 class="text-xs font-mono uppercase tracking-widest text-m3-on">Add New Admin</h3>
+                <button onclick="closeAddAdminModal()" class="w-8 h-8 rounded-full hover:bg-m3-container text-m3-variant hover:text-m3-on flex items-center justify-center cursor-pointer transition-colors">
+                    <span class="material-symbols-outlined text-[18px]">close</span>
+                </button>
+            </div>
+            <form id="add-user-form" class="space-y-4 font-mono text-xs">
+                <div>
+                    <label class="text-m3-variant block mb-1.5 text-[10px] uppercase">Username</label>
+                    <input type="text" id="new-admin-user" required placeholder="Username" class="w-full p-3.5 border border-m3-outline rounded-2xl bg-m3-low text-m3-on focus:outline-none focus:border-m3-primary" />
+                </div>
+                <div>
+                    <label class="text-m3-variant block mb-1.5 text-[10px] uppercase">Password</label>
+                    <input type="password" id="new-admin-pass" required placeholder="••••••••" class="w-full p-3.5 border border-m3-outline rounded-2xl bg-m3-low text-m3-on focus:outline-none focus:border-m3-primary" />
+                </div>
+                <div class="pt-2 flex gap-3">
+                    <button type="button" onclick="closeAddAdminModal()" class="w-1/3 py-3 border border-m3-outline rounded-full text-xs uppercase cursor-pointer hover:bg-m3-container text-m3-on transition-colors">Cancel</button>
+                    <button type="submit" id="add-user-btn" class="w-2/3 py-3 bg-m3-primary text-m3-onPrimary rounded-full font-medium uppercase tracking-wider cursor-pointer hover:opacity-90 transition-opacity">Create</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- MODAL: EDIT ARTWORK RECORD -->
+    <div id="edit-modal" class="fixed inset-0 z-50 bg-black/60 backdrop-blur-md hidden justify-center items-center p-4" onclick="closeEditModal()">
+        <div class="modal-animated max-w-lg w-full bg-m3-surface p-6 sm:p-8 rounded-[28px] space-y-5 shadow-2xl border border-m3-outline max-h-[90vh] overflow-y-auto" onclick="event.stopPropagation()">
+            <div class="flex justify-between items-center border-b border-m3-outline pb-3.5">
+                <h3 class="text-xs font-mono uppercase tracking-widest text-m3-on">Edit Artwork Record</h3>
+                <button onclick="closeEditModal()" class="w-8 h-8 rounded-full hover:bg-m3-container text-m3-variant hover:text-m3-on flex items-center justify-center cursor-pointer transition-colors">
+                    <span class="material-symbols-outlined text-[18px]">close</span>
+                </button>
+            </div>
+            <form id="edit-art-form" class="grid grid-cols-1 md:grid-cols-2 gap-4 font-mono text-xs">
+                <input type="hidden" id="edit-doc-id" />
+                <div class="md:col-span-2">
+                    <label class="text-m3-variant block mb-1 text-[10px] uppercase">Title</label>
+                    <input type="text" id="edit-title" required class="w-full p-3.5 border border-m3-outline rounded-2xl bg-m3-low text-m3-on focus:outline-none focus:border-m3-primary" />
+                </div>
+                <div class="md:col-span-2">
+                    <label class="text-m3-variant block mb-1 text-[10px] uppercase">Medium / Category</label>
+                    <select id="edit-category" onchange="handleEditCategoryChange()" class="w-full p-3.5 border border-m3-outline rounded-2xl bg-m3-low text-m3-on focus:outline-none focus:border-m3-primary cursor-pointer">
+                        <option value="Bronze">Bronze</option>
+                        <option value="Terracotta">Terracotta</option>
+                        <option value="Painting">Painting</option>
+                        <option value="Stone">Stone</option>
+                        <option value="Wood">Wood</option>
+                        <option value="Mixed Medium">Mixed Medium</option>
+                        <option value="other">Other (Custom)</option>
+                    </select>
+                </div>
+                <div id="edit-custom-category-wrapper" class="md:col-span-2 hidden">
+                    <label class="text-m3-variant block mb-1 text-[10px] uppercase">Custom Medium / Category *</label>
+                    <input type="text" id="edit-custom-medium" placeholder="Enter custom medium..." class="w-full p-3.5 border border-m3-outline rounded-2xl bg-m3-low text-m3-on focus:outline-none focus:border-m3-primary" />
+                </div>
+                <div>
+                    <label class="text-m3-variant block mb-1 text-[10px] uppercase">Year</label>
+                    <input type="text" id="edit-year" class="w-full p-3.5 border border-m3-outline rounded-2xl bg-m3-low text-m3-on focus:outline-none focus:border-m3-primary" />
+                </div>
+                <div>
+                    <label class="text-m3-variant block mb-1 text-[10px] uppercase">Price</label>
+                    <input type="text" id="edit-price" class="w-full p-3.5 border border-m3-outline rounded-2xl bg-m3-low text-m3-on focus:outline-none focus:border-m3-primary" />
+                </div>
+                <div class="md:col-span-2">
+                    <label class="text-m3-variant block mb-1 text-[10px] uppercase">Dimensions</label>
+                    <input type="text" id="edit-dimensions" class="w-full p-3.5 border border-m3-outline rounded-2xl bg-m3-low text-m3-on focus:outline-none focus:border-m3-primary" />
+                </div>
+
+                <div class="md:col-span-2 flex items-center justify-between py-2.5 border-y border-m3-outline">
+                    <span class="text-m3-on font-medium select-none">Mark as Sold</span>
+                    <div class="relative inline-block w-11 h-6 align-middle select-none">
+                        <input type="checkbox" name="toggle" id="edit-sold" onchange="toggleSoldPriceRequirement(this.checked, 'edit-price')" class="toggle-checkbox sr-only peer" />
+                        <label for="edit-sold" class="toggle-label block w-11 h-6 rounded-full bg-m3-container border border-m3-outline cursor-pointer transition-colors relative after:content-[''] after:absolute after:top-0.5 after:left-0.5 after:bg-m3-on after:rounded-full after:h-4.5 after:w-4.5 after:transition-all peer-checked:bg-m3-primary peer-checked:after:translate-x-5 peer-checked:after:bg-m3-onPrimary"></label>
+                    </div>
+                </div>
+
+                <div class="md:col-span-2 space-y-2">
+                    <label class="text-m3-variant block text-[10px] uppercase">New Image Files or URL (Appends)</label>
+                    <input type="file" id="edit-file" accept="image/*" multiple class="w-full p-2.5 border border-m3-outline rounded-2xl text-xs text-m3-variant bg-m3-low" onchange="updateEditFilePreview(this)" />
+                    <div id="edit-file-preview" class="grid grid-cols-3 sm:grid-cols-4 gap-2 pt-2 hidden"></div>
+                    <input type="url" id="edit-url" class="w-full p-3.5 border border-m3-outline rounded-2xl bg-m3-low text-m3-on focus:outline-none focus:border-m3-primary" />
+                </div>
+                <div class="md:col-span-2">
+                    <label class="text-m3-variant block mb-1 text-[10px] uppercase">Description</label>
+                    <textarea id="edit-desc" rows="2" class="w-full p-3.5 border border-m3-outline rounded-2xl bg-m3-low text-m3-on focus:outline-none focus:border-m3-primary"></textarea>
+                </div>
+                <div class="md:col-span-2 pt-2 flex gap-3">
+                    <button type="button" onclick="closeEditModal()" class="w-1/3 py-3 border border-m3-outline rounded-full text-xs uppercase cursor-pointer hover:bg-m3-container text-m3-on transition-colors">Cancel</button>
+                    <button type="submit" id="save-edit-btn" class="w-2/3 py-3 bg-m3-primary text-m3-onPrimary rounded-full font-medium uppercase tracking-wider cursor-pointer hover:opacity-90 transition-opacity">Save Changes</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- ARTWORK DETAIL FULL MODAL -->
+    <div id="art-modal" class="fixed inset-0 z-50 bg-black/80 backdrop-blur-xl hidden justify-center items-center p-4 overflow-y-auto" onclick="closeArtModal()">
+        <!-- Floating Close Button -->
+        <button onclick="closeArtModal()" title="Close preview (Esc)" class="fixed top-5 right-5 z-50 w-11 h-11 bg-m3-primary text-m3-onPrimary rounded-full hover:scale-105 active:scale-95 transition-all shadow-2xl cursor-pointer flex items-center justify-center">
+            <span class="material-symbols-outlined text-[20px]">close</span>
+        </button>
+
+        <div class="modal-animated max-w-2xl w-full bg-m3-surface p-6 sm:p-8 rounded-[28px] border border-m3-outline text-center space-y-5 shadow-2xl relative my-auto" onclick="event.stopPropagation()">
+            <div class="w-full h-72 sm:h-96 bg-black rounded-[20px] overflow-hidden flex items-center justify-center border border-m3-outline relative">
+                <img id="modal-image" class="w-full h-full object-contain hidden" />
+                <span id="modal-placeholder" class="text-xs font-mono text-neutral-500">No Image</span>
+
+                <!-- Carousel Navigation Arrows -->
+                <button id="modal-prev-btn" onclick="prevModalImage()" class="absolute left-3 w-10 h-10 rounded-full bg-black/65 text-white border border-white/15 hover:bg-black/90 transition-colors hidden z-20 flex items-center justify-center cursor-pointer">
+                    <span class="material-symbols-outlined text-[20px]">chevron_left</span>
+                </button>
+                <button id="modal-next-btn" onclick="nextModalImage()" class="absolute right-3 w-10 h-10 rounded-full bg-black/65 text-white border border-white/15 hover:bg-black/90 transition-colors hidden z-20 flex items-center justify-center cursor-pointer">
+                    <span class="material-symbols-outlined text-[20px]">chevron_right</span>
+                </button>
+            </div>
+
+            <!-- Thumbnails List -->
+            <div id="modal-thumbnails" class="flex justify-center gap-2 overflow-x-auto py-1 hidden"></div>
+
+            <div class="space-y-2">
+                <h3 id="modal-title" class="text-2xl font-medium text-m3-on tracking-tight"></h3>
+                <p id="modal-desc" class="text-xs sm:text-sm text-m3-variant max-w-lg mx-auto leading-relaxed"></p>
+            </div>
+            <div class="flex flex-wrap justify-center gap-2 pt-1 font-mono text-xs">
+                <span id="modal-medium" class="px-3.5 py-1.5 bg-m3-container border border-m3-outline rounded-full text-m3-variant"></span>
+                <span id="modal-dimensions" class="px-3.5 py-1.5 bg-m3-container border border-m3-outline rounded-full text-m3-variant hidden"></span>
+                <span id="modal-price" class="px-3.5 py-1.5 bg-m3-primary text-m3-onPrimary rounded-full font-semibold hidden"></span>
+            </div>
+
+            <div class="pt-2 flex flex-wrap justify-center gap-3">
+                <button id="modal-buy-btn" onclick="requestToBuyCurrentArtwork()" class="px-7 py-3 bg-m3-primary text-m3-onPrimary font-medium rounded-full text-xs uppercase tracking-wider hover:opacity-90 active:scale-95 transition-all cursor-pointer shadow-sm flex items-center gap-2">
+                    <span class="material-symbols-outlined text-[18px]">shopping_bag</span>
+                    <span>Request to Buy</span>
+                </button>
+                <button onclick="closeArtModal()" class="px-7 py-3 rounded-full border border-m3-outline text-m3-on text-xs font-mono uppercase tracking-wider cursor-pointer hover:bg-m3-container transition-colors">
+                    Close
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- AUTH MODAL (Magnetic Auto-Snap Slide Design) -->
+    <div id="auth-modal" class="fixed inset-0 z-50 bg-black/60 backdrop-blur-md hidden justify-center items-center p-4" onclick="closeAuthModal()">
+        <div class="modal-animated max-w-xs w-full bg-m3-surface p-6 rounded-[32px] shadow-2xl border border-m3-outline relative flex flex-col items-center space-y-4" onclick="event.stopPropagation()">
+            <div class="text-center space-y-1">
+                <span class="material-symbols-outlined text-m3-variant text-[22px]">lock</span>
+                <p class="text-[10px] font-mono uppercase tracking-[0.2em] text-m3-variant">Admin Access</p>
+            </div>
+            <form id="login-form" class="w-full space-y-3 relative">
+                <div class="border border-m3-outline rounded-3xl p-3 bg-m3-low space-y-3 relative">
+                    <!-- Slide Track -->
+                    <div id="slide-track" class="relative w-full h-12 bg-m3-container rounded-full flex items-center px-1 overflow-hidden select-none border border-m3-outline">
+                        <div id="slide-fill" class="absolute left-0 top-0 bottom-0 bg-m3-on/10 rounded-full transition-all duration-75 pointer-events-none" style="width: 0px;"></div>
+                        <div class="absolute inset-x-0 text-center font-mono text-[10px] uppercase text-m3-variant pointer-events-none tracking-widest">
+                            Slide to enter &rarr;
+                        </div>
+                        <div id="slide-handle" class="absolute left-1 w-10 h-10 rounded-full bg-m3-primary text-m3-onPrimary flex items-center justify-center shadow-md cursor-grab active:cursor-grabbing transition-transform duration-75 hover:scale-105 z-10">
+                            <span class="material-symbols-outlined text-[18px] pointer-events-none">arrow_forward</span>
+                        </div>
+                    </div>
+
+                    <!-- Passcode Input -->
+                    <div class="w-full bg-m3-surface rounded-full border border-m3-outline px-4 py-2.5 flex items-center justify-center">
+                        <input type="password" id="login-password" required placeholder="Enter passcode" class="w-full bg-transparent text-m3-on font-mono text-xs focus:outline-none text-center placeholder-m3-variant" />
+                    </div>
+                </div>
+
+                <div id="auth-error" class="text-m3-on bg-m3-container border border-m3-outline rounded-full py-1.5 px-3 text-[11px] font-mono text-center hidden">
+                    Incorrect credentials
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- M3 MONOCHROME CONFIRM DIALOG (Replaces browser confirm()) -->
+    <div id="confirm-modal" class="fixed inset-0 z-[60] bg-black/65 backdrop-blur-md hidden justify-center items-center p-4" onclick="resolveConfirmModal(false)">
+        <div class="modal-animated max-w-xs w-full bg-m3-surface p-6 rounded-[28px] border border-m3-outline shadow-2xl space-y-5 text-center" onclick="event.stopPropagation()">
+            <div class="w-11 h-11 rounded-full bg-m3-container border border-m3-outline mx-auto flex items-center justify-center text-m3-on">
+                <span class="material-symbols-outlined text-[20px]">help</span>
+            </div>
+            <p id="confirm-modal-message" class="text-sm text-m3-on font-medium leading-relaxed"></p>
+            <div class="flex gap-3">
+                <button type="button" onclick="resolveConfirmModal(false)" class="flex-1 py-2.5 rounded-full border border-m3-outline text-xs uppercase font-mono text-m3-on hover:bg-m3-container cursor-pointer transition-colors">Cancel</button>
+                <button type="button" onclick="resolveConfirmModal(true)" class="flex-1 py-2.5 rounded-full bg-m3-primary text-m3-onPrimary text-xs uppercase font-mono font-semibold hover:opacity-90 cursor-pointer transition-opacity">Delete</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- FIREBASE & APPLICATION LOGIC -->
+    <script type="module">
+        import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-app.js";
+        import { getFirestore, collection, addDoc, updateDoc, deleteDoc, doc, onSnapshot, query, orderBy, serverTimestamp, setDoc } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-firestore.js";
+
+        // Theme Toggle
+        window.toggleTheme = function() {
+            const htmlEl = document.documentElement;
+            if (htmlEl.classList.contains('dark')) {
+                htmlEl.classList.remove('dark');
+                htmlEl.classList.add('light');
+                localStorage.setItem('theme', 'light');
+            } else {
+                htmlEl.classList.remove('light');
+                htmlEl.classList.add('dark');
+                localStorage.setItem('theme', 'dark');
+            }
+        };
+
+        // Confirm Modal Helper
+        let confirmCallback = null;
+        function showConfirmModal(message, onConfirm) {
+            document.getElementById('confirm-modal-message').innerText = message;
+            confirmCallback = onConfirm;
+            const modal = document.getElementById('confirm-modal');
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+        }
+        window.resolveConfirmModal = function(confirmed) {
+            const modal = document.getElementById('confirm-modal');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+            if (confirmed && typeof confirmCallback === 'function') {
+                confirmCallback();
+            }
+            confirmCallback = null;
+        };
+
+        // Accordion Toggles
+        function bindAccordion(btnId, wrapperId, chevronId) {
+            document.getElementById(btnId)?.addEventListener('click', () => {
+                const wrapper = document.getElementById(wrapperId);
+                const chevron = document.getElementById(chevronId);
+                if (!wrapper) return;
+                const isHidden = wrapper.classList.contains('hidden');
+                wrapper.classList.toggle('hidden', !isHidden);
+                if (chevron) chevron.style.transform = isHidden ? 'rotate(180deg)' : 'rotate(0deg)';
+            });
+        }
+        bindAccordion('history-toggle-btn', 'admin-history-wrapper', 'history-chevron');
+        bindAccordion('socials-toggle-btn', 'admin-socials-wrapper', 'socials-chevron');
+        bindAccordion('admins-toggle-btn', 'admin-list-wrapper', 'admins-chevron');
+
+        // EmailJS Initialization
+        emailjs.init({ publicKey: "Qb2pm-_bzZaTba2GX" });
+
+        // Firebase Initialization
+        const firebaseConfig = {
+            apiKey: "AIzaSyBk_nlfUVFRIQIcO6F2zL68XHjsReY99gk",
+            authDomain: "sourabh-mazumdar.firebaseapp.com",
+            projectId: "sourabh-mazumdar",
+            storageBucket: "sourabh-mazumdar.firebasestorage.app",
+            messagingSenderId: "86814693733",
+            appId: "1:86814693733:web:0a84aa621b59ebe217e98c"
+        };
+
+        let db;
+        try {
+            const app = initializeApp(firebaseConfig);
+            db = getFirestore(app);
+        } catch (err) {
+            console.error("Firebase initialization failed:", err);
+        }
+
+        // State
+        let artworksList = [];
+        let adminUsersList = [];
+        let socialLinksList = [];
+        let historyList = [];
+        let homePosterData = null;
+
+        let gallerySortKey = 'year';
+        let gallerySearchQuery = '';
+        let isSortAscending = false;
+        let isAuthenticated = localStorage.getItem('isAdminLoggedIn') === 'true';
+
+        let currentActiveImages = [];
+        let currentImageIndex = 0;
+        let selectedArtworkForPurchase = null;
+        let isModalOpen = false;
+
+        // Global Escape Key Handler for All Modals
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape') {
+                closeArtModal();
+                closeAuthModal();
+                closeArtworkModal();
+                closeEditModal();
+                closeHistoryModal();
+                closeHomePosterModal();
+                closeSocialModal();
+                closeAddAdminModal();
+                resolveConfirmModal(false);
+            }
+        });
+
+        window.addEventListener('popstate', () => {
+            if (isModalOpen) closeArtModal(true);
+        });
+
+        if (isAuthenticated) enableAdminState();
+
+        function enableAdminState() {
+            isAuthenticated = true;
+            localStorage.setItem('isAdminLoggedIn', 'true');
+            document.getElementById('nav-admin-btn')?.classList.remove('hidden');
+            const dotBtn = document.getElementById('admin-login-dot');
+            if (dotBtn) {
+                dotBtn.classList.add('bg-m3-primary', 'border-m3-primary', 'admin-active-dot');
+                dotBtn.classList.remove('bg-m3-container');
+            }
+        }
+
+        window.logoutAdmin = function() {
+            localStorage.removeItem('isAdminLoggedIn');
+            isAuthenticated = false;
+            document.getElementById('nav-admin-btn')?.classList.add('hidden');
+            const dotBtn = document.getElementById('admin-login-dot');
+            if (dotBtn) {
+                dotBtn.classList.remove('bg-m3-primary', 'border-m3-primary', 'admin-active-dot');
+                dotBtn.classList.add('bg-m3-container');
+            }
+            switchTab('home');
+        };
+
+        window.switchTab = function(viewName) {
+            if (viewName === 'admin' && !isAuthenticated) {
+                openModalById('auth-modal');
+                return;
+            }
+            const mobileLabel = document.getElementById('mobile-current-tab');
+            if (mobileLabel) mobileLabel.innerText = viewName;
+
+            ['home', 'bio', 'gallery', 'timeline', 'contact', 'admin'].forEach(v => {
+                const el = document.getElementById(`view-${v}`);
+                const btn = document.getElementById(`nav-${v}-btn`);
+                if (v === viewName) {
+                    el?.classList.remove('hidden-view');
+                    el?.classList.add('visible-view');
+                    btn?.classList.add('nav-btn-active');
+                } else {
+                    el?.classList.add('hidden-view');
+                    el?.classList.remove('visible-view');
+                    btn?.classList.remove('nav-btn-active');
+                }
+            });
+            window.scrollTo({ top: 0, behavior: 'instant' });
+        };
+
+        // Consistent Modal Helpers (always toggle flex/hidden cleanly)
+        function openModalById(id) {
+            const el = document.getElementById(id);
+            if (!el) return;
+            el.classList.remove('hidden');
+            el.classList.add('flex');
+        }
+        function closeModalById(id) {
+            const el = document.getElementById(id);
+            if (!el) return;
+            el.classList.add('hidden');
+            el.classList.remove('flex');
+        }
+
+        window.handleDotClick = function() {
+            if (isAuthenticated) switchTab('admin');
+            else switchTab('home');
+        };
+
+        // Stealth Admin Login Trigger: Hold logo button + Space key for 10 seconds
+        let isLogoHeld = false;
+        let isSpaceHeld = false;
+        let adminHoldTimer = null;
+        const adminDotBtn = document.getElementById('admin-login-dot');
+
+        function startAdminHoldCheck() {
+            if (isAuthenticated || !isLogoHeld || !isSpaceHeld || adminHoldTimer) return;
+            adminDotBtn?.classList.add('admin-hold-active');
+            adminHoldTimer = setTimeout(() => {
+                adminHoldTimer = null;
+                isLogoHeld = false;
+                isSpaceHeld = false;
+                adminDotBtn?.classList.remove('admin-hold-active');
+                openModalById('auth-modal');
+            }, 10000);
+        }
+
+        function cancelAdminHold() {
+            if (adminHoldTimer) {
+                clearTimeout(adminHoldTimer);
+                adminHoldTimer = null;
+            }
+            adminDotBtn?.classList.remove('admin-hold-active');
+        }
+
+        function isTypingInField(target) {
+            if (!target) return false;
+            const tag = target.tagName;
+            return tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT' || target.isContentEditable;
+        }
+
+        if (adminDotBtn) {
+            adminDotBtn.addEventListener('click', window.handleDotClick);
+
+            const onLogoPress = () => {
+                if (isAuthenticated) return;
+                isLogoHeld = true;
+                startAdminHoldCheck();
+            };
+            const onLogoRelease = () => {
+                isLogoHeld = false;
+                cancelAdminHold();
+            };
+
+            adminDotBtn.addEventListener('pointerdown', onLogoPress);
+            adminDotBtn.addEventListener('pointerup', onLogoRelease);
+            adminDotBtn.addEventListener('pointercancel', onLogoRelease);
+            adminDotBtn.addEventListener('pointerleave', onLogoRelease);
+            adminDotBtn.addEventListener('mousedown', onLogoPress);
+            adminDotBtn.addEventListener('mouseup', onLogoRelease);
+            adminDotBtn.addEventListener('touchstart', onLogoPress, { passive: true });
+            adminDotBtn.addEventListener('touchend', onLogoRelease);
+        }
+
+        window.addEventListener('keydown', (e) => {
+            if (e.code !== 'Space' || isTypingInField(e.target)) return;
+            if (isLogoHeld) e.preventDefault();
+            if (!isSpaceHeld) {
+                isSpaceHeld = true;
+                startAdminHoldCheck();
+            }
+        });
+
+        window.addEventListener('keyup', (e) => {
+            if (e.code !== 'Space') return;
+            isSpaceHeld = false;
+            cancelAdminHold();
+        });
+
+        window.addEventListener('blur', () => {
+            isLogoHeld = false;
+            isSpaceHeld = false;
+            cancelAdminHold();
+        });
+
+        window.closeAuthModal = () => {
+            document.getElementById('auth-error')?.classList.add('hidden');
+            closeModalById('auth-modal');
+        };
+        window.openArtworkModal = () => openModalById('artwork-modal-overlay');
+        window.closeArtworkModal = () => {
+            closeModalById('artwork-modal-overlay');
+            const preview = document.getElementById('art-file-preview');
+            if (preview) { preview.innerHTML = ''; preview.classList.add('hidden'); }
+        };
+        window.openHistoryModal = () => openModalById('history-modal-overlay');
+        window.closeHistoryModal = () => closeModalById('history-modal-overlay');
+        window.openHomePosterModal = () => {
+            if (homePosterData) {
+                document.getElementById('hp-name').value = homePosterData.name || '';
+                document.getElementById('hp-start-date').value = homePosterData.startDate || '';
+                document.getElementById('hp-end-date').value = homePosterData.endDate || '';
+                document.getElementById('hp-location').value = homePosterData.location || '';
+                document.getElementById('hp-url').value = homePosterData.imageUrl || '';
+            }
+            openModalById('home-poster-modal');
+        };
+        window.closeHomePosterModal = () => closeModalById('home-poster-modal');
+        window.openSocialModal = () => openModalById('social-modal-overlay');
+        window.closeSocialModal = () => closeModalById('social-modal-overlay');
+        window.openAddAdminModal = () => openModalById('admin-modal-overlay');
+        window.closeAddAdminModal = () => closeModalById('admin-modal-overlay');
+        window.closeEditModal = () => {
+            closeModalById('edit-modal');
+            const preview = document.getElementById('edit-file-preview');
+            if (preview) { preview.innerHTML = ''; preview.classList.add('hidden'); }
+        };
+
+        window.toggleSoldPriceRequirement = function(isSold, priceInputId) {
+            const priceInput = document.getElementById(priceInputId);
+            if (priceInput) priceInput.required = !isSold;
+        };
+
+        window.handleCategoryChange = function() {
+            const selectVal = document.getElementById('art-category').value;
+            const customWrapper = document.getElementById('custom-category-wrapper');
+            customWrapper.classList.toggle('hidden', selectVal !== 'other');
+            document.getElementById('art-custom-medium').required = (selectVal === 'other');
+        };
+
+        window.handleEditCategoryChange = function() {
+            const selectVal = document.getElementById('edit-category').value;
+            const customWrapper = document.getElementById('edit-custom-category-wrapper');
+            customWrapper.classList.toggle('hidden', selectVal !== 'other');
+            document.getElementById('edit-custom-medium').required = (selectVal === 'other');
+        };
+
+        window.applySocialPreset = function(name, defaultLogoUrl) {
+            document.getElementById('social-name').value = name;
+            document.getElementById('social-logo-url').value = defaultLogoUrl;
+        };
+
+        window.updateHomeFileLabel = function(input) {
+            const label = document.getElementById('hp-file-label');
+            label.innerText = (input.files && input.files[0]) ? input.files[0].name : "Click to browse or drop poster image here";
+        };
+
+        window.updateSocialFileLabel = function(input) {
+            if (input.files && input.files[0]) document.getElementById('social-logo-url').value = '';
+        };
+
+        window.updateFilePreview = async function(input) {
+            const previewContainer = document.getElementById('art-file-preview');
+            previewContainer.innerHTML = '';
+            if (input.files && input.files.length > 0) {
+                previewContainer.classList.remove('hidden');
+                for (let i = 0; i < input.files.length; i++) {
+                    const base64 = await compressImage(input.files[i]);
+                    const img = document.createElement('img');
+                    img.src = base64;
+                    img.className = "w-full h-20 object-cover rounded-xl border border-m3-outline";
+                    previewContainer.appendChild(img);
+                }
+            } else {
+                previewContainer.classList.add('hidden');
+            }
+        };
+
+        window.updateEditFilePreview = async function(input) {
+            const previewContainer = document.getElementById('edit-file-preview');
+            previewContainer.innerHTML = '';
+            if (input.files && input.files.length > 0) {
+                previewContainer.classList.remove('hidden');
+                for (let i = 0; i < input.files.length; i++) {
+                    const base64 = await compressImage(input.files[i]);
+                    const img = document.createElement('img');
+                    img.src = base64;
+                    img.className = "w-full h-20 object-cover rounded-xl border border-m3-outline";
+                    previewContainer.appendChild(img);
+                }
+            } else {
+                previewContainer.classList.add('hidden');
+            }
+        };
+
+        // Artwork Detail Modal & Carousel
+        window.openArtModal = function(art) {
+            selectedArtworkForPurchase = art;
+            document.getElementById('modal-title').innerText = art.title || 'Untitled';
+            document.getElementById('modal-desc').innerText = art.desc || '';
+            document.getElementById('modal-medium').innerText = art.medium || 'Artwork';
+
+            const dim = document.getElementById('modal-dimensions');
+            if (art.dimensions) { dim.innerText = art.dimensions; dim.classList.remove('hidden'); }
+            else dim.classList.add('hidden');
+
+            const price = document.getElementById('modal-price');
+            if (art.price) { price.innerText = art.price; price.classList.remove('hidden'); }
+            else price.classList.add('hidden');
+
+            const buyBtn = document.getElementById('modal-buy-btn');
+            buyBtn.classList.toggle('hidden', !!art.isSold);
+
+            currentActiveImages = (art.imageUrls && Array.isArray(art.imageUrls) && art.imageUrls.length > 0)
+                ? art.imageUrls
+                : (art.imageUrl ? [art.imageUrl] : []);
+
+            currentImageIndex = 0;
+            updateModalImageViewer();
+            openModalById('art-modal');
+
+            isModalOpen = true;
+            history.pushState({ modalOpen: true }, '');
+        };
+
+        function updateModalImageViewer() {
+            const img = document.getElementById('modal-image');
+            const ph = document.getElementById('modal-placeholder');
+            const prevBtn = document.getElementById('modal-prev-btn');
+            const nextBtn = document.getElementById('modal-next-btn');
+            const thumbContainer = document.getElementById('modal-thumbnails');
+
+            if (currentActiveImages.length > 0) {
+                img.src = currentActiveImages[currentImageIndex];
+                img.classList.remove('hidden');
+                ph.classList.add('hidden');
+
+                if (currentActiveImages.length > 1) {
+                    prevBtn.classList.remove('hidden');
+                    nextBtn.classList.remove('hidden');
+                    thumbContainer.innerHTML = '';
+                    thumbContainer.classList.remove('hidden');
+                    currentActiveImages.forEach((url, idx) => {
+                        const thumb = document.createElement('img');
+                        thumb.src = url;
+                        thumb.className = `w-14 h-14 object-cover rounded-xl cursor-pointer border-2 transition-all ${idx === currentImageIndex ? 'border-m3-primary scale-105' : 'border-transparent opacity-55 hover:opacity-100'}`;
+                        thumb.onclick = () => { currentImageIndex = idx; updateModalImageViewer(); };
+                        thumbContainer.appendChild(thumb);
+                    });
+                } else {
+                    prevBtn.classList.add('hidden');
+                    nextBtn.classList.add('hidden');
+                    thumbContainer.classList.add('hidden');
+                }
+            } else {
+                img.classList.add('hidden');
+                ph.classList.remove('hidden');
+                prevBtn.classList.add('hidden');
+                nextBtn.classList.add('hidden');
+                thumbContainer.classList.add('hidden');
+            }
+        }
+
+        window.prevModalImage = function() {
+            if (currentActiveImages.length <= 1) return;
+            currentImageIndex = (currentImageIndex - 1 + currentActiveImages.length) % currentActiveImages.length;
+            updateModalImageViewer();
+        };
+
+        window.nextModalImage = function() {
+            if (currentActiveImages.length <= 1) return;
+            currentImageIndex = (currentImageIndex + 1) % currentActiveImages.length;
+            updateModalImageViewer();
+        };
+
+        window.closeArtModal = (fromPopState = false) => {
+            closeModalById('art-modal');
+            if (isModalOpen && !fromPopState) {
+                isModalOpen = false;
+                history.back();
+            } else {
+                isModalOpen = false;
+            }
+        };
+
+        window.requestToBuyCurrentArtwork = function() {
+            if (!selectedArtworkForPurchase) return;
+            const artTitle = selectedArtworkForPurchase.title || 'Untitled';
+            const artPrice = selectedArtworkForPurchase.price || '';
+            closeArtModal();
+            switchTab('contact');
+            document.getElementById('contact-subject').value = `Purchase Inquiry: ${artTitle}`;
+            document.getElementById('contact-message').value = `Hi!, I would Like to buy ${artTitle} worth ${artPrice}. hope to get you reply soon!`;
+            document.getElementById('contact-user-name').focus();
+        };
+
+        // Live Gallery Search
+        window.handleGallerySearch = function(value) {
+            gallerySearchQuery = (value || '').trim().toLowerCase();
+            const clearBtn = document.getElementById('clear-search-btn');
+            if (clearBtn) clearBtn.classList.toggle('hidden', gallerySearchQuery.length === 0);
+            renderGroupedGallery();
+        };
+
+        window.clearGallerySearch = function() {
+            const input = document.getElementById('gallery-search-input');
+            if (input) {
+                input.value = '';
+                input.focus();
+            }
+            gallerySearchQuery = '';
+            document.getElementById('clear-search-btn')?.classList.add('hidden');
+            renderGroupedGallery();
+        };
+
+        // Custom Sort Dropdown & Direction Labels
+        function updateSortOrderLabel() {
+            const labelEl = document.getElementById('sort-order-label');
+            if (!labelEl) return;
+            if (gallerySortKey === 'price') {
+                labelEl.innerText = isSortAscending ? 'LOW → HIGH' : 'HIGH → LOW';
+            } else {
+                labelEl.innerText = isSortAscending ? 'ASC' : 'DESC';
+            }
+        }
+
+        window.toggleCustomSortMenu = function() {
+            const menu = document.getElementById('sort-menu-options');
+            menu?.classList.toggle('hidden');
+        };
+
+        window.selectCustomSort = function(key, label) {
+            document.getElementById('selected-sort-label').innerText = label;
+            document.getElementById('sort-menu-options')?.classList.add('hidden');
+            changeGallerySortKey(key);
+        };
+
+        document.addEventListener('click', (e) => {
+            const dropdown = document.getElementById('custom-sort-dropdown');
+            if (dropdown && !dropdown.contains(e.target)) {
+                document.getElementById('sort-menu-options')?.classList.add('hidden');
+            }
+        });
+
+        window.changeGallerySortKey = function(key) {
+            gallerySortKey = key;
+            updateSortOrderLabel();
+            renderGroupedGallery();
+        };
+
+        window.toggleSortOrder = function() {
+            isSortAscending = !isSortAscending;
+            updateSortOrderLabel();
+            renderGroupedGallery();
+        };
+
+        function parsePriceNumber(price) {
+            if (price === null || price === undefined) return null;
+            const cleaned = String(price).replace(/[^0-9.]/g, '');
+            if (!cleaned) return null;
+            const num = parseFloat(cleaned);
+            return Number.isFinite(num) ? num : null;
+        }
+
+        function createArtworkCard(art) {
+            const card = document.createElement('div');
+            card.className = "m3-card m3-card-interactive p-5 space-y-3.5 cursor-pointer relative group";
+            card.onclick = () => openArtModal(art);
+
+            const previewImg = (art.imageUrls && art.imageUrls.length > 0) ? art.imageUrls[0] : art.imageUrl;
+            const imageCountBadge = (art.imageUrls && art.imageUrls.length > 1)
+                ? `<span class="absolute bottom-3 left-3 px-2.5 py-1 rounded-full bg-black/75 text-[10px] font-mono text-white flex items-center gap-1 z-10"><span class="material-symbols-outlined text-[14px]">photo_library</span> ${art.imageUrls.length}</span>`
+                : '';
+            const soldBadge = art.isSold
+                ? `<span class="absolute top-3 left-3 px-3 py-1 rounded-full bg-black/80 text-white border border-white/20 text-[10px] font-mono uppercase tracking-widest z-10 pointer-events-none">Sold</span>`
+                : '';
+
+            card.innerHTML = `
+                <div class="w-full h-52 bg-black rounded-[18px] overflow-hidden flex items-center justify-center relative border border-m3-outline">
+                    ${previewImg ? `<img src="${previewImg}" alt="${art.title || 'Artwork'}" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" />` : `<span class="text-xs font-mono text-neutral-500">No Image</span>`}
+                    ${soldBadge}
+                    ${imageCountBadge}
+                    ${isAuthenticated ? `
+                        <div class="absolute top-3 right-3 flex gap-1.5 z-20" onclick="event.stopPropagation()">
+                            <button onclick="toggleSoldStatus('${art.id}', ${!art.isSold})" title="${art.isSold ? 'Mark Available' : 'Mark Sold'}" class="w-8 h-8 rounded-full bg-black/80 text-white hover:bg-black flex items-center justify-center transition-colors cursor-pointer"><span class="material-symbols-outlined text-[16px]">check_circle</span></button>
+                            <button onclick="openEditModal('${art.id}')" title="Edit" class="w-8 h-8 rounded-full bg-black/80 text-white hover:bg-black flex items-center justify-center transition-colors cursor-pointer"><span class="material-symbols-outlined text-[16px]">edit</span></button>
+                            <button onclick="deleteArtRecord('${art.id}')" title="Delete" class="w-8 h-8 rounded-full bg-black/80 text-white hover:bg-black flex items-center justify-center transition-colors cursor-pointer"><span class="material-symbols-outlined text-[16px]">delete</span></button>
+                        </div>
+                    ` : ''}
+                </div>
+                <div>
+                    <div class="flex justify-between items-start gap-2">
+                        <h4 class="font-medium text-base text-m3-on leading-snug">${art.title || 'Untitled'}</h4>
+                        <span class="text-xs font-mono text-m3-variant shrink-0">${art.year || ''}</span>
+                    </div>
+                    <p class="text-xs text-m3-variant mt-0.5">${art.medium || ''}</p>
+                    <div class="flex flex-wrap items-center gap-2 mt-3 font-mono text-[11px]">
+                        ${art.dimensions ? `<span class="text-m3-variant bg-m3-container border border-m3-outline px-2.5 py-1 rounded-full">${art.dimensions}</span>` : ''}
+                        ${art.price ? `<span class="text-m3-on font-semibold bg-m3-container border border-m3-outline px-2.5 py-1 rounded-full">${art.price}</span>` : ''}
+                    </div>
+                </div>`;
+            return card;
+        }
+
+        function renderGroupedGallery() {
+            const container = document.getElementById('gallery-grouped-sections');
+            if (!container) return;
+            container.innerHTML = '';
+
+            const filteredArtworks = artworksList.filter(art => {
+                if (!gallerySearchQuery) return true;
+                const haystack = [
+                    art.title,
+                    art.medium,
+                    art.year,
+                    art.dimensions,
+                    art.price,
+                    art.desc
+                ].map(v => (v || '').toString().toLowerCase()).join(' ');
+                return haystack.includes(gallerySearchQuery);
+            });
+
+            if (filteredArtworks.length === 0) {
+                container.innerHTML = `<div class="m3-card py-20 text-center text-m3-variant font-mono text-xs">No collection items match your search.</div>`;
+                return;
+            }
+
+            // Price sort: one continuous low-to-high or high-to-low grid (not grouped by exact price)
+            if (gallerySortKey === 'price') {
+                const sortedByPrice = [...filteredArtworks].sort((a, b) => {
+                    const priceA = parsePriceNumber(a.price);
+                    const priceB = parsePriceNumber(b.price);
+
+                    if (priceA === null && priceB === null) return 0;
+                    if (priceA === null) return 1;
+                    if (priceB === null) return -1;
+
+                    return isSortAscending ? priceA - priceB : priceB - priceA;
+                });
+
+                const section = document.createElement('div');
+                section.className = "space-y-4";
+                section.innerHTML = `
+                    <div class="flex items-center gap-3 border-b border-m3-outline pb-2.5">
+                        <h3 class="text-xl font-medium uppercase tracking-wider text-m3-on">Price: </h3>
+                        <span class="text-xs font-mono text-m3-variant">(${sortedByPrice.length} ${sortedByPrice.length === 1 ? 'item' : 'items'})</span>
+                    </div>
+                    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6"></div>
+                `;
+                const grid = section.querySelector('.grid');
+                sortedByPrice.forEach(art => grid.appendChild(createArtworkCard(art)));
+                container.appendChild(section);
+                return;
+            }
+
+            const groups = {};
+            filteredArtworks.forEach(art => {
+                let groupVal = '';
+                if (gallerySortKey === 'title') {
+                    const titleStr = (art.title || '').trim();
+                    groupVal = titleStr.length > 0 ? titleStr.charAt(0).toUpperCase() : '#';
+                } else {
+                    groupVal = (art[gallerySortKey] || 'Other').toString().trim() || 'Other';
+                }
+
+                if (!groups[groupVal]) groups[groupVal] = [];
+                groups[groupVal].push(art);
+            });
+
+            const groupKeys = Object.keys(groups).sort((a, b) => {
+                if (gallerySortKey === 'year') {
+                    const numA = parseFloat(a.replace(/[^0-9.]/g, '')) || 0;
+                    const numB = parseFloat(b.replace(/[^0-9.]/g, '')) || 0;
+                    return isSortAscending ? numA - numB : numB - numA;
+                }
+                return isSortAscending
+                    ? a.localeCompare(b, undefined, { sensitivity: 'base' })
+                    : b.localeCompare(a, undefined, { sensitivity: 'base' });
+            });
+
+            groupKeys.forEach(key => {
+                if (gallerySortKey === 'title') {
+                    groups[key].sort((a, b) => {
+                        const titleA = (a.title || '').toLowerCase();
+                        const titleB = (b.title || '').toLowerCase();
+                        return isSortAscending ? titleA.localeCompare(titleB) : titleB.localeCompare(titleA);
+                    });
+                }
+
+                const section = document.createElement('div');
+                section.className = "space-y-4";
+                section.innerHTML = `
+                    <div class="flex items-center gap-3 border-b border-m3-outline pb-2.5">
+                        <h3 class="text-xl font-medium uppercase tracking-wider text-m3-on">${key}</h3>
+                        <span class="text-xs font-mono text-m3-variant">(${groups[key].length} ${groups[key].length === 1 ? 'item' : 'items'})</span>
+                    </div>
+                    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6"></div>
+                `;
+                const grid = section.querySelector('.grid');
+                groups[key].forEach(art => grid.appendChild(createArtworkCard(art)));
+                container.appendChild(section);
+            });
+        }
+
+        // 10-Second Simultaneous Space + Pointer/Touch Hold for Admin Login
+        (function setupAdminHoldTrigger() {
+            const HOLD_DURATION_MS = 10000;
+            const RING_CIRCUMFERENCE = 2 * Math.PI * 18; // ~113.097
+
+            const dotBtn = document.getElementById('admin-login-dot');
+            const ringCircle = document.getElementById('admin-hold-ring-circle');
+            if (!dotBtn || !ringCircle) return;
+
+            ringCircle.style.strokeDasharray = RING_CIRCUMFERENCE.toFixed(3);
+            ringCircle.style.strokeDashoffset = RING_CIRCUMFERENCE.toFixed(3);
+
+            let isPointerDown = false;
+            let isSpaceDown = false;
+            let holdStartTime = null;
+            let holdRafId = null;
+            let holdCompleted = false;
+            let suppressNextClick = false;
+
+            function isEditableTarget(target) {
+                if (!target || !(target instanceof Element)) return false;
+                return Boolean(target.closest('input, textarea, select, [contenteditable="true"]'));
+            }
+
+            function setRingProgress(progress) {
+                const clamped = Math.max(0, Math.min(1, progress));
+                const offset = RING_CIRCUMFERENCE * (1 - clamped);
+                ringCircle.style.strokeDashoffset = offset.toFixed(3);
+            }
+
+            function stopHoldTimer(resetRing = true) {
+                if (holdRafId !== null) {
+                    cancelAnimationFrame(holdRafId);
+                    holdRafId = null;
+                }
+                holdStartTime = null;
+                dotBtn.classList.remove('is-holding');
+                if (resetRing) {
+                    setRingProgress(0);
+                }
+            }
+
+            function tickHold(now) {
+                if (isAuthenticated || !isPointerDown || !isSpaceDown) {
+                    stopHoldTimer(true);
+                    return;
+                }
+                if (holdStartTime === null) holdStartTime = now;
+                const elapsed = now - holdStartTime;
+                const progress = elapsed / HOLD_DURATION_MS;
+                setRingProgress(progress);
+
+                if (elapsed >= HOLD_DURATION_MS) {
+                    holdCompleted = true;
+                    suppressNextClick = true;
+                    isPointerDown = false;
+                    stopHoldTimer(true);
+                    openModalById('auth-modal');
+                    return;
+                }
+                holdRafId = requestAnimationFrame(tickHold);
+            }
+
+            function syncHoldState() {
+                if (isAuthenticated) {
+                    stopHoldTimer(true);
+                    return;
+                }
+                if (isPointerDown && isSpaceDown && holdRafId === null && !holdCompleted) {
+                    holdStartTime = performance.now();
+                    dotBtn.classList.add('is-holding');
+                    holdRafId = requestAnimationFrame(tickHold);
+                } else if ((!isPointerDown || !isSpaceDown) && holdRafId !== null) {
+                    suppressNextClick = true;
+                    stopHoldTimer(true);
+                }
+            }
+
+            dotBtn.addEventListener('pointerdown', (e) => {
+                if (e.button !== undefined && e.button !== 0 && e.pointerType === 'mouse') return;
+                holdCompleted = false;
+                suppressNextClick = false;
+                isPointerDown = true;
+                try { dotBtn.setPointerCapture(e.pointerId); } catch (_) {}
+                syncHoldState();
+            });
+
+            function handlePointerRelease(e) {
+                if (!isPointerDown) return;
+                if (e && e.pointerId !== undefined) {
+                    try { dotBtn.releasePointerCapture(e.pointerId); } catch (_) {}
+                }
+                isPointerDown = false;
+                syncHoldState();
+            }
+
+            dotBtn.addEventListener('pointerup', handlePointerRelease);
+            dotBtn.addEventListener('pointercancel', () => {
+                isPointerDown = false;
+                holdCompleted = false;
+                suppressNextClick = true;
+                stopHoldTimer(true);
+            });
+
+            dotBtn.addEventListener('click', (e) => {
+                if (suppressNextClick) {
+                    e.preventDefault();
+                    e.stopImmediatePropagation();
+                    suppressNextClick = false;
+                    holdCompleted = false;
+                    return;
+                }
+                window.handleDotClick();
+            }, true);
+
+            window.addEventListener('keydown', (e) => {
+                if (e.code !== 'Space' && e.key !== ' ') return;
+                if (isEditableTarget(e.target)) return;
+                if (isPointerDown) {
+                    e.preventDefault();
+                }
+                if (!isSpaceDown) {
+                    isSpaceDown = true;
+                    syncHoldState();
+                }
+            });
+
+            window.addEventListener('keyup', (e) => {
+                if (e.code !== 'Space' && e.key !== ' ') return;
+                if (isSpaceDown) {
+                    isSpaceDown = false;
+                    syncHoldState();
+                }
+            });
+
+            window.addEventListener('blur', () => {
+                isPointerDown = false;
+                isSpaceDown = false;
+                holdCompleted = false;
+                suppressNextClick = false;
+                stopHoldTimer(true);
+            });
+        })();
+
+        // Firestore Listeners
+        if (db) {
+            try {
+                onSnapshot(query(collection(db, "artworks"), orderBy("createdAt", "desc")), (snapshot) => {
+                    artworksList = snapshot.docs.map(d => ({ id: d.id, ...d.data() }));
+                    renderGroupedGallery();
+                }, (error) => console.error("Artworks snapshot error:", error));
+
+                onSnapshot(collection(db, "admin_users"), (snapshot) => {
+                    adminUsersList = snapshot.docs.map(d => ({ id: d.id, ...d.data() }));
+                    renderAdminUserList();
+                }, (error) => console.error("Admin users snapshot error:", error));
+
+                onSnapshot(collection(db, "social_links"), (snapshot) => {
+                    socialLinksList = snapshot.docs.map(d => ({ id: d.id, ...d.data() }));
+                    renderSocials();
+                    renderAdminSocialsList();
+                }, (error) => console.error("Social links snapshot error:", error));
+
+                onSnapshot(collection(db, "history_records"), (snapshot) => {
+                    historyList = snapshot.docs.map(d => ({ id: d.id, ...d.data() }));
+                    renderHistoryView();
+                    renderAdminHistoryList();
+                }, (error) => console.error("History records snapshot error:", error));
+
+                onSnapshot(doc(db, "settings", "home_poster"), (docSnap) => {
+                    homePosterData = docSnap.exists() ? docSnap.data() : null;
+                    renderHomePoster(homePosterData);
+                }, (error) => console.error("Home poster snapshot error:", error));
+            } catch (err) {
+                console.error("Error setting up listeners:", err);
+            }
+        }
+
+        function renderHomePoster(data) {
+            const container = document.getElementById('home-poster-container');
+            if (!container) return;
+            if (!data || (!data.imageUrl && !data.name)) {
+                container.innerHTML = `
+                    <div class="m3-card p-14 text-center space-y-3">
+                        <span class="material-symbols-outlined text-4xl text-m3-variant">image</span>
+                        <h3 class="text-lg font-medium text-m3-on">No active exhibit posted yet.</h3>
+                        <p class="text-xs text-m3-variant max-w-sm mx-auto">Log in as admin to configure the home exhibit poster, dates, and location.</p>
+                    </div>`;
+            } else {
+                const today = new Date().toISOString().split('T')[0];
+                const isExpired = data.endDate && data.endDate < today;
+                const dateClass = isExpired
+                    ? "bg-m3-container text-m3-variant border-m3-outline"
+                    : "bg-m3-primary text-m3-onPrimary border-m3-primary";
+
+                container.innerHTML = `
+                    <div class="m3-card p-5 sm:p-8 space-y-6 max-w-2xl mx-auto text-center">
+                        <div class="w-full bg-black rounded-[20px] overflow-hidden flex items-center justify-center border border-m3-outline p-3 sm:p-4">
+                            ${data.imageUrl ? `<img src="${data.imageUrl}" alt="${data.name || 'Exhibit Poster'}" class="max-h-[70vh] w-auto h-auto min-h-[260px] object-contain rounded-xl" />` : `<span class="text-xs font-mono text-neutral-500 py-12">No Poster Image</span>`}
+                        </div>
+                        <div class="space-y-3">
+                            <h3 class="text-2xl sm:text-3xl font-light text-m3-on tracking-tight">${data.name || ''}</h3>
+                            <div class="flex flex-wrap justify-center gap-2.5 pt-1 font-mono text-xs">
+                                <span class="px-4 py-1.5 border rounded-full font-medium ${dateClass}">${data.startDate || ''} &mdash; ${data.endDate || ''} ${isExpired ? '(Ended)' : ''}</span>
+                                <span class="px-4 py-1.5 border border-m3-outline rounded-full bg-m3-container text-m3-on flex items-center gap-1.5">
+                                    <span class="material-symbols-outlined text-[15px]">location_on</span>
+                                    ${data.location || ''}
+                                </span>
+                            </div>
+                        </div>
+                    </div>`;
+            }
+        }
+
+        function renderHistoryView() {
+            const container = document.getElementById('history-container');
+            if (!container) return;
+            container.innerHTML = '';
+
+            if (historyList.length === 0) {
+                container.innerHTML = `<div class="m3-card p-10 text-center text-m3-variant font-mono text-xs">No history items added yet.</div>`;
+                return;
+            }
+
+            const categories = {};
+            historyList.forEach(item => {
+                const cat = item.category || 'GENERAL';
+                if (!categories[cat]) categories[cat] = [];
+                categories[cat].push(item);
+            });
+
+            Object.keys(categories).forEach(cat => {
+                const catBlock = document.createElement('div');
+                catBlock.className = "m3-card p-6 sm:p-8 space-y-4";
+                catBlock.innerHTML = `<h3 class="text-[11px] font-mono uppercase tracking-[0.2em] text-m3-variant border-b border-m3-outline pb-3">${cat}</h3><ul class="text-m3-on/90 space-y-3"></ul>`;
+                const ul = catBlock.querySelector('ul');
+
+                categories[cat].sort((a, b) => (b.year || '').localeCompare(a.year || ''));
+
+                categories[cat].forEach(h => {
+                    const li = document.createElement('li');
+                    li.className = "flex items-start gap-3";
+                    li.innerHTML = `<span class="w-1.5 h-1.5 rounded-full bg-m3-primary mt-2 shrink-0"></span><span class="leading-relaxed"><strong class="text-m3-on font-semibold font-mono text-xs mr-1.5">${h.year}:</strong> ${h.desc}</span>`;
+                    ul.appendChild(li);
+                });
+
+                container.appendChild(catBlock);
+            });
+        }
+
+        function renderSocials() {
+            const container = document.getElementById('contact-socials-list');
+            if (!container) return;
+            if (socialLinksList.length === 0) {
+                container.innerHTML = `<span class="text-xs text-m3-variant font-mono">No socials added yet.</span>`;
+                return;
+            }
+            container.innerHTML = '';
+            socialLinksList.forEach(soc => {
+                const wrap = document.createElement('div');
+                wrap.className = "relative group";
+                wrap.innerHTML = `
+                    <a href="${soc.link}" target="_blank" rel="noopener noreferrer" class="flex items-center justify-center w-11 h-11 rounded-2xl bg-m3-low border border-m3-outline hover:bg-m3-container hover:scale-105 transition-all">
+                        <img src="${soc.logoUrl}" alt="${soc.name}" class="w-5 h-5 object-contain rounded grayscale group-hover:grayscale-0 transition-all" />
+                    </a>
+                    <div class="absolute left-1/2 -translate-x-1/2 bottom-full mb-2 hidden group-hover:flex flex-col bg-m3-primary text-m3-onPrimary text-[10px] font-mono p-2.5 rounded-xl shadow-xl whitespace-nowrap z-30 pointer-events-none">
+                        <span class="font-bold">${soc.name}</span>
+                        <span class="opacity-80">${soc.username}</span>
+                    </div>
+                `;
+                container.appendChild(wrap);
+            });
+        }
+
+        function renderAdminSocialsList() {
+            const listEl = document.getElementById('admin-socials-list');
+            if (!listEl) return;
+            listEl.innerHTML = socialLinksList.length === 0 ? `<div class="text-m3-variant text-[11px]">No records.</div>` : '';
+            socialLinksList.forEach(s => {
+                const item = document.createElement('div');
+                item.className = "flex justify-between items-center p-3 border border-m3-outline rounded-2xl bg-m3-low text-xs text-m3-on";
+                item.innerHTML = `<span class="truncate pr-2">${s.name} (${s.username})</span> <button onclick="deleteSocial('${s.id}')" class="w-6 h-6 rounded-full hover:bg-m3-high flex items-center justify-center text-m3-variant hover:text-m3-on cursor-pointer shrink-0">&times;</button>`;
+                listEl.appendChild(item);
+            });
+        }
+
+        function renderAdminHistoryList() {
+            const listEl = document.getElementById('admin-history-list');
+            if (!listEl) return;
+            listEl.innerHTML = historyList.length === 0 ? `<div class="text-m3-variant text-[11px]">No records.</div>` : '';
+            historyList.forEach(h => {
+                const item = document.createElement('div');
+                item.className = "flex justify-between items-center p-3 border border-m3-outline rounded-2xl bg-m3-low text-xs text-m3-on";
+                item.innerHTML = `<span class="truncate pr-2">[${h.category}] ${h.year}</span> <button onclick="deleteHistory('${h.id}')" class="w-6 h-6 rounded-full hover:bg-m3-high flex items-center justify-center text-m3-variant hover:text-m3-on cursor-pointer shrink-0">&times;</button>`;
+                listEl.appendChild(item);
+            });
+        }
+
+        function renderAdminUserList() {
+            const listEl = document.getElementById('admin-list');
+            if (!listEl) return;
+            listEl.innerHTML = `<div class="flex justify-between items-center p-3 border border-m3-outline rounded-2xl bg-m3-low text-xs text-m3-on"><span>SourabhMz</span><span class="text-[10px] text-m3-variant uppercase">Master</span></div>`;
+            adminUsersList.forEach(u => {
+                const item = document.createElement('div');
+                item.className = "flex justify-between items-center p-3 border border-m3-outline rounded-2xl bg-m3-low text-xs text-m3-on";
+                item.innerHTML = `<span class="truncate pr-2">${u.username}</span> <button onclick="deleteAdminUser('${u.id}')" class="w-6 h-6 rounded-full hover:bg-m3-high flex items-center justify-center text-m3-variant hover:text-m3-on cursor-pointer shrink-0">&times;</button>`;
+                listEl.appendChild(item);
+            });
+        }
+
+        window.openEditModal = function(id) {
+            const art = artworksList.find(a => a.id === id);
+            if (!art) return;
+            document.getElementById('edit-doc-id').value = art.id;
+            document.getElementById('edit-title').value = art.title || '';
+
+            const dropdown = document.getElementById('edit-category');
+            const customInput = document.getElementById('edit-custom-medium');
+            const standardOptions = Array.from(dropdown.options).map(o => o.value);
+
+            if (standardOptions.includes(art.medium)) {
+                dropdown.value = art.medium;
+                document.getElementById('edit-custom-category-wrapper').classList.add('hidden');
+                customInput.value = '';
+            } else {
+                dropdown.value = 'other';
+                document.getElementById('edit-custom-category-wrapper').classList.remove('hidden');
+                customInput.value = art.medium || '';
+            }
+
+            document.getElementById('edit-year').value = art.year || '';
+            document.getElementById('edit-dimensions').value = art.dimensions || '';
+            document.getElementById('edit-price').value = art.price || '';
+            document.getElementById('edit-sold').checked = !!art.isSold;
+            document.getElementById('edit-desc').value = art.desc || '';
+            document.getElementById('edit-url').value = art.imageUrl || '';
+            openModalById('edit-modal');
+        };
+
+        window.toggleSoldStatus = async function(id, newStatus) {
+            await updateDoc(doc(db, "artworks", id), { isSold: newStatus });
+        };
+
+        window.deleteArtRecord = (id) => showConfirmModal("Delete this artwork record permanently?", async () => await deleteDoc(doc(db, "artworks", id)));
+        window.deleteSocial = (id) => showConfirmModal("Delete this social network link?", async () => await deleteDoc(doc(db, "social_links", id)));
+        window.deleteHistory = (id) => showConfirmModal("Delete this history entry?", async () => await deleteDoc(doc(db, "history_records", id)));
+        window.deleteAdminUser = (id) => showConfirmModal("Remove this admin account?", async () => await deleteDoc(doc(db, "admin_users", id)));
+
+        // Magnetic Auto-Snap Slide-to-Enter Auth Logic
+        const slideTrack = document.getElementById('slide-track');
+        const slideHandle = document.getElementById('slide-handle');
+        const slideFill = document.getElementById('slide-fill');
+        let isDragging = false;
+        let startX = 0;
+        let currentTranslate = 0;
+        let isAutoTriggered = false;
+
+        function handleLoginAction() {
+            const p = document.getElementById('login-password').value.trim();
+            if (p === "1166@KrishSou" || adminUsersList.some(usr => usr.password === p)) {
+                document.getElementById('login-password').value = '';
+                document.getElementById('auth-error').classList.add('hidden');
+                closeAuthModal();
+                enableAdminState();
+                switchTab('admin');
+                resetSlider();
+            } else {
+                document.getElementById('auth-error').classList.remove('hidden');
+                resetSlider();
+            }
+        }
+
+        function resetSlider() {
+            isDragging = false;
+            isAutoTriggered = false;
+            currentTranslate = 0;
+            slideHandle.style.transition = 'transform 0.4s cubic-bezier(0.2, 0, 0, 1)';
+            slideFill.style.transition = 'width 0.4s cubic-bezier(0.2, 0, 0, 1)';
+            slideHandle.style.transform = `translateX(0px)`;
+            slideFill.style.width = `0px`;
+        }
+
+        function processMove(clientX) {
+            if (!isDragging || isAutoTriggered) return;
+            const trackWidth = slideTrack.clientWidth - slideHandle.clientWidth - 8;
+            const threshold = trackWidth * 0.5;
+            let diff = (clientX - startX) * 0.65;
+            if (diff < 0) diff = 0;
+            if (diff > trackWidth) diff = trackWidth;
+
+            if (diff >= threshold) {
+                isAutoTriggered = true;
+                isDragging = false;
+                slideHandle.style.transition = 'transform 0.3s cubic-bezier(0.2, 0, 0, 1)';
+                slideFill.style.transition = 'width 0.3s cubic-bezier(0.2, 0, 0, 1)';
+                slideHandle.style.transform = `translateX(${trackWidth}px)`;
+                slideFill.style.width = `${trackWidth + 20}px`;
+                setTimeout(() => handleLoginAction(), 200);
+                return;
+            }
+            currentTranslate = diff;
+            slideHandle.style.transform = `translateX(${currentTranslate}px)`;
+            slideFill.style.width = `${currentTranslate + 20}px`;
+        }
+
+        function stopDrag() {
+            if (!isDragging) return;
+            isDragging = false;
+            if (!isAutoTriggered) resetSlider();
+        }
+
+        slideHandle?.addEventListener('mousedown', (e) => {
+            if (isAutoTriggered) return;
+            isDragging = true;
+            startX = e.clientX;
+            slideHandle.style.transition = 'none';
+            slideFill.style.transition = 'none';
+        });
+        window.addEventListener('mousemove', (e) => processMove(e.clientX));
+        window.addEventListener('mouseup', stopDrag);
+
+        slideHandle?.addEventListener('touchstart', (e) => {
+            if (isAutoTriggered) return;
+            isDragging = true;
+            startX = e.touches[0].clientX;
+            slideHandle.style.transition = 'none';
+            slideFill.style.transition = 'none';
+        }, { passive: true });
+        window.addEventListener('touchmove', (e) => {
+            if (e.touches && e.touches[0]) processMove(e.touches[0].clientX);
+        }, { passive: true });
+        window.addEventListener('touchend', stopDrag);
+
+        document.getElementById('login-form').addEventListener('submit', (e) => {
+            e.preventDefault();
+            handleLoginAction();
+        });
+
+        function compressImage(file) {
+            return new Promise((resolve) => {
+                const reader = new FileReader();
+                reader.readAsDataURL(file);
+                reader.onload = (e) => resolve(e.target.result);
+                reader.onerror = () => resolve('');
+            });
+        }
+
+        // Form Submissions
+        document.getElementById('home-poster-form').addEventListener('submit', async (e) => {
+            e.preventDefault();
+            const file = document.getElementById('hp-file').files[0];
+            let posterUrl = document.getElementById('hp-url').value.trim();
+            if (file) posterUrl = await compressImage(file);
+            await setDoc(doc(db, "settings", "home_poster"), {
+                name: document.getElementById('hp-name').value.trim(),
+                startDate: document.getElementById('hp-start-date').value,
+                endDate: document.getElementById('hp-end-date').value,
+                location: document.getElementById('hp-location').value.trim(),
+                imageUrl: posterUrl,
+                updatedAt: serverTimestamp()
+            });
+            closeHomePosterModal();
+        });
+
+        document.getElementById('history-form').addEventListener('submit', async (e) => {
+            e.preventDefault();
+            await addDoc(collection(db, "history_records"), {
+                category: document.getElementById('hist-category').value.trim().toUpperCase(),
+                year: document.getElementById('hist-year').value.trim(),
+                desc: document.getElementById('hist-desc').value.trim(),
+                createdAt: serverTimestamp()
+            });
+            document.getElementById('history-form').reset();
+            closeHistoryModal();
+        });
+
+        document.getElementById('social-form').addEventListener('submit', async (e) => {
+            e.preventDefault();
+            const file = document.getElementById('social-file').files[0];
+            let logoData = document.getElementById('social-logo-url').value.trim();
+            if (file) logoData = await compressImage(file);
+            await addDoc(collection(db, "social_links"), {
+                name: document.getElementById('social-name').value.trim(),
+                link: document.getElementById('social-link').value.trim(),
+                username: document.getElementById('social-username').value.trim(),
+                logoUrl: logoData,
+                createdAt: serverTimestamp()
+            });
+            document.getElementById('social-form').reset();
+            closeSocialModal();
+        });
+
+        document.getElementById('artwork-form').addEventListener('submit', async (e) => {
+            e.preventDefault();
+            const fileInput = document.getElementById('art-file');
+            let imageUrls = [];
+            if (fileInput.files && fileInput.files.length > 0) {
+                for (let i = 0; i < fileInput.files.length; i++) {
+                    const base64 = await compressImage(fileInput.files[i]);
+                    if (base64) imageUrls.push(base64);
+                }
+            }
+            const singleUrl = document.getElementById('art-url').value.trim();
+            if (singleUrl && !imageUrls.includes(singleUrl)) imageUrls.push(singleUrl);
+
+            const catVal = document.getElementById('art-category').value;
+            const finalMedium = catVal === 'other' ? document.getElementById('art-custom-medium').value.trim() : catVal;
+
+            await addDoc(collection(db, "artworks"), {
+                title: document.getElementById('art-title').value.trim(),
+                medium: finalMedium,
+                year: document.getElementById('art-year').value.trim(),
+                dimensions: document.getElementById('art-dimensions').value.trim(),
+                price: document.getElementById('art-price').value.trim(),
+                isSold: document.getElementById('art-sold').checked,
+                desc: document.getElementById('art-desc').value.trim(),
+                imageUrls: imageUrls,
+                imageUrl: imageUrls[0] || '',
+                createdAt: serverTimestamp()
+            });
+            document.getElementById('artwork-form').reset();
+            document.getElementById('custom-category-wrapper').classList.add('hidden');
+            closeArtworkModal();
+        });
+
+        document.getElementById('edit-art-form').addEventListener('submit', async (e) => {
+            e.preventDefault();
+            const docId = document.getElementById('edit-doc-id').value;
+            const fileInput = document.getElementById('edit-file');
+            const existingArt = artworksList.find(a => a.id === docId) || {};
+            let imageUrls = existingArt.imageUrls ? [...existingArt.imageUrls] : (existingArt.imageUrl ? [existingArt.imageUrl] : []);
+
+            if (fileInput.files && fileInput.files.length > 0) {
+                for (let i = 0; i < fileInput.files.length; i++) {
+                    const base64 = await compressImage(fileInput.files[i]);
+                    if (base64) imageUrls.push(base64);
+                }
+            }
+            const singleUrl = document.getElementById('edit-url').value.trim();
+            if (singleUrl && !imageUrls.includes(singleUrl)) imageUrls.push(singleUrl);
+
+            const catVal = document.getElementById('edit-category').value;
+            const finalMedium = catVal === 'other' ? document.getElementById('edit-custom-medium').value.trim() : catVal;
+
+            await updateDoc(doc(db, "artworks", docId), {
+                title: document.getElementById('edit-title').value.trim(),
+                medium: finalMedium,
+                year: document.getElementById('edit-year').value.trim(),
+                dimensions: document.getElementById('edit-dimensions').value.trim(),
+                price: document.getElementById('edit-price').value.trim(),
+                isSold: document.getElementById('edit-sold').checked,
+                desc: document.getElementById('edit-desc').value.trim(),
+                imageUrls: imageUrls,
+                imageUrl: imageUrls[0] || ''
+            });
+            closeEditModal();
+        });
+
+        document.getElementById('add-user-form').addEventListener('submit', async (e) => {
+            e.preventDefault();
+            await addDoc(collection(db, "admin_users"), {
+                username: document.getElementById('new-admin-user').value.trim(),
+                password: document.getElementById('new-admin-pass').value.trim(),
+                createdAt: serverTimestamp()
+            });
+            document.getElementById('add-user-form').reset();
+            closeAddAdminModal();
+        });
+
+        document.getElementById('contact-form').addEventListener('submit', function(e) {
+            e.preventDefault();
+            const btn = document.getElementById('contact-submit-btn');
+            const statusMsg = document.getElementById('contact-status');
+            btn.disabled = true;
+            btn.innerText = "Sending Message...";
+
+            emailjs.sendForm('Sourabh_mazumdar', 'Sm_web', this)
+                .then(() => {
+                    statusMsg.innerText = "Message sent successfully!";
+                    statusMsg.classList.remove('hidden');
+                    document.getElementById('contact-form').reset();
+                }, (error) => {
+                    statusMsg.innerText = "Failed to send message: " + (error.text || "Check EmailJS credentials");
+                    statusMsg.classList.remove('hidden');
+                })
+                .finally(() => {
+                    btn.disabled = false;
+                    btn.innerText = "Send Message";
+                });
+        });
+    </script>
+</body>
+</html>
