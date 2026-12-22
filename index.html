@@ -6,15 +6,14 @@
     <title>Sourabh Mazumdar — Sculptor & Artist</title>
     <link rel="icon" type="image/png" href="logo.svg">
 
-    <!-- Google Fonts: Inter & Material Symbols Outlined -->
+    <!-- Google Fonts: Plus Jakarta Sans (Google Sans / M3 Display style) & Material Symbols Outlined -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
     <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,300..500,0..1,-50..200" rel="stylesheet">
 
-    <!-- Tailwind CSS & EmailJS -->
+    <!-- Tailwind CSS -->
     <script src="https://cdn.tailwindcss.com"></script>
-    <script type="text/javascript" src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script>
 
     <!-- Prevent Light/Dark Flash on Reload -->
     <script>
@@ -37,8 +36,8 @@
             theme: {
                 extend: {
                     fontFamily: {
-                        sans: ['Inter', '-apple-system', 'BlinkMacSystemFont', 'sans-serif'],
-                        mono: ['ui-monospace', 'SFMono-Regular', 'Menlo', 'Monaco', 'Consolas', 'monospace'],
+                        sans: ['"Plus Jakarta Sans"', '"Google Sans"', '-apple-system', 'BlinkMacSystemFont', 'sans-serif'],
+                        display: ['"Plus Jakarta Sans"', '"Google Sans"', 'sans-serif'],
                     },
                     colors: {
                         m3: {
@@ -88,16 +87,21 @@
         }
 
         body {
-            font-family: 'Inter', -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", sans-serif;
+            font-family: "Plus Jakarta Sans", "Google Sans", -apple-system, BlinkMacSystemFont, sans-serif;
             background-color: var(--md-bg);
             color: var(--md-on-surface);
-            letter-spacing: -0.015em;
+            letter-spacing: -0.02em;
             -webkit-font-smoothing: antialiased;
             -moz-osx-font-smoothing: grayscale;
         }
 
+        h1, h2, h3, h4 {
+            font-family: "Plus Jakarta Sans", "Google Sans", sans-serif;
+            letter-spacing: -0.03em;
+        }
+
         .material-symbols-outlined {
-            font-variation-settings: 'FILL' 0, 'wght' 350, 'GRAD' 0, 'opsz' 24;
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
             vertical-align: middle;
             line-height: 1;
             user-select: none;
@@ -140,6 +144,7 @@
         .nav-btn {
             color: var(--md-on-surface-variant);
             border-radius: 9999px;
+            font-weight: 600;
             transition: background-color 0.2s ease, color 0.2s ease;
         }
         .nav-btn:hover {
@@ -149,10 +154,10 @@
         .nav-btn-active {
             background-color: var(--md-primary) !important;
             color: var(--md-on-primary) !important;
-            font-weight: 500;
+            font-weight: 700;
         }
         .nav-btn-active .material-symbols-outlined {
-            font-variation-settings: 'FILL' 1, 'wght' 400, 'GRAD' 0, 'opsz' 20;
+            font-variation-settings: 'FILL' 1, 'wght' 450, 'GRAD' 0, 'opsz' 20;
         }
 
         /* Top-Left Logo Inversion */
@@ -160,11 +165,15 @@
             transition: filter 0.2s ease, opacity 0.2s ease;
         }
         .dark .logo-mark {
-            filter: invert(1) brightness(1.1);
+            filter: brightness(0) invert(1);
         }
-        .admin-active-dot .logo-mark,
-        .dark .admin-active-dot .logo-mark {
-            filter: none;
+        #admin-login-dot.admin-active-dot {
+            background-color: #141414 !important;
+            border-color: #2E2E2E !important;
+        }
+        #admin-login-dot.admin-active-dot .logo-mark,
+        .dark #admin-login-dot.admin-active-dot .logo-mark {
+            filter: brightness(0) invert(1);
         }
 
         /* Circular Hold Progress Ring Overlay */
@@ -185,15 +194,6 @@
             stroke: var(--md-primary);
             stroke-linecap: round;
             transition: stroke-dashoffset 0.04s linear;
-        }
-
-        /* M3 Switch */
-        .toggle-checkbox:checked {
-            right: 0;
-            border-color: var(--md-primary);
-        }
-        .toggle-checkbox:checked + .toggle-label {
-            background-color: var(--md-primary);
         }
 
         /* Scrollbars */
@@ -220,14 +220,14 @@
                             <circle id="admin-hold-ring-circle" cx="20" cy="20" r="18" fill="none" stroke-width="2.5" stroke-dasharray="113.097" stroke-dashoffset="113.097" />
                         </svg>
                     </button>
-                    <span onclick="switchTab('home')" class="text-xs sm:text-sm font-semibold tracking-[0.1em] uppercase text-m3-on cursor-pointer select-none hover:opacity-80 transition-opacity">
+                    <span onclick="switchTab('home')" class="text-xs sm:text-sm font-bold tracking-[0.06em] uppercase text-m3-on cursor-pointer select-none hover:opacity-80 transition-opacity">
                         Sourabh Mazumdar
                     </span>
                 </div>
 
                 <!-- Mobile View Badge & Theme Toggle -->
                 <div class="flex items-center gap-2 sm:hidden">
-                    <span id="mobile-current-tab" class="text-[10px] font-mono uppercase tracking-wider text-m3-variant bg-m3-container border border-m3-outline px-2.5 py-1 rounded-full">Home</span>
+                    <span id="mobile-current-tab" class="text-[10px] font-bold uppercase tracking-wider text-m3-variant bg-m3-container border border-m3-outline px-2.5 py-1 rounded-full">Home</span>
                     <button onclick="toggleTheme()" aria-label="Toggle theme" class="w-9 h-9 rounded-full bg-m3-container border border-m3-outline text-m3-on flex items-center justify-center hover:bg-m3-high active:scale-95 transition-all cursor-pointer">
                         <span class="material-symbols-outlined text-[18px] hidden dark:inline-block">light_mode</span>
                         <span class="material-symbols-outlined text-[18px] inline-block dark:hidden">dark_mode</span>
@@ -279,13 +279,12 @@
         <!-- HOME VIEW -->
         <section id="view-home" class="view-section visible-view space-y-8 max-w-4xl mx-auto">
             <div class="border-b border-m3-outline pb-6">
-                <p class="text-[11px] font-mono uppercase tracking-[0.2em] text-m3-variant mb-1.5">Featured Exhibition</p>
-                <h2 class="text-2xl sm:text-4xl font-light text-m3-on tracking-tight">Current &amp; Upcoming Exhibit</h2>
-                <p class="text-m3-variant text-xs sm:text-sm mt-2">Featured exhibition poster, timeline, and location details.</p>
+                <h2 class="text-3xl sm:text-4xl font-bold text-m3-on tracking-tight">Current &amp; Upcoming Exhibit</h2>
+                <p class="text-m3-variant text-xs sm:text-sm mt-2 font-medium">Featured exhibition poster, timeline, and location details.</p>
             </div>
 
             <div id="home-poster-container" class="space-y-6">
-                <div class="m3-card py-20 text-center text-m3-variant font-mono text-xs sm:text-sm">
+                <div class="m3-card py-20 text-center text-m3-variant font-semibold text-sm">
                     Loading exhibit information...
                 </div>
             </div>
@@ -295,17 +294,17 @@
         <section id="view-bio" class="view-section hidden-view space-y-10 sm:space-y-14 max-w-5xl mx-auto">
             <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 border-b border-m3-outline pb-10">
                 <div class="space-y-4">
-                    <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full border border-m3-outline bg-m3-container text-m3-on text-xs tracking-wider uppercase font-medium">
+                    <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full border border-m3-outline bg-m3-container text-m3-on text-xs tracking-wider uppercase font-bold">
                         <span class="material-symbols-outlined text-[16px]">palette</span>
                         <span>Sculptor &amp; Artist</span>
                     </div>
-                    <h1 class="text-4xl sm:text-5xl md:text-6xl font-light tracking-tight text-m3-on leading-[1.08]">
+                    <h1 class="text-4xl sm:text-5xl md:text-6xl font-bold tracking-tight text-m3-on leading-[1.08]">
                         Sourabh Mazumdar
                     </h1>
                 </div>
 
                 <div class="flex-shrink-0">
-                    <button onclick="switchTab('gallery')" class="w-full sm:w-auto px-7 py-3.5 rounded-full bg-m3-primary text-m3-onPrimary font-medium text-xs sm:text-sm tracking-wide group cursor-pointer shadow-md hover:opacity-90 active:scale-[0.98] transition-all flex items-center justify-center gap-2.5">
+                    <button onclick="switchTab('gallery')" class="w-full sm:w-auto px-7 py-3.5 rounded-full bg-m3-primary text-m3-onPrimary font-bold text-xs sm:text-sm tracking-wide group cursor-pointer shadow-md hover:opacity-90 active:scale-[0.98] transition-all flex items-center justify-center gap-2.5">
                         <span>Enter Gallery</span>
                         <span class="material-symbols-outlined text-[18px] transition-transform duration-300 group-hover:translate-x-1">arrow_forward</span>
                     </button>
@@ -319,7 +318,7 @@
                             <img src="pfp.jpeg" alt="Sourabh Mazumdar" onerror="this.onerror=null;this.src='https://placehold.co/400x400/1f1f1f/f2f2f2?text=SM';" class="w-full h-full object-cover object-top grayscale hover:grayscale-0 transition-all duration-500" />
                         </div>
                     </div>
-                    <div class="md:col-span-8 space-y-5 text-m3-on/90 font-normal leading-relaxed text-sm sm:text-base md:text-lg">
+                    <div class="md:col-span-8 space-y-5 text-m3-on/90 font-medium leading-relaxed text-sm sm:text-base md:text-lg">
                         <p>Born on 11 October in Allahabad, Uttar Pradesh, Sourabh Mazumdar is a sculptor whose artistic journey has been shaped by a sustained engagement with form, material and the expressive possibilities of sculpture.</p>
                         <p>Mazumdar began his formal education in art at the Government College of Arts &amp; Crafts, Lucknow University, where he studied Fine Arts with a focus on Sculpture and Drawing from 1988 to 1993. He subsequently pursued postgraduate studies in sculpture at the College of Art, University of Delhi, completing his M.F.A. (Post Graduate Diploma) between 1998 and 2000.</p>
                         <p>An important chapter in his artistic development came in 1997, when he was invited to Switzerland by the Margaret Arp Foundation, with sponsorship from Pro Helvetia, Switzerland, to deepen his understanding of marble sculpture.</p>
@@ -332,9 +331,8 @@
         <section id="view-gallery" class="view-section hidden-view space-y-8 w-full">
             <div class="flex flex-col lg:flex-row justify-between items-start lg:items-end gap-5 border-b border-m3-outline pb-6">
                 <div>
-                    <p class="text-[11px] font-mono uppercase tracking-[0.2em] text-m3-variant mb-1">Archive</p>
-                    <h2 class="text-2xl sm:text-4xl font-light text-m3-on tracking-tight">Collection</h2>
-                    <p class="text-m3-variant text-xs sm:text-sm mt-1">Paintings and Sculptures by Sourabh Mazumdar</p>
+                    <h2 class="text-3xl sm:text-4xl font-bold text-m3-on tracking-tight">Collection</h2>
+                    <p class="text-m3-variant text-xs sm:text-sm mt-1 font-medium">Paintings and Sculptures by Sourabh Mazumdar</p>
                 </div>
 
                 <div class="flex flex-wrap items-center gap-3 w-full lg:w-auto justify-between lg:justify-end">
@@ -346,7 +344,7 @@
                             id="gallery-search-input"
                             oninput="handleGallerySearch(this.value)"
                             placeholder="Search title, medium, year..."
-                            class="w-full bg-m3-surface border border-m3-outline rounded-full pl-11 pr-10 py-2.5 text-xs text-m3-on placeholder-m3-variant focus:outline-none focus:border-m3-primary transition-colors"
+                            class="w-full bg-m3-surface border border-m3-outline rounded-full pl-11 pr-10 py-2.5 text-xs font-medium text-m3-on placeholder-m3-variant focus:outline-none focus:border-m3-primary transition-colors"
                         />
                         <button
                             type="button"
@@ -359,27 +357,27 @@
                         </button>
                     </div>
 
-                    <div class="flex items-center gap-2 text-xs font-mono shrink-0">
+                    <div class="flex items-center gap-2 text-xs font-semibold shrink-0">
                         <span class="text-m3-variant uppercase tracking-widest text-[10px] hidden sm:inline">Sort:</span>
 
                         <!-- Custom M3 Floating Dropdown Menu -->
-                        <div class="relative" id="custom-sort-dropdown">
-                            <button type="button" onclick="toggleCustomSortMenu()" class="bg-m3-surface border border-m3-outline hover:bg-m3-container rounded-full px-4 py-2.5 text-m3-on focus:outline-none transition-colors cursor-pointer flex items-center gap-1.5">
+                        <div class="relative" data-dropdown id="custom-sort-dropdown">
+                            <button type="button" onclick="toggleCustomSortMenu(event)" class="bg-m3-surface border border-m3-outline hover:bg-m3-container rounded-full px-4 py-2.5 text-m3-on focus:outline-none transition-colors cursor-pointer flex items-center gap-1.5">
                                 <span id="selected-sort-label">Year</span>
                                 <span class="material-symbols-outlined text-[16px] text-m3-variant">expand_more</span>
                             </button>
 
-                            <div id="sort-menu-options" class="hidden absolute right-0 mt-2 w-40 bg-m3-surface border border-m3-outline rounded-2xl shadow-xl py-1.5 z-30">
-                                <button onclick="selectCustomSort('year', 'Year')" class="w-full text-left px-4 py-2.5 hover:bg-m3-container text-m3-on text-xs transition-colors cursor-pointer flex items-center justify-between">
+                            <div id="sort-menu-options" data-dropdown-menu class="hidden absolute right-0 mt-2 w-40 bg-m3-surface border border-m3-outline rounded-2xl shadow-xl py-1.5 z-30">
+                                <button type="button" onclick="selectCustomSort('year', 'Year')" class="w-full text-left px-4 py-2.5 hover:bg-m3-container text-m3-on text-xs font-semibold transition-colors cursor-pointer flex items-center justify-between">
                                     <span>Year</span>
                                 </button>
-                                <button onclick="selectCustomSort('title', 'Name')" class="w-full text-left px-4 py-2.5 hover:bg-m3-container text-m3-on text-xs transition-colors cursor-pointer flex items-center justify-between">
+                                <button type="button" onclick="selectCustomSort('title', 'Name')" class="w-full text-left px-4 py-2.5 hover:bg-m3-container text-m3-on text-xs font-semibold transition-colors cursor-pointer flex items-center justify-between">
                                     <span>Name</span>
                                 </button>
-                                <button onclick="selectCustomSort('medium', 'Medium')" class="w-full text-left px-4 py-2.5 hover:bg-m3-container text-m3-on text-xs transition-colors cursor-pointer flex items-center justify-between">
+                                <button type="button" onclick="selectCustomSort('medium', 'Medium')" class="w-full text-left px-4 py-2.5 hover:bg-m3-container text-m3-on text-xs font-semibold transition-colors cursor-pointer flex items-center justify-between">
                                     <span>Medium</span>
                                 </button>
-                                <button onclick="selectCustomSort('price', 'Price')" class="w-full text-left px-4 py-2.5 hover:bg-m3-container text-m3-on text-xs transition-colors cursor-pointer flex items-center justify-between">
+                                <button type="button" onclick="selectCustomSort('price', 'Price')" class="w-full text-left px-4 py-2.5 hover:bg-m3-container text-m3-on text-xs font-semibold transition-colors cursor-pointer flex items-center justify-between">
                                     <span>Price</span>
                                 </button>
                             </div>
@@ -394,7 +392,7 @@
             </div>
 
             <div id="gallery-grouped-sections" class="space-y-12">
-                <div class="m3-card py-20 text-center text-m3-variant font-mono text-xs sm:text-sm">
+                <div class="m3-card py-20 text-center text-m3-variant font-semibold text-sm">
                     Loading collection items...
                 </div>
             </div>
@@ -403,67 +401,63 @@
         <!-- TIMELINE / HISTORY VIEW -->
         <section id="view-timeline" class="view-section hidden-view space-y-10 max-w-5xl mx-auto">
             <div class="border-b border-m3-outline pb-6">
-                <p class="text-[11px] font-mono uppercase tracking-[0.2em] text-m3-variant mb-1">Milestones</p>
-                <h2 class="text-2xl sm:text-4xl font-light text-m3-on tracking-tight">Curriculum Vitae &amp; History</h2>
-                <p class="text-m3-variant text-xs sm:text-sm mt-1">Exhibitions, international residencies, and artistic milestones.</p>
+                <h2 class="text-3xl sm:text-4xl font-bold text-m3-on tracking-tight">Curriculum Vitae &amp; History</h2>
+                <p class="text-m3-variant text-xs sm:text-sm mt-1 font-medium">Exhibitions, international residencies, and artistic milestones.</p>
             </div>
 
             <div id="history-container" class="space-y-6 text-xs sm:text-sm">
-                <div class="m3-card p-10 text-center text-m3-variant font-mono text-xs">Loading history entries...</div>
+                <div class="m3-card p-10 text-center text-m3-variant font-semibold text-sm">Loading history entries...</div>
             </div>
         </section>
 
         <!-- CONTACT VIEW -->
         <section id="view-contact" class="view-section hidden-view space-y-10 w-full max-w-5xl mx-auto">
             <div class="border-b border-m3-outline pb-6">
-                <p class="text-[11px] font-mono uppercase tracking-[0.2em] text-m3-variant mb-1">Inquiries</p>
-                <h2 class="text-2xl sm:text-4xl font-light text-m3-on tracking-tight">Get in Touch</h2>
-                <p class="text-m3-variant text-xs sm:text-sm mt-1">Contact for enquiries, exhibition details, or collaborations.</p>
+                <h2 class="text-3xl sm:text-4xl font-bold text-m3-on tracking-tight">Get in Touch</h2>
+                <p class="text-m3-variant text-xs sm:text-sm mt-1 font-medium">Contact for enquiries, exhibition details, or collaborations.</p>
             </div>
 
             <div class="grid grid-cols-1 lg:grid-cols-3 gap-6 items-start">
                 <div class="m3-card p-6 sm:p-8 space-y-6 lg:col-span-1">
                     <div class="space-y-1.5">
-                        <h3 class="text-[10px] font-mono uppercase tracking-widest text-m3-variant">Phone</h3>
-                        <p class="text-sm font-medium text-m3-on">8447505205</p>
+                        <h3 class="text-[10px] font-bold uppercase tracking-widest text-m3-variant">Phone</h3>
+                        <p class="text-sm font-semibold text-m3-on">8447505205</p>
                     </div>
 
-                    <div class="border-t border-m3-outline pt-5 space-y-1.5">
-                        <h3 class="text-[10px] font-mono uppercase tracking-widest text-m3-variant">Email Addresses</h3>
-                        <p class="text-sm font-medium text-m3-on leading-relaxed break-all">Sourabh.111066@gmail.com<br>Sourabh.mzmdr@gmail.com</p>
+                    <div class="border-t border-m3-outline pt-5 space-y-2">
+                        <h3 class="text-[10px] font-bold uppercase tracking-widest text-m3-variant">Email Addresses</h3>
+                        <div class="flex flex-col gap-1.5 text-sm font-semibold text-m3-on break-all">
+                            <a href="mailto:Sourabh.111066@gmail.com" class="hover:underline">Sourabh.111066@gmail.com</a>
+                            <a href="mailto:Sourabh.mzmdr@gmail.com" class="hover:underline">Sourabh.mzmdr@gmail.com</a>
+                        </div>
                     </div>
 
                     <div class="border-t border-m3-outline pt-5 space-y-3">
-                        <h3 class="text-[10px] font-mono uppercase tracking-widest text-m3-variant">Social Networks</h3>
+                        <h3 class="text-[10px] font-bold uppercase tracking-widest text-m3-variant">Social Networks</h3>
                         <div id="contact-socials-list" class="flex flex-wrap gap-2.5">
-                            <span class="text-xs text-m3-variant font-mono">No socials added yet.</span>
+                            <span class="text-xs text-m3-variant font-semibold">No socials added yet.</span>
                         </div>
                     </div>
                 </div>
 
                 <div class="lg:col-span-2 m3-card p-6 sm:p-8">
-                    <form id="contact-form" class="space-y-4 font-mono text-xs">
-                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                            <div class="space-y-1.5">
-                                <label class="text-m3-variant block text-[10px] uppercase tracking-wider">Your Name *</label>
-                                <input type="text" id="contact-user-name" name="user_name" required placeholder="John Doe" class="w-full bg-m3-low border border-m3-outline rounded-2xl p-3.5 text-m3-on font-sans text-xs sm:text-sm focus:outline-none focus:border-m3-primary transition-colors" />
-                            </div>
-                            <div class="space-y-1.5">
-                                <label class="text-m3-variant block text-[10px] uppercase tracking-wider">Your Email *</label>
-                                <input type="email" id="contact-user-email" name="user_email" required placeholder="john@example.com" class="w-full bg-m3-low border border-m3-outline rounded-2xl p-3.5 text-m3-on font-sans text-xs sm:text-sm focus:outline-none focus:border-m3-primary transition-colors" />
-                            </div>
+                    <form id="contact-form" class="space-y-4 text-xs">
+                        <div class="space-y-1.5">
+                            <label class="text-m3-variant block text-[10px] font-bold uppercase tracking-wider">Your Name</label>
+                            <input type="text" id="contact-user-name" name="user_name" placeholder="John Doe" class="w-full bg-m3-low border border-m3-outline rounded-2xl p-3.5 text-m3-on font-medium text-xs sm:text-sm focus:outline-none focus:border-m3-primary transition-colors" />
                         </div>
                         <div class="space-y-1.5">
-                            <label class="text-m3-variant block text-[10px] uppercase tracking-wider">Subject</label>
-                            <input type="text" id="contact-subject" name="subject" placeholder="Inquiry regarding artwork" class="w-full bg-m3-low border border-m3-outline rounded-2xl p-3.5 text-m3-on font-sans text-xs sm:text-sm focus:outline-none focus:border-m3-primary transition-colors" />
+                            <label class="text-m3-variant block text-[10px] font-bold uppercase tracking-wider">Subject</label>
+                            <input type="text" id="contact-subject" name="subject" placeholder="Inquiry regarding artwork" class="w-full bg-m3-low border border-m3-outline rounded-2xl p-3.5 text-m3-on font-medium text-xs sm:text-sm focus:outline-none focus:border-m3-primary transition-colors" />
                         </div>
                         <div class="space-y-1.5">
-                            <label class="text-m3-variant block text-[10px] uppercase tracking-wider">Message *</label>
-                            <textarea id="contact-message" name="message" rows="5" required placeholder="Write your message here..." class="w-full bg-m3-low border border-m3-outline rounded-2xl p-3.5 text-m3-on font-sans text-xs sm:text-sm focus:outline-none focus:border-m3-primary transition-colors"></textarea>
+                            <label class="text-m3-variant block text-[10px] font-bold uppercase tracking-wider">Message *</label>
+                            <textarea id="contact-message" name="message" rows="5" required placeholder="Write your message here..." class="w-full bg-m3-low border border-m3-outline rounded-2xl p-3.5 text-m3-on font-medium text-xs sm:text-sm focus:outline-none focus:border-m3-primary transition-colors"></textarea>
                         </div>
-                        <div id="contact-status" class="hidden p-3.5 rounded-2xl text-xs font-mono border border-m3-outline bg-m3-container text-m3-on"></div>
-                        <button type="submit" id="contact-submit-btn" class="w-full py-3.5 bg-m3-primary text-m3-onPrimary font-medium rounded-full text-xs uppercase tracking-wider hover:opacity-90 active:scale-[0.99] transition-all cursor-pointer shadow-sm">
-                            Send Message
+                        <div id="contact-status" class="hidden p-3.5 rounded-2xl text-xs font-semibold border border-m3-outline bg-m3-container text-m3-on"></div>
+                        <button type="submit" id="contact-submit-btn" class="w-full py-3.5 bg-m3-primary text-m3-onPrimary font-bold rounded-full text-xs uppercase tracking-wider hover:opacity-90 active:scale-[0.99] transition-all cursor-pointer shadow-sm flex items-center justify-center gap-2">
+                            <span class="material-symbols-outlined text-[18px]">open_in_new</span>
+                            <span>Open in Mail App</span>
                         </button>
                     </form>
                 </div>
@@ -474,11 +468,10 @@
         <section id="view-admin" class="view-section hidden-view space-y-8 max-w-5xl mx-auto">
             <div class="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4 border-b border-m3-outline pb-6">
                 <div>
-                    <p class="text-[11px] font-mono uppercase tracking-[0.2em] text-m3-variant mb-1">Workspace</p>
-                    <h2 class="text-2xl sm:text-4xl font-light text-m3-on tracking-tight">Admin Console</h2>
-                    <p class="text-m3-variant text-xs sm:text-sm mt-1">Manage gallery records, home exhibit poster, history &amp; socials.</p>
+                    <h2 class="text-3xl sm:text-4xl font-bold text-m3-on tracking-tight">Admin Console</h2>
+                    <p class="text-m3-variant text-xs sm:text-sm mt-1 font-medium">Manage gallery records, home exhibit poster, history &amp; socials.</p>
                 </div>
-                <button onclick="logoutAdmin()" class="px-5 py-2.5 border border-m3-outline bg-m3-surface hover:bg-m3-primary hover:text-m3-onPrimary text-m3-on rounded-full text-xs font-mono uppercase tracking-wider cursor-pointer transition-all flex items-center gap-2">
+                <button onclick="logoutAdmin()" class="px-5 py-2.5 border border-m3-outline bg-m3-surface hover:bg-m3-primary hover:text-m3-onPrimary text-m3-on rounded-full text-xs font-bold uppercase tracking-wider cursor-pointer transition-all flex items-center gap-2">
                     <span class="material-symbols-outlined text-[16px]">logout</span>
                     <span>Sign Out</span>
                 </button>
@@ -486,35 +479,48 @@
 
             <!-- Monochrome M3 Action Buttons -->
             <div class="flex flex-wrap gap-3">
-                <button onclick="openHomePosterModal()" class="px-5 py-3 bg-m3-primary text-m3-onPrimary font-medium rounded-full text-xs uppercase tracking-wider cursor-pointer shadow-sm hover:opacity-90 active:scale-95 transition-all flex items-center gap-2">
+                <button onclick="openHomePosterModal()" class="px-5 py-3 bg-m3-primary text-m3-onPrimary font-bold rounded-full text-xs uppercase tracking-wider cursor-pointer shadow-sm hover:opacity-90 active:scale-95 transition-all flex items-center gap-2">
                     <span class="material-symbols-outlined text-[18px]">image</span>
                     <span>Manage Home Poster</span>
                 </button>
-                <button onclick="openArtworkModal()" class="px-5 py-3 bg-m3-primary text-m3-onPrimary font-medium rounded-full text-xs uppercase tracking-wider cursor-pointer shadow-sm hover:opacity-90 active:scale-95 transition-all flex items-center gap-2">
+                <button onclick="openArtworkModal()" class="px-5 py-3 bg-m3-primary text-m3-onPrimary font-bold rounded-full text-xs uppercase tracking-wider cursor-pointer shadow-sm hover:opacity-90 active:scale-95 transition-all flex items-center gap-2">
                     <span class="material-symbols-outlined text-[18px]">add</span>
                     <span>Add Artwork</span>
                 </button>
-                <button onclick="openHistoryModal()" class="px-5 py-3 bg-m3-surface border border-m3-outline text-m3-on font-medium rounded-full text-xs uppercase tracking-wider cursor-pointer hover:bg-m3-container active:scale-95 transition-all flex items-center gap-2">
+                <button onclick="openHistoryModal()" class="px-5 py-3 bg-m3-surface border border-m3-outline text-m3-on font-bold rounded-full text-xs uppercase tracking-wider cursor-pointer hover:bg-m3-container active:scale-95 transition-all flex items-center gap-2">
                     <span class="material-symbols-outlined text-[18px]">workspace_premium</span>
                     <span>Add History Item</span>
                 </button>
-                <button onclick="openSocialModal()" class="px-5 py-3 bg-m3-surface border border-m3-outline text-m3-on font-medium rounded-full text-xs uppercase tracking-wider cursor-pointer hover:bg-m3-container active:scale-95 transition-all flex items-center gap-2">
+                <button onclick="openSocialModal()" class="px-5 py-3 bg-m3-surface border border-m3-outline text-m3-on font-bold rounded-full text-xs uppercase tracking-wider cursor-pointer hover:bg-m3-container active:scale-95 transition-all flex items-center gap-2">
                     <span class="material-symbols-outlined text-[18px]">share</span>
                     <span>Add Social Media</span>
                 </button>
             </div>
 
-            <!-- Monochrome M3 Accordions (History, Socials) -->
-            <div class="grid grid-cols-1 md:grid-cols-2 gap-6 pt-2">
+            <!-- Managed Gallery Accordion -->
+            <div class="m3-card p-6 space-y-4">
+                <button type="button" id="gallery-toggle-btn" class="w-full flex justify-between items-center text-left focus:outline-none cursor-pointer group">
+                    <h3 class="text-xs font-bold uppercase tracking-widest text-m3-on group-hover:opacity-80 transition-opacity">Managed Gallery Items</h3>
+                    <span id="gallery-chevron" class="material-symbols-outlined text-m3-variant transition-transform duration-300">expand_more</span>
+                </button>
+                <div id="admin-gallery-wrapper" class="hidden pt-3 border-t border-m3-outline">
+                    <div id="admin-gallery-list" class="space-y-2.5 text-xs max-h-80 overflow-y-auto pr-1">
+                        <div class="text-m3-variant text-xs font-semibold">Loading gallery items...</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Independent Monochrome M3 Accordions (History, Socials) -->
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6 items-start">
                 <!-- History Accordion -->
                 <div class="m3-card p-6 space-y-4">
                     <button type="button" id="history-toggle-btn" class="w-full flex justify-between items-center text-left focus:outline-none cursor-pointer group">
-                        <h3 class="text-[11px] font-mono uppercase tracking-widest text-m3-variant group-hover:text-m3-on transition-colors">Managed History</h3>
+                        <h3 class="text-xs font-bold uppercase tracking-widest text-m3-on group-hover:opacity-80 transition-opacity">Managed History</h3>
                         <span id="history-chevron" class="material-symbols-outlined text-m3-variant transition-transform duration-300">expand_more</span>
                     </button>
                     <div id="admin-history-wrapper" class="hidden pt-3 border-t border-m3-outline">
-                        <div id="admin-history-list" class="space-y-2.5 font-mono text-xs max-h-60 overflow-y-auto pr-1">
-                            <div class="text-m3-variant text-[11px]">Loading history...</div>
+                        <div id="admin-history-list" class="space-y-2.5 text-xs max-h-60 overflow-y-auto pr-1">
+                            <div class="text-m3-variant text-xs font-semibold">Loading history...</div>
                         </div>
                     </div>
                 </div>
@@ -522,12 +528,12 @@
                 <!-- Socials Accordion -->
                 <div class="m3-card p-6 space-y-4">
                     <button type="button" id="socials-toggle-btn" class="w-full flex justify-between items-center text-left focus:outline-none cursor-pointer group">
-                        <h3 class="text-[11px] font-mono uppercase tracking-widest text-m3-variant group-hover:text-m3-on transition-colors">Managed Socials</h3>
+                        <h3 class="text-xs font-bold uppercase tracking-widest text-m3-on group-hover:opacity-80 transition-opacity">Managed Socials</h3>
                         <span id="socials-chevron" class="material-symbols-outlined text-m3-variant transition-transform duration-300">expand_more</span>
                     </button>
                     <div id="admin-socials-wrapper" class="hidden pt-3 border-t border-m3-outline">
-                        <div id="admin-socials-list" class="space-y-2.5 font-mono text-xs max-h-60 overflow-y-auto pr-1">
-                            <div class="text-m3-variant text-[11px]">Loading socials...</div>
+                        <div id="admin-socials-list" class="space-y-2.5 text-xs max-h-60 overflow-y-auto pr-1">
+                            <div class="text-m3-variant text-xs font-semibold">Loading socials...</div>
                         </div>
                     </div>
                 </div>
@@ -540,27 +546,27 @@
     <div id="history-modal-overlay" class="fixed inset-0 z-50 bg-black/60 backdrop-blur-md hidden justify-center items-center p-4" onclick="closeHistoryModal()">
         <div class="modal-animated max-w-md w-full bg-m3-surface p-6 sm:p-8 rounded-[28px] space-y-5 shadow-2xl border border-m3-outline" onclick="event.stopPropagation()">
             <div class="flex justify-between items-center border-b border-m3-outline pb-3.5">
-                <h3 class="text-xs font-mono uppercase tracking-widest text-m3-on">Add History Entry</h3>
+                <h3 class="text-xs font-bold uppercase tracking-widest text-m3-on">Add History Entry</h3>
                 <button onclick="closeHistoryModal()" class="w-8 h-8 rounded-full hover:bg-m3-container text-m3-variant hover:text-m3-on flex items-center justify-center cursor-pointer transition-colors">
                     <span class="material-symbols-outlined text-[18px]">close</span>
                 </button>
             </div>
-            <form id="history-form" class="space-y-4 font-mono text-xs">
+            <form id="history-form" class="space-y-4 text-xs">
                 <div>
-                    <label class="text-m3-variant block mb-1.5 text-[10px] uppercase">Category *</label>
-                    <input type="text" id="hist-category" required placeholder="e.g. SOLO EXHIBITIONS, FORMAL EDUCATION" class="w-full p-3.5 border border-m3-outline rounded-2xl bg-m3-low text-m3-on focus:outline-none focus:border-m3-primary" />
+                    <label class="text-m3-variant block mb-1.5 text-[10px] font-bold uppercase">Category *</label>
+                    <input type="text" id="hist-category" required placeholder="e.g. SOLO EXHIBITIONS, FORMAL EDUCATION" class="w-full p-3.5 border border-m3-outline rounded-2xl bg-m3-low text-m3-on font-medium focus:outline-none focus:border-m3-primary" />
                 </div>
                 <div>
-                    <label class="text-m3-variant block mb-1.5 text-[10px] uppercase">Year / Year Range *</label>
-                    <input type="text" id="hist-year" required placeholder="e.g. 1997 or 1988 - 1993" class="w-full p-3.5 border border-m3-outline rounded-2xl bg-m3-low text-m3-on focus:outline-none focus:border-m3-primary" />
+                    <label class="text-m3-variant block mb-1.5 text-[10px] font-bold uppercase">Year / Year Range *</label>
+                    <input type="text" id="hist-year" required placeholder="e.g. 1997 or 1988 - 1993" class="w-full p-3.5 border border-m3-outline rounded-2xl bg-m3-low text-m3-on font-medium focus:outline-none focus:border-m3-primary" />
                 </div>
                 <div>
-                    <label class="text-m3-variant block mb-1.5 text-[10px] uppercase">Description *</label>
-                    <textarea id="hist-desc" rows="3" required placeholder="e.g. Fine Arts (Sculpture & Drawing), Government College..." class="w-full p-3.5 border border-m3-outline rounded-2xl bg-m3-low text-m3-on focus:outline-none focus:border-m3-primary"></textarea>
+                    <label class="text-m3-variant block mb-1.5 text-[10px] font-bold uppercase">Description *</label>
+                    <textarea id="hist-desc" rows="3" required placeholder="e.g. Fine Arts (Sculpture & Drawing), Government College..." class="w-full p-3.5 border border-m3-outline rounded-2xl bg-m3-low text-m3-on font-medium focus:outline-none focus:border-m3-primary"></textarea>
                 </div>
                 <div class="pt-2 flex gap-3">
-                    <button type="button" onclick="closeHistoryModal()" class="w-1/3 py-3 border border-m3-outline rounded-full text-xs uppercase cursor-pointer hover:bg-m3-container text-m3-on transition-colors">Cancel</button>
-                    <button type="submit" class="w-2/3 py-3 bg-m3-primary text-m3-onPrimary rounded-full font-medium uppercase tracking-wider cursor-pointer hover:opacity-90 transition-opacity">Save History</button>
+                    <button type="button" onclick="closeHistoryModal()" class="w-1/3 py-3 border border-m3-outline rounded-full text-xs font-bold uppercase cursor-pointer hover:bg-m3-container text-m3-on transition-colors">Cancel</button>
+                    <button type="submit" class="w-2/3 py-3 bg-m3-primary text-m3-onPrimary rounded-full font-bold uppercase tracking-wider cursor-pointer hover:opacity-90 transition-opacity">Save History</button>
                 </div>
             </form>
         </div>
@@ -570,48 +576,48 @@
     <div id="home-poster-modal" class="fixed inset-0 z-50 bg-black/60 backdrop-blur-md hidden justify-center items-center p-4" onclick="closeHomePosterModal()">
         <div class="modal-animated max-w-lg w-full bg-m3-surface p-6 sm:p-8 rounded-[28px] space-y-5 shadow-2xl border border-m3-outline max-h-[90vh] overflow-y-auto" onclick="event.stopPropagation()">
             <div class="flex justify-between items-center border-b border-m3-outline pb-3.5">
-                <h3 class="text-xs font-mono uppercase tracking-widest text-m3-on">Update Home Page Exhibit</h3>
+                <h3 class="text-xs font-bold uppercase tracking-widest text-m3-on">Update Home Page Exhibit</h3>
                 <button onclick="closeHomePosterModal()" class="w-8 h-8 rounded-full hover:bg-m3-container text-m3-variant hover:text-m3-on flex items-center justify-center cursor-pointer transition-colors">
                     <span class="material-symbols-outlined text-[18px]">close</span>
                 </button>
             </div>
-            <form id="home-poster-form" class="space-y-4 font-mono text-xs">
+            <form id="home-poster-form" class="space-y-4 text-xs">
                 <div>
-                    <label class="text-m3-variant block mb-1.5 text-[10px] uppercase">Exhibit / Event Name *</label>
-                    <input type="text" id="hp-name" required placeholder="e.g. Contemporary Forms Solo Exhibition" class="w-full p-3.5 border border-m3-outline rounded-2xl bg-m3-low text-m3-on focus:outline-none focus:border-m3-primary" />
+                    <label class="text-m3-variant block mb-1.5 text-[10px] font-bold uppercase">Exhibit / Event Name *</label>
+                    <input type="text" id="hp-name" required placeholder="e.g. Contemporary Forms Solo Exhibition" class="w-full p-3.5 border border-m3-outline rounded-2xl bg-m3-low text-m3-on font-medium focus:outline-none focus:border-m3-primary" />
                 </div>
                 <div class="grid grid-cols-2 gap-3">
                     <div>
-                        <label class="text-m3-variant block mb-1.5 text-[10px] uppercase">Start Date *</label>
-                        <input type="date" id="hp-start-date" required class="w-full p-3.5 border border-m3-outline rounded-2xl bg-m3-low text-m3-on focus:outline-none focus:border-m3-primary" />
+                        <label class="text-m3-variant block mb-1.5 text-[10px] font-bold uppercase">Start Date *</label>
+                        <input type="date" id="hp-start-date" required class="w-full p-3.5 border border-m3-outline rounded-2xl bg-m3-low text-m3-on font-medium focus:outline-none focus:border-m3-primary" />
                     </div>
                     <div>
-                        <label class="text-m3-variant block mb-1.5 text-[10px] uppercase">End Date *</label>
-                        <input type="date" id="hp-end-date" required class="w-full p-3.5 border border-m3-outline rounded-2xl bg-m3-low text-m3-on focus:outline-none focus:border-m3-primary" />
+                        <label class="text-m3-variant block mb-1.5 text-[10px] font-bold uppercase">End Date *</label>
+                        <input type="date" id="hp-end-date" required class="w-full p-3.5 border border-m3-outline rounded-2xl bg-m3-low text-m3-on font-medium focus:outline-none focus:border-m3-primary" />
                     </div>
                 </div>
                 <div>
-                    <label class="text-m3-variant block mb-1.5 text-[10px] uppercase">Location *</label>
-                    <input type="text" id="hp-location" required placeholder="e.g. Triveni Kala Sangam, New Delhi" class="w-full p-3.5 border border-m3-outline rounded-2xl bg-m3-low text-m3-on focus:outline-none focus:border-m3-primary" />
+                    <label class="text-m3-variant block mb-1.5 text-[10px] font-bold uppercase">Location *</label>
+                    <input type="text" id="hp-location" required placeholder="e.g. Triveni Kala Sangam, New Delhi" class="w-full p-3.5 border border-m3-outline rounded-2xl bg-m3-low text-m3-on font-medium focus:outline-none focus:border-m3-primary" />
                 </div>
                 <div class="space-y-2.5 pt-1">
-                    <label class="text-m3-variant block text-[10px] uppercase">Map Links (Optional — shown when location is clicked)</label>
-                    <input type="url" id="hp-gmaps-url" placeholder="Google Maps link (https://maps.google.com/...)" class="w-full p-3.5 border border-m3-outline rounded-2xl bg-m3-low text-m3-on focus:outline-none focus:border-m3-primary" />
-                    <input type="url" id="hp-amaps-url" placeholder="Apple Maps link (https://maps.apple.com/...)" class="w-full p-3.5 border border-m3-outline rounded-2xl bg-m3-low text-m3-on focus:outline-none focus:border-m3-primary" />
-                    <input type="url" id="hp-other-map-url" placeholder="Other map link (optional, e.g. Waze / Bing)" class="w-full p-3.5 border border-m3-outline rounded-2xl bg-m3-low text-m3-on focus:outline-none focus:border-m3-primary" />
+                    <label class="text-m3-variant block text-[10px] font-bold uppercase">Map Links (Optional — shown when location is clicked)</label>
+                    <input type="url" id="hp-gmaps-url" placeholder="Google Maps link (https://maps.google.com/...)" class="w-full p-3.5 border border-m3-outline rounded-2xl bg-m3-low text-m3-on font-medium focus:outline-none focus:border-m3-primary" />
+                    <input type="url" id="hp-amaps-url" placeholder="Apple Maps link (https://maps.apple.com/...)" class="w-full p-3.5 border border-m3-outline rounded-2xl bg-m3-low text-m3-on font-medium focus:outline-none focus:border-m3-primary" />
+                    <input type="url" id="hp-other-map-url" placeholder="Other map link (optional, e.g. Waze / Bing)" class="w-full p-3.5 border border-m3-outline rounded-2xl bg-m3-low text-m3-on font-medium focus:outline-none focus:border-m3-primary" />
                 </div>
                 <div class="space-y-2">
-                    <label class="text-m3-variant block text-[10px] uppercase">Poster Image File *</label>
+                    <label class="text-m3-variant block text-[10px] font-bold uppercase">Poster Image File *</label>
                     <label class="flex flex-col items-center justify-center border-2 border-dashed border-m3-outline hover:border-m3-on-surface-variant rounded-2xl p-6 cursor-pointer bg-m3-low transition-colors">
                         <span class="material-symbols-outlined text-3xl text-m3-variant mb-2">cloud_upload</span>
-                        <span id="hp-file-label" class="text-xs text-m3-variant text-center">Click to browse or drop poster image here</span>
+                        <span id="hp-file-label" class="text-xs font-medium text-m3-variant text-center">Click to browse or drop poster image here</span>
                         <input type="file" id="hp-file" accept="image/*" class="hidden" onchange="updateHomeFileLabel(this)" />
                     </label>
-                    <input type="url" id="hp-url" placeholder="Or paste web image link..." class="w-full p-3.5 border border-m3-outline rounded-2xl bg-m3-low text-m3-on focus:outline-none focus:border-m3-primary" />
+                    <input type="url" id="hp-url" placeholder="Or paste web image link..." class="w-full p-3.5 border border-m3-outline rounded-2xl bg-m3-low text-m3-on font-medium focus:outline-none focus:border-m3-primary" />
                 </div>
                 <div class="pt-2 flex gap-3">
-                    <button type="button" onclick="closeHomePosterModal()" class="w-1/3 py-3 border border-m3-outline rounded-full text-xs uppercase cursor-pointer hover:bg-m3-container text-m3-on transition-colors">Cancel</button>
-                    <button type="submit" id="hp-submit-btn" class="w-2/3 py-3 bg-m3-primary text-m3-onPrimary rounded-full font-medium uppercase tracking-wider cursor-pointer hover:opacity-90 transition-opacity">Save Exhibit</button>
+                    <button type="button" onclick="closeHomePosterModal()" class="w-1/3 py-3 border border-m3-outline rounded-full text-xs font-bold uppercase cursor-pointer hover:bg-m3-container text-m3-on transition-colors">Cancel</button>
+                    <button type="submit" id="hp-submit-btn" class="w-2/3 py-3 bg-m3-primary text-m3-onPrimary rounded-full font-bold uppercase tracking-wider cursor-pointer hover:opacity-90 transition-opacity">Save Exhibit</button>
                 </div>
             </form>
         </div>
@@ -621,40 +627,40 @@
     <div id="social-modal-overlay" class="fixed inset-0 z-50 bg-black/60 backdrop-blur-md hidden justify-center items-center p-4" onclick="closeSocialModal()">
         <div class="modal-animated max-w-md w-full bg-m3-surface p-6 sm:p-8 rounded-[28px] space-y-5 shadow-2xl border border-m3-outline" onclick="event.stopPropagation()">
             <div class="flex justify-between items-center border-b border-m3-outline pb-3.5">
-                <h3 class="text-xs font-mono uppercase tracking-widest text-m3-on">Add Social Media Record</h3>
+                <h3 class="text-xs font-bold uppercase tracking-widest text-m3-on">Add Social Media Record</h3>
                 <button onclick="closeSocialModal()" class="w-8 h-8 rounded-full hover:bg-m3-container text-m3-variant hover:text-m3-on flex items-center justify-center cursor-pointer transition-colors">
                     <span class="material-symbols-outlined text-[18px]">close</span>
                 </button>
             </div>
-            <form id="social-form" class="space-y-3.5 font-mono text-xs">
+            <form id="social-form" class="space-y-3.5 text-xs">
                 <div>
-                    <label class="text-m3-variant block mb-1.5 text-[10px] uppercase">Quick Presets</label>
+                    <label class="text-m3-variant block mb-1.5 text-[10px] font-bold uppercase">Quick Presets</label>
                     <div class="grid grid-cols-3 gap-2">
-                        <button type="button" onclick="applySocialPreset('Instagram', 'https://upload.wikimedia.org/wikipedia/commons/e/e7/Instagram_logo_2016.svg')" class="py-2.5 border border-m3-outline rounded-full text-center hover:bg-m3-container text-m3-on transition-colors cursor-pointer">Instagram</button>
-                        <button type="button" onclick="applySocialPreset('Facebook', 'https://upload.wikimedia.org/wikipedia/commons/b/b8/2021_Facebook_icon.svg')" class="py-2.5 border border-m3-outline rounded-full text-center hover:bg-m3-container text-m3-on transition-colors cursor-pointer">Facebook</button>
-                        <button type="button" onclick="applySocialPreset('WhatsApp', 'https://upload.wikimedia.org/wikipedia/commons/6/6b/WhatsApp.svg')" class="py-2.5 border border-m3-outline rounded-full text-center hover:bg-m3-container text-m3-on transition-colors cursor-pointer">WhatsApp</button>
+                        <button type="button" onclick="applySocialPreset('Instagram', 'https://upload.wikimedia.org/wikipedia/commons/e/e7/Instagram_logo_2016.svg')" class="py-2.5 border border-m3-outline rounded-full text-center font-semibold hover:bg-m3-container text-m3-on transition-colors cursor-pointer">Instagram</button>
+                        <button type="button" onclick="applySocialPreset('Facebook', 'https://upload.wikimedia.org/wikipedia/commons/b/b8/2021_Facebook_icon.svg')" class="py-2.5 border border-m3-outline rounded-full text-center font-semibold hover:bg-m3-container text-m3-on transition-colors cursor-pointer">Facebook</button>
+                        <button type="button" onclick="applySocialPreset('WhatsApp', 'https://upload.wikimedia.org/wikipedia/commons/6/6b/WhatsApp.svg')" class="py-2.5 border border-m3-outline rounded-full text-center font-semibold hover:bg-m3-container text-m3-on transition-colors cursor-pointer">WhatsApp</button>
                     </div>
                 </div>
                 <div>
-                    <label class="text-m3-variant block mb-1 text-[10px] uppercase">Platform Name *</label>
-                    <input type="text" id="social-name" required placeholder="Instagram" class="w-full p-3.5 border border-m3-outline rounded-2xl bg-m3-low text-m3-on focus:outline-none focus:border-m3-primary" />
+                    <label class="text-m3-variant block mb-1 text-[10px] font-bold uppercase">Platform Name *</label>
+                    <input type="text" id="social-name" required placeholder="Instagram" class="w-full p-3.5 border border-m3-outline rounded-2xl bg-m3-low text-m3-on font-medium focus:outline-none focus:border-m3-primary" />
                 </div>
                 <div>
-                    <label class="text-m3-variant block mb-1 text-[10px] uppercase">Profile URL *</label>
-                    <input type="url" id="social-link" required placeholder="https://instagram.com/..." class="w-full p-3.5 border border-m3-outline rounded-2xl bg-m3-low text-m3-on focus:outline-none focus:border-m3-primary" />
+                    <label class="text-m3-variant block mb-1 text-[10px] font-bold uppercase">Profile URL *</label>
+                    <input type="url" id="social-link" required placeholder="https://instagram.com/..." class="w-full p-3.5 border border-m3-outline rounded-2xl bg-m3-low text-m3-on font-medium focus:outline-none focus:border-m3-primary" />
                 </div>
                 <div>
-                    <label class="text-m3-variant block mb-1 text-[10px] uppercase">Username *</label>
-                    <input type="text" id="social-username" required placeholder="@handle" class="w-full p-3.5 border border-m3-outline rounded-2xl bg-m3-low text-m3-on focus:outline-none focus:border-m3-primary" />
+                    <label class="text-m3-variant block mb-1 text-[10px] font-bold uppercase">Username *</label>
+                    <input type="text" id="social-username" required placeholder="@handle" class="w-full p-3.5 border border-m3-outline rounded-2xl bg-m3-low text-m3-on font-medium focus:outline-none focus:border-m3-primary" />
                 </div>
                 <div>
-                    <label class="text-m3-variant block mb-1 text-[10px] uppercase">Logo Image File or URL *</label>
+                    <label class="text-m3-variant block mb-1 text-[10px] font-bold uppercase">Logo Image File or URL *</label>
                     <input type="file" id="social-file" accept="image/*" class="w-full p-2.5 border border-m3-outline rounded-2xl text-xs text-m3-variant bg-m3-low mb-2" onchange="updateSocialFileLabel(this)" />
-                    <input type="url" id="social-logo-url" placeholder="Or paste logo image link..." class="w-full p-3.5 border border-m3-outline rounded-2xl bg-m3-low text-m3-on focus:outline-none focus:border-m3-primary" />
+                    <input type="url" id="social-logo-url" placeholder="Or paste logo image link..." class="w-full p-3.5 border border-m3-outline rounded-2xl bg-m3-low text-m3-on font-medium focus:outline-none focus:border-m3-primary" />
                 </div>
                 <div class="pt-2 flex gap-3">
-                    <button type="button" onclick="closeSocialModal()" class="w-1/3 py-3 border border-m3-outline rounded-full text-xs uppercase cursor-pointer hover:bg-m3-container text-m3-on transition-colors">Cancel</button>
-                    <button type="submit" id="social-submit-btn" class="w-2/3 py-3 bg-m3-primary text-m3-onPrimary rounded-full font-medium uppercase tracking-wider cursor-pointer hover:opacity-90 transition-opacity">Publish</button>
+                    <button type="button" onclick="closeSocialModal()" class="w-1/3 py-3 border border-m3-outline rounded-full text-xs font-bold uppercase cursor-pointer hover:bg-m3-container text-m3-on transition-colors">Cancel</button>
+                    <button type="submit" id="social-submit-btn" class="w-2/3 py-3 bg-m3-primary text-m3-onPrimary rounded-full font-bold uppercase tracking-wider cursor-pointer hover:opacity-90 transition-opacity">Publish</button>
                 </div>
             </form>
         </div>
@@ -664,19 +670,19 @@
     <div id="artwork-modal-overlay" class="fixed inset-0 z-50 bg-black/60 backdrop-blur-md hidden justify-center items-center p-4" onclick="closeArtworkModal()">
         <div class="modal-animated max-w-lg w-full bg-m3-surface p-6 sm:p-8 rounded-[28px] space-y-5 shadow-2xl border border-m3-outline max-h-[90vh] overflow-y-auto" onclick="event.stopPropagation()">
             <div class="flex justify-between items-center border-b border-m3-outline pb-3.5">
-                <h3 class="text-xs font-mono uppercase tracking-widest text-m3-on">Add Artwork Record</h3>
+                <h3 class="text-xs font-bold uppercase tracking-widest text-m3-on">Add Artwork Record</h3>
                 <button onclick="closeArtworkModal()" class="w-8 h-8 rounded-full hover:bg-m3-container text-m3-variant hover:text-m3-on flex items-center justify-center cursor-pointer transition-colors">
                     <span class="material-symbols-outlined text-[18px]">close</span>
                 </button>
             </div>
-            <form id="artwork-form" class="grid grid-cols-1 md:grid-cols-2 gap-4 font-mono text-xs">
+            <form id="artwork-form" class="grid grid-cols-1 md:grid-cols-2 gap-4 text-xs">
                 <div class="md:col-span-2">
-                    <label class="text-m3-variant block mb-1 text-[10px] uppercase">Title *</label>
-                    <input type="text" id="art-title" required placeholder="Artwork Title" class="w-full p-3.5 border border-m3-outline rounded-2xl bg-m3-low text-m3-on focus:outline-none focus:border-m3-primary" />
+                    <label class="text-m3-variant block mb-1 text-[10px] font-bold uppercase">Title *</label>
+                    <input type="text" id="art-title" required placeholder="Artwork Title" class="w-full p-3.5 border border-m3-outline rounded-2xl bg-m3-low text-m3-on font-medium focus:outline-none focus:border-m3-primary" />
                 </div>
                 <div class="md:col-span-2">
-                    <label class="text-m3-variant block mb-1 text-[10px] uppercase">Medium / Category *</label>
-                    <select id="art-category" onchange="handleCategoryChange()" class="w-full p-3.5 border border-m3-outline rounded-2xl bg-m3-low text-m3-on focus:outline-none focus:border-m3-primary cursor-pointer">
+                    <label class="text-m3-variant block mb-1 text-[10px] font-bold uppercase">Medium / Category *</label>
+                    <select id="art-category" onchange="handleCategoryChange()" class="w-full p-3.5 border border-m3-outline rounded-2xl bg-m3-low text-m3-on font-medium focus:outline-none focus:border-m3-primary cursor-pointer">
                         <option value="Bronze" selected>Bronze</option>
                         <option value="Terracotta">Terracotta</option>
                         <option value="Painting">Painting</option>
@@ -687,47 +693,47 @@
                     </select>
                 </div>
                 <div id="custom-category-wrapper" class="md:col-span-2 hidden">
-                    <label class="text-m3-variant block mb-1 text-[10px] uppercase">Custom Medium / Category *</label>
-                    <input type="text" id="art-custom-medium" placeholder="Enter custom medium..." class="w-full p-3.5 border border-m3-outline rounded-2xl bg-m3-low text-m3-on focus:outline-none focus:border-m3-primary" />
+                    <label class="text-m3-variant block mb-1 text-[10px] font-bold uppercase">Custom Medium / Category *</label>
+                    <input type="text" id="art-custom-medium" placeholder="Enter custom medium..." class="w-full p-3.5 border border-m3-outline rounded-2xl bg-m3-low text-m3-on font-medium focus:outline-none focus:border-m3-primary" />
                 </div>
                 <div>
-                    <label class="text-m3-variant block mb-1 text-[10px] uppercase">Year</label>
-                    <input type="text" id="art-year" placeholder="1997" class="w-full p-3.5 border border-m3-outline rounded-2xl bg-m3-low text-m3-on focus:outline-none focus:border-m3-primary" />
+                    <label class="text-m3-variant block mb-1 text-[10px] font-bold uppercase">Year</label>
+                    <input type="text" id="art-year" placeholder="1997" class="w-full p-3.5 border border-m3-outline rounded-2xl bg-m3-low text-m3-on font-medium focus:outline-none focus:border-m3-primary" />
                 </div>
                 <div>
-                    <label class="text-m3-variant block mb-1 text-[10px] uppercase">Price <span id="art-price-req-label" class="normal-case opacity-75">(if available)</span></label>
-                    <input type="text" id="art-price" placeholder="e.g. $1,200" class="w-full p-3.5 border border-m3-outline rounded-2xl bg-m3-low text-m3-on focus:outline-none focus:border-m3-primary" />
+                    <label class="text-m3-variant block mb-1 text-[10px] font-bold uppercase">Price <span id="art-price-req-label" class="normal-case opacity-75">(if available)</span></label>
+                    <input type="text" id="art-price" placeholder="e.g. $1,200" class="w-full p-3.5 border border-m3-outline rounded-2xl bg-m3-low text-m3-on font-medium focus:outline-none focus:border-m3-primary" />
                 </div>
                 <div class="md:col-span-2">
-                    <label class="text-m3-variant block mb-1 text-[10px] uppercase">Dimensions</label>
-                    <input type="text" id="art-dimensions" placeholder="e.g. 24 x 36 in" class="w-full p-3.5 border border-m3-outline rounded-2xl bg-m3-low text-m3-on focus:outline-none focus:border-m3-primary" />
+                    <label class="text-m3-variant block mb-1 text-[10px] font-bold uppercase">Dimensions</label>
+                    <input type="text" id="art-dimensions" placeholder="e.g. 24 x 36 in" class="w-full p-3.5 border border-m3-outline rounded-2xl bg-m3-low text-m3-on font-medium focus:outline-none focus:border-m3-primary" />
                 </div>
 
                 <div class="md:col-span-2 flex items-center justify-between py-2.5 border-y border-m3-outline">
-                    <span class="text-m3-on font-medium select-none">Mark as Sold</span>
+                    <span class="text-m3-on font-semibold select-none">Mark as Sold</span>
                     <div class="relative inline-block w-11 h-6 align-middle select-none">
                         <input type="checkbox" name="toggle" id="art-sold" onchange="toggleSoldPriceRequirement(this.checked, 'art-price')" class="toggle-checkbox sr-only peer" />
-                        <label for="art-sold" class="toggle-label block w-11 h-6 rounded-full bg-m3-container border border-m3-outline cursor-pointer transition-colors relative after:content-[''] after:absolute after:top-0.5 after:left-0.5 after:bg-m3-on after:rounded-full after:h-4.5 after:w-4.5 after:transition-all peer-checked:bg-m3-primary peer-checked:after:translate-x-5 peer-checked:after:bg-m3-onPrimary"></label>
+                        <label for="art-sold" class="toggle-label block w-11 h-6 rounded-full bg-m3-container border border-m3-outline cursor-pointer transition-colors relative after:content-[''] after:absolute after:top-0.5 after:left-0.5 after:bg-m3-on after:rounded-full after:h-4 after:w-4 after:transition-all peer-checked:bg-m3-primary peer-checked:after:translate-x-5 peer-checked:after:bg-m3-onPrimary"></label>
                     </div>
                 </div>
 
                 <div class="md:col-span-2 space-y-2">
-                    <label class="text-m3-variant block text-[10px] uppercase">Image Files or URL (Multiple Allowed)</label>
+                    <label class="text-m3-variant block text-[10px] font-bold uppercase">Image Files or URL (Multiple Allowed)</label>
                     <label class="flex flex-col items-center justify-center border-2 border-dashed border-m3-outline hover:border-m3-on-surface-variant rounded-2xl p-6 cursor-pointer bg-m3-low transition-colors">
                         <span class="material-symbols-outlined text-3xl text-m3-variant mb-2">cloud_upload</span>
-                        <span id="file-upload-label" class="text-xs text-m3-variant text-center">Click to browse or drop image files here</span>
+                        <span id="file-upload-label" class="text-xs font-medium text-m3-variant text-center">Click to browse or drop image files here</span>
                         <input type="file" id="art-file" accept="image/*" multiple class="hidden" onchange="updateFilePreview(this)" />
                     </label>
                     <div id="art-file-preview" class="grid grid-cols-3 sm:grid-cols-4 gap-2 pt-2 hidden"></div>
-                    <input type="url" id="art-url" placeholder="Or paste single web image link..." class="w-full p-3.5 border border-m3-outline rounded-2xl bg-m3-low text-m3-on focus:outline-none focus:border-m3-primary" />
+                    <input type="url" id="art-url" placeholder="Or paste single web image link..." class="w-full p-3.5 border border-m3-outline rounded-2xl bg-m3-low text-m3-on font-medium focus:outline-none focus:border-m3-primary" />
                 </div>
                 <div class="md:col-span-2">
-                    <label class="text-m3-variant block mb-1 text-[10px] uppercase">Description</label>
-                    <textarea id="art-desc" rows="2" placeholder="Artwork details..." class="w-full p-3.5 border border-m3-outline rounded-2xl bg-m3-low text-m3-on focus:outline-none focus:border-m3-primary"></textarea>
+                    <label class="text-m3-variant block mb-1 text-[10px] font-bold uppercase">Description</label>
+                    <textarea id="art-desc" rows="2" placeholder="Artwork details..." class="w-full p-3.5 border border-m3-outline rounded-2xl bg-m3-low text-m3-on font-medium focus:outline-none focus:border-m3-primary"></textarea>
                 </div>
                 <div class="md:col-span-2 pt-2 flex gap-3">
-                    <button type="button" onclick="closeArtworkModal()" class="w-1/3 py-3 border border-m3-outline rounded-full text-xs uppercase cursor-pointer hover:bg-m3-container text-m3-on transition-colors">Cancel</button>
-                    <button type="submit" id="submit-btn" class="w-2/3 py-3 bg-m3-primary text-m3-onPrimary rounded-full font-medium uppercase tracking-wider cursor-pointer hover:opacity-90 transition-opacity">Publish Artwork</button>
+                    <button type="button" onclick="closeArtworkModal()" class="w-1/3 py-3 border border-m3-outline rounded-full text-xs font-bold uppercase cursor-pointer hover:bg-m3-container text-m3-on transition-colors">Cancel</button>
+                    <button type="submit" id="submit-btn" class="w-2/3 py-3 bg-m3-primary text-m3-onPrimary rounded-full font-bold uppercase tracking-wider cursor-pointer hover:opacity-90 transition-opacity">Publish Artwork</button>
                 </div>
             </form>
         </div>
@@ -737,20 +743,20 @@
     <div id="edit-modal" class="fixed inset-0 z-50 bg-black/60 backdrop-blur-md hidden justify-center items-center p-4" onclick="closeEditModal()">
         <div class="modal-animated max-w-lg w-full bg-m3-surface p-6 sm:p-8 rounded-[28px] space-y-5 shadow-2xl border border-m3-outline max-h-[90vh] overflow-y-auto" onclick="event.stopPropagation()">
             <div class="flex justify-between items-center border-b border-m3-outline pb-3.5">
-                <h3 class="text-xs font-mono uppercase tracking-widest text-m3-on">Edit Artwork Record</h3>
+                <h3 class="text-xs font-bold uppercase tracking-widest text-m3-on">Edit Artwork Record</h3>
                 <button onclick="closeEditModal()" class="w-8 h-8 rounded-full hover:bg-m3-container text-m3-variant hover:text-m3-on flex items-center justify-center cursor-pointer transition-colors">
                     <span class="material-symbols-outlined text-[18px]">close</span>
                 </button>
             </div>
-            <form id="edit-art-form" class="grid grid-cols-1 md:grid-cols-2 gap-4 font-mono text-xs">
+            <form id="edit-art-form" class="grid grid-cols-1 md:grid-cols-2 gap-4 text-xs">
                 <input type="hidden" id="edit-doc-id" />
                 <div class="md:col-span-2">
-                    <label class="text-m3-variant block mb-1 text-[10px] uppercase">Title</label>
-                    <input type="text" id="edit-title" required class="w-full p-3.5 border border-m3-outline rounded-2xl bg-m3-low text-m3-on focus:outline-none focus:border-m3-primary" />
+                    <label class="text-m3-variant block mb-1 text-[10px] font-bold uppercase">Title</label>
+                    <input type="text" id="edit-title" required class="w-full p-3.5 border border-m3-outline rounded-2xl bg-m3-low text-m3-on font-medium focus:outline-none focus:border-m3-primary" />
                 </div>
                 <div class="md:col-span-2">
-                    <label class="text-m3-variant block mb-1 text-[10px] uppercase">Medium / Category</label>
-                    <select id="edit-category" onchange="handleEditCategoryChange()" class="w-full p-3.5 border border-m3-outline rounded-2xl bg-m3-low text-m3-on focus:outline-none focus:border-m3-primary cursor-pointer">
+                    <label class="text-m3-variant block mb-1 text-[10px] font-bold uppercase">Medium / Category</label>
+                    <select id="edit-category" onchange="handleEditCategoryChange()" class="w-full p-3.5 border border-m3-outline rounded-2xl bg-m3-low text-m3-on font-medium focus:outline-none focus:border-m3-primary cursor-pointer">
                         <option value="Bronze">Bronze</option>
                         <option value="Terracotta">Terracotta</option>
                         <option value="Painting">Painting</option>
@@ -761,43 +767,43 @@
                     </select>
                 </div>
                 <div id="edit-custom-category-wrapper" class="md:col-span-2 hidden">
-                    <label class="text-m3-variant block mb-1 text-[10px] uppercase">Custom Medium / Category *</label>
-                    <input type="text" id="edit-custom-medium" placeholder="Enter custom medium..." class="w-full p-3.5 border border-m3-outline rounded-2xl bg-m3-low text-m3-on focus:outline-none focus:border-m3-primary" />
+                    <label class="text-m3-variant block mb-1 text-[10px] font-bold uppercase">Custom Medium / Category *</label>
+                    <input type="text" id="edit-custom-medium" placeholder="Enter custom medium..." class="w-full p-3.5 border border-m3-outline rounded-2xl bg-m3-low text-m3-on font-medium focus:outline-none focus:border-m3-primary" />
                 </div>
                 <div>
-                    <label class="text-m3-variant block mb-1 text-[10px] uppercase">Year</label>
-                    <input type="text" id="edit-year" class="w-full p-3.5 border border-m3-outline rounded-2xl bg-m3-low text-m3-on focus:outline-none focus:border-m3-primary" />
+                    <label class="text-m3-variant block mb-1 text-[10px] font-bold uppercase">Year</label>
+                    <input type="text" id="edit-year" class="w-full p-3.5 border border-m3-outline rounded-2xl bg-m3-low text-m3-on font-medium focus:outline-none focus:border-m3-primary" />
                 </div>
                 <div>
-                    <label class="text-m3-variant block mb-1 text-[10px] uppercase">Price</label>
-                    <input type="text" id="edit-price" class="w-full p-3.5 border border-m3-outline rounded-2xl bg-m3-low text-m3-on focus:outline-none focus:border-m3-primary" />
+                    <label class="text-m3-variant block mb-1 text-[10px] font-bold uppercase">Price</label>
+                    <input type="text" id="edit-price" class="w-full p-3.5 border border-m3-outline rounded-2xl bg-m3-low text-m3-on font-medium focus:outline-none focus:border-m3-primary" />
                 </div>
                 <div class="md:col-span-2">
-                    <label class="text-m3-variant block mb-1 text-[10px] uppercase">Dimensions</label>
-                    <input type="text" id="edit-dimensions" class="w-full p-3.5 border border-m3-outline rounded-2xl bg-m3-low text-m3-on focus:outline-none focus:border-m3-primary" />
+                    <label class="text-m3-variant block mb-1 text-[10px] font-bold uppercase">Dimensions</label>
+                    <input type="text" id="edit-dimensions" class="w-full p-3.5 border border-m3-outline rounded-2xl bg-m3-low text-m3-on font-medium focus:outline-none focus:border-m3-primary" />
                 </div>
 
                 <div class="md:col-span-2 flex items-center justify-between py-2.5 border-y border-m3-outline">
-                    <span class="text-m3-on font-medium select-none">Mark as Sold</span>
+                    <span class="text-m3-on font-semibold select-none">Mark as Sold</span>
                     <div class="relative inline-block w-11 h-6 align-middle select-none">
                         <input type="checkbox" name="toggle" id="edit-sold" onchange="toggleSoldPriceRequirement(this.checked, 'edit-price')" class="toggle-checkbox sr-only peer" />
-                        <label for="edit-sold" class="toggle-label block w-11 h-6 rounded-full bg-m3-container border border-m3-outline cursor-pointer transition-colors relative after:content-[''] after:absolute after:top-0.5 after:left-0.5 after:bg-m3-on after:rounded-full after:h-4.5 after:w-4.5 after:transition-all peer-checked:bg-m3-primary peer-checked:after:translate-x-5 peer-checked:after:bg-m3-onPrimary"></label>
+                        <label for="edit-sold" class="toggle-label block w-11 h-6 rounded-full bg-m3-container border border-m3-outline cursor-pointer transition-colors relative after:content-[''] after:absolute after:top-0.5 after:left-0.5 after:bg-m3-on after:rounded-full after:h-4 after:w-4 after:transition-all peer-checked:bg-m3-primary peer-checked:after:translate-x-5 peer-checked:after:bg-m3-onPrimary"></label>
                     </div>
                 </div>
 
                 <div class="md:col-span-2 space-y-2">
-                    <label class="text-m3-variant block text-[10px] uppercase">New Image Files or URL (Appends)</label>
+                    <label class="text-m3-variant block text-[10px] font-bold uppercase">New Image Files or URL (Appends)</label>
                     <input type="file" id="edit-file" accept="image/*" multiple class="w-full p-2.5 border border-m3-outline rounded-2xl text-xs text-m3-variant bg-m3-low" onchange="updateEditFilePreview(this)" />
                     <div id="edit-file-preview" class="grid grid-cols-3 sm:grid-cols-4 gap-2 pt-2 hidden"></div>
-                    <input type="url" id="edit-url" class="w-full p-3.5 border border-m3-outline rounded-2xl bg-m3-low text-m3-on focus:outline-none focus:border-m3-primary" />
+                    <input type="url" id="edit-url" placeholder="Or paste image URL to add..." class="w-full p-3.5 border border-m3-outline rounded-2xl bg-m3-low text-m3-on font-medium focus:outline-none focus:border-m3-primary" />
                 </div>
                 <div class="md:col-span-2">
-                    <label class="text-m3-variant block mb-1 text-[10px] uppercase">Description</label>
-                    <textarea id="edit-desc" rows="2" class="w-full p-3.5 border border-m3-outline rounded-2xl bg-m3-low text-m3-on focus:outline-none focus:border-m3-primary"></textarea>
+                    <label class="text-m3-variant block mb-1 text-[10px] font-bold uppercase">Description</label>
+                    <textarea id="edit-desc" rows="2" class="w-full p-3.5 border border-m3-outline rounded-2xl bg-m3-low text-m3-on font-medium focus:outline-none focus:border-m3-primary"></textarea>
                 </div>
                 <div class="md:col-span-2 pt-2 flex gap-3">
-                    <button type="button" onclick="closeEditModal()" class="w-1/3 py-3 border border-m3-outline rounded-full text-xs uppercase cursor-pointer hover:bg-m3-container text-m3-on transition-colors">Cancel</button>
-                    <button type="submit" id="save-edit-btn" class="w-2/3 py-3 bg-m3-primary text-m3-onPrimary rounded-full font-medium uppercase tracking-wider cursor-pointer hover:opacity-90 transition-opacity">Save Changes</button>
+                    <button type="button" onclick="closeEditModal()" class="w-1/3 py-3 border border-m3-outline rounded-full text-xs font-bold uppercase cursor-pointer hover:bg-m3-container text-m3-on transition-colors">Cancel</button>
+                    <button type="submit" id="save-edit-btn" class="w-2/3 py-3 bg-m3-primary text-m3-onPrimary rounded-full font-bold uppercase tracking-wider cursor-pointer hover:opacity-90 transition-opacity">Save Changes</button>
                 </div>
             </form>
         </div>
@@ -810,9 +816,9 @@
         </button>
 
         <div class="modal-animated max-w-2xl w-full bg-m3-surface p-6 sm:p-8 rounded-[28px] border border-m3-outline text-center space-y-5 shadow-2xl relative my-auto" onclick="event.stopPropagation()">
-            <div class="w-full h-72 sm:h-96 bg-black rounded-[20px] overflow-hidden flex items-center justify-center border border-m3-outline relative">
+            <div class="w-full h-72 sm:h-96 bg-m3-container rounded-[20px] overflow-hidden flex items-center justify-center border border-m3-outline relative">
                 <img id="modal-image" class="w-full h-full object-contain hidden" />
-                <span id="modal-placeholder" class="text-xs font-mono text-neutral-500">No Image</span>
+                <span id="modal-placeholder" class="text-xs font-semibold text-m3-variant">No Image</span>
 
                 <button id="modal-prev-btn" onclick="prevModalImage()" class="absolute left-3 w-10 h-10 rounded-full bg-black/65 text-white border border-white/15 hover:bg-black/90 transition-colors hidden z-20 flex items-center justify-center cursor-pointer">
                     <span class="material-symbols-outlined text-[20px]">chevron_left</span>
@@ -825,21 +831,21 @@
             <div id="modal-thumbnails" class="flex justify-center gap-2 overflow-x-auto py-1 hidden"></div>
 
             <div class="space-y-2">
-                <h3 id="modal-title" class="text-2xl font-medium text-m3-on tracking-tight"></h3>
-                <p id="modal-desc" class="text-xs sm:text-sm text-m3-variant max-w-lg mx-auto leading-relaxed"></p>
+                <h3 id="modal-title" class="text-2xl font-bold text-m3-on tracking-tight"></h3>
+                <p id="modal-desc" class="text-xs sm:text-sm text-m3-variant max-w-lg mx-auto leading-relaxed font-medium"></p>
             </div>
-            <div class="flex flex-wrap justify-center gap-2 pt-1 font-mono text-xs">
+            <div class="flex flex-wrap justify-center gap-2 pt-1 text-xs font-semibold">
                 <span id="modal-medium" class="px-3.5 py-1.5 bg-m3-container border border-m3-outline rounded-full text-m3-variant"></span>
                 <span id="modal-dimensions" class="px-3.5 py-1.5 bg-m3-container border border-m3-outline rounded-full text-m3-variant hidden"></span>
-                <span id="modal-price" class="px-3.5 py-1.5 bg-m3-primary text-m3-onPrimary rounded-full font-semibold hidden"></span>
+                <span id="modal-price" class="px-3.5 py-1.5 bg-m3-primary text-m3-onPrimary rounded-full font-bold hidden"></span>
             </div>
 
             <div class="pt-2 flex flex-wrap justify-center gap-3">
-                <button id="modal-buy-btn" onclick="requestToBuyCurrentArtwork()" class="px-7 py-3 bg-m3-primary text-m3-onPrimary font-medium rounded-full text-xs uppercase tracking-wider hover:opacity-90 active:scale-95 transition-all cursor-pointer shadow-sm flex items-center gap-2">
+                <button id="modal-buy-btn" onclick="requestToBuyCurrentArtwork()" class="px-7 py-3 bg-m3-primary text-m3-onPrimary font-bold rounded-full text-xs uppercase tracking-wider hover:opacity-90 active:scale-95 transition-all cursor-pointer shadow-sm flex items-center gap-2">
                     <span class="material-symbols-outlined text-[18px]">shopping_bag</span>
                     <span>Request to Buy</span>
                 </button>
-                <button onclick="closeArtModal()" class="px-7 py-3 rounded-full border border-m3-outline text-m3-on text-xs font-mono uppercase tracking-wider cursor-pointer hover:bg-m3-container transition-colors">
+                <button onclick="closeArtModal()" class="px-7 py-3 rounded-full border border-m3-outline text-m3-on text-xs font-bold uppercase tracking-wider cursor-pointer hover:bg-m3-container transition-colors">
                     Close
                 </button>
             </div>
@@ -851,14 +857,14 @@
         <div class="modal-animated max-w-xs w-full bg-m3-surface p-6 rounded-[32px] shadow-2xl border border-m3-outline relative flex flex-col items-center space-y-4" onclick="event.stopPropagation()">
             <div class="text-center space-y-1">
                 <span class="material-symbols-outlined text-m3-variant text-[22px]">lock</span>
-                <p class="text-[10px] font-mono uppercase tracking-[0.2em] text-m3-variant">Admin Access</p>
+                <p class="text-[10px] font-bold uppercase tracking-[0.2em] text-m3-variant">Admin Access</p>
             </div>
             <form id="login-form" class="w-full space-y-3 relative">
                 <div class="border border-m3-outline rounded-3xl p-3 bg-m3-low space-y-3 relative">
                     <!-- Slide Track -->
                     <div id="slide-track" class="relative w-full h-12 bg-m3-container rounded-full flex items-center px-1 overflow-hidden select-none border border-m3-outline">
                         <div id="slide-fill" class="absolute left-0 top-0 bottom-0 bg-m3-on/10 rounded-full transition-all duration-75 pointer-events-none" style="width: 0px;"></div>
-                        <div class="absolute inset-x-0 text-center font-mono text-[10px] uppercase text-m3-variant pointer-events-none tracking-widest">
+                        <div class="absolute inset-x-0 text-center font-bold text-[10px] uppercase text-m3-variant pointer-events-none tracking-widest">
                             Slide to enter &rarr;
                         </div>
                         <div id="slide-handle" class="absolute left-1 w-10 h-10 rounded-full bg-m3-primary text-m3-onPrimary flex items-center justify-center shadow-md cursor-grab active:cursor-grabbing transition-transform duration-75 hover:scale-105 z-10">
@@ -868,16 +874,16 @@
 
                     <!-- Email Input -->
                     <div class="w-full bg-m3-surface rounded-full border border-m3-outline px-4 py-2.5 flex items-center justify-center">
-                        <input type="email" id="login-email" required placeholder="Admin email" autocomplete="username" class="w-full bg-transparent text-m3-on font-mono text-xs focus:outline-none text-center placeholder-m3-variant" />
+                        <input type="email" id="login-email" required placeholder="Admin email" autocomplete="username" class="w-full bg-transparent text-m3-on font-medium text-xs focus:outline-none text-center placeholder-m3-variant" />
                     </div>
 
                     <!-- Passcode Input -->
                     <div class="w-full bg-m3-surface rounded-full border border-m3-outline px-4 py-2.5 flex items-center justify-center">
-                        <input type="password" id="login-password" required placeholder="Enter passcode" autocomplete="current-password" class="w-full bg-transparent text-m3-on font-mono text-xs focus:outline-none text-center placeholder-m3-variant" />
+                        <input type="password" id="login-password" required placeholder="Enter passcode" autocomplete="current-password" class="w-full bg-transparent text-m3-on font-medium text-xs focus:outline-none text-center placeholder-m3-variant" />
                     </div>
                 </div>
 
-                <div id="auth-error" class="text-m3-on bg-m3-container border border-m3-outline rounded-full py-1.5 px-3 text-[11px] font-mono text-center hidden">
+                <div id="auth-error" class="text-m3-on bg-m3-container border border-m3-outline rounded-full py-1.5 px-3 text-[11px] font-semibold text-center hidden">
                     Incorrect credentials
                 </div>
             </form>
@@ -890,10 +896,10 @@
             <div class="w-11 h-11 rounded-full bg-m3-container border border-m3-outline mx-auto flex items-center justify-center text-m3-on">
                 <span class="material-symbols-outlined text-[20px]">help</span>
             </div>
-            <p id="confirm-modal-message" class="text-sm text-m3-on font-medium leading-relaxed"></p>
+            <p id="confirm-modal-message" class="text-sm text-m3-on font-semibold leading-relaxed"></p>
             <div class="flex gap-3">
-                <button type="button" onclick="resolveConfirmModal(false)" class="flex-1 py-2.5 rounded-full border border-m3-outline text-xs uppercase font-mono text-m3-on hover:bg-m3-container cursor-pointer transition-colors">Cancel</button>
-                <button type="button" onclick="resolveConfirmModal(true)" class="flex-1 py-2.5 rounded-full bg-m3-primary text-m3-onPrimary text-xs uppercase font-mono font-semibold hover:opacity-90 cursor-pointer transition-opacity">Delete</button>
+                <button type="button" onclick="resolveConfirmModal(false)" class="flex-1 py-2.5 rounded-full border border-m3-outline text-xs uppercase font-bold text-m3-on hover:bg-m3-container cursor-pointer transition-colors">Cancel</button>
+                <button type="button" onclick="resolveConfirmModal(true)" class="flex-1 py-2.5 rounded-full bg-m3-primary text-m3-onPrimary text-xs uppercase font-bold hover:opacity-90 cursor-pointer transition-opacity">Delete</button>
             </div>
         </div>
     </div>
@@ -967,7 +973,14 @@
             confirmCallback = null;
         };
 
-        // Accordion Toggles
+        // Dropdown Guard (keeps only the clicked dropdown open)
+        function closeAllDropdowns(exceptMenu = null) {
+            document.querySelectorAll('[data-dropdown-menu]').forEach(menu => {
+                if (menu !== exceptMenu) menu.classList.add('hidden');
+            });
+        }
+
+        // Independent Accordion Toggles
         function bindAccordion(btnId, wrapperId, chevronId) {
             document.getElementById(btnId)?.addEventListener('click', () => {
                 const wrapper = document.getElementById(wrapperId);
@@ -978,11 +991,9 @@
                 if (chevron) chevron.style.transform = isHidden ? 'rotate(180deg)' : 'rotate(0deg)';
             });
         }
+        bindAccordion('gallery-toggle-btn', 'admin-gallery-wrapper', 'gallery-chevron');
         bindAccordion('history-toggle-btn', 'admin-history-wrapper', 'history-chevron');
         bindAccordion('socials-toggle-btn', 'admin-socials-wrapper', 'socials-chevron');
-
-        // EmailJS Initialization
-        emailjs.init({ publicKey: "Qb2pm-_bzZaTba2GX" });
 
         // Firebase Initialization (sourabh-website)
         const firebaseConfig = {
@@ -995,18 +1006,12 @@
             measurementId: "G-YTL4J05F6M"
         };
 
-        let app;
-        let db;
-        let auth;
-        let analytics = null;
-
+        let app, db, auth, analytics = null;
         try {
             app = initializeApp(firebaseConfig);
             db = getFirestore(app);
             auth = getAuth(app);
-            if (typeof window !== "undefined") {
-                analytics = getAnalytics(app);
-            }
+            if (typeof window !== "undefined") analytics = getAnalytics(app);
         } catch (err) {
             console.error("Firebase initialization failed:", err);
         }
@@ -1027,9 +1032,10 @@
         let selectedArtworkForPurchase = null;
         let isModalOpen = false;
 
-        // Global Escape Key Handler for All Modals
+        // Global Escape Key Handler
         document.addEventListener('keydown', (e) => {
             if (e.key === 'Escape') {
+                closeAllDropdowns();
                 closeArtModal();
                 closeAuthModal();
                 closeArtworkModal();
@@ -1050,10 +1056,11 @@
             document.getElementById('nav-admin-btn')?.classList.remove('hidden');
             const dotBtn = document.getElementById('admin-login-dot');
             if (dotBtn) {
-                dotBtn.classList.add('bg-m3-primary', 'border-m3-primary', 'admin-active-dot');
+                dotBtn.classList.add('admin-active-dot');
                 dotBtn.classList.remove('bg-m3-container');
             }
             renderGroupedGallery();
+            renderAdminGalleryList();
         }
 
         function disableAdminState() {
@@ -1061,10 +1068,11 @@
             document.getElementById('nav-admin-btn')?.classList.add('hidden');
             const dotBtn = document.getElementById('admin-login-dot');
             if (dotBtn) {
-                dotBtn.classList.remove('bg-m3-primary', 'border-m3-primary', 'admin-active-dot');
+                dotBtn.classList.remove('admin-active-dot');
                 dotBtn.classList.add('bg-m3-container');
             }
             renderGroupedGallery();
+            renderAdminGalleryList();
         }
 
         // Real Firebase Auth Session Check
@@ -1093,6 +1101,7 @@
         };
 
         window.switchTab = function(viewName) {
+            closeAllDropdowns();
             if (viewName === 'admin' && !isAuthenticated) {
                 openModalById('auth-modal');
                 return;
@@ -1116,7 +1125,6 @@
             window.scrollTo({ top: 0, behavior: 'instant' });
         };
 
-        // Consistent Modal Helpers
         function openModalById(id) {
             const el = document.getElementById(id);
             if (!el) return;
@@ -1176,15 +1184,13 @@
 
         window.handleCategoryChange = function() {
             const selectVal = document.getElementById('art-category').value;
-            const customWrapper = document.getElementById('custom-category-wrapper');
-            customWrapper.classList.toggle('hidden', selectVal !== 'other');
+            document.getElementById('custom-category-wrapper').classList.toggle('hidden', selectVal !== 'other');
             document.getElementById('art-custom-medium').required = (selectVal === 'other');
         };
 
         window.handleEditCategoryChange = function() {
             const selectVal = document.getElementById('edit-category').value;
-            const customWrapper = document.getElementById('edit-custom-category-wrapper');
-            customWrapper.classList.toggle('hidden', selectVal !== 'other');
+            document.getElementById('edit-custom-category-wrapper').classList.toggle('hidden', selectVal !== 'other');
             document.getElementById('edit-custom-medium').required = (selectVal === 'other');
         };
 
@@ -1250,11 +1256,10 @@
             else dim.classList.add('hidden');
 
             const price = document.getElementById('modal-price');
-            if (art.price) { price.innerText = art.price; price.classList.remove('hidden'); }
-            else price.classList.add('hidden');
+            if (art.price && !art.isSold) { price.innerText = art.price; price.classList.remove('hidden'); }
+            else { price.innerText = ''; price.classList.add('hidden'); }
 
-            const buyBtn = document.getElementById('modal-buy-btn');
-            buyBtn.classList.toggle('hidden', !!art.isSold);
+            document.getElementById('modal-buy-btn').classList.toggle('hidden', !!art.isSold);
 
             const rawImages = (art.imageUrls && Array.isArray(art.imageUrls) && art.imageUrls.length > 0)
                 ? art.imageUrls
@@ -1332,34 +1337,30 @@
         window.requestToBuyCurrentArtwork = function() {
             if (!selectedArtworkForPurchase) return;
             const artTitle = selectedArtworkForPurchase.title || 'Untitled';
-            const artPrice = selectedArtworkForPurchase.price || '';
+            const artPrice = selectedArtworkForPurchase.isSold ? '' : (selectedArtworkForPurchase.price || '');
             closeArtModal();
             switchTab('contact');
             document.getElementById('contact-subject').value = `Purchase Inquiry: ${artTitle}`;
-            document.getElementById('contact-message').value = `Hi!, I would Like to buy ${artTitle} worth ${artPrice}. hope to get you reply soon!`;
+            document.getElementById('contact-message').value = `Hi, I would like to inquire about purchasing ${artTitle}${artPrice ? ' (' + artPrice + ')' : ''}.`;
             document.getElementById('contact-user-name').focus();
         };
 
         // Live Gallery Search
         window.handleGallerySearch = function(value) {
             gallerySearchQuery = (value || '').trim().toLowerCase();
-            const clearBtn = document.getElementById('clear-search-btn');
-            if (clearBtn) clearBtn.classList.toggle('hidden', gallerySearchQuery.length === 0);
+            document.getElementById('clear-search-btn')?.classList.toggle('hidden', gallerySearchQuery.length === 0);
             renderGroupedGallery();
         };
 
         window.clearGallerySearch = function() {
             const input = document.getElementById('gallery-search-input');
-            if (input) {
-                input.value = '';
-                input.focus();
-            }
+            if (input) { input.value = ''; input.focus(); }
             gallerySearchQuery = '';
             document.getElementById('clear-search-btn')?.classList.add('hidden');
             renderGroupedGallery();
         };
 
-        // Custom Sort Dropdown & Direction Labels
+        // Custom Sort Dropdown
         function updateSortOrderLabel() {
             const labelEl = document.getElementById('sort-order-label');
             if (!labelEl) return;
@@ -1370,29 +1371,28 @@
             }
         }
 
-        window.toggleCustomSortMenu = function() {
+        window.toggleCustomSortMenu = (e) => {
+            e?.stopPropagation();
             const menu = document.getElementById('sort-menu-options');
-            menu?.classList.toggle('hidden');
+            if (!menu) return;
+            const willOpen = menu.classList.contains('hidden');
+            closeAllDropdowns(willOpen ? menu : null);
+            menu.classList.toggle('hidden', !willOpen);
         };
 
         window.selectCustomSort = function(key, label) {
             document.getElementById('selected-sort-label').innerText = label;
-            document.getElementById('sort-menu-options')?.classList.add('hidden');
-            changeGallerySortKey(key);
-        };
-
-        document.addEventListener('click', (e) => {
-            const dropdown = document.getElementById('custom-sort-dropdown');
-            if (dropdown && !dropdown.contains(e.target)) {
-                document.getElementById('sort-menu-options')?.classList.add('hidden');
-            }
-        });
-
-        window.changeGallerySortKey = function(key) {
+            closeAllDropdowns();
             gallerySortKey = key;
             updateSortOrderLabel();
             renderGroupedGallery();
         };
+
+        document.addEventListener('click', (e) => {
+            if (!e.target.closest('[data-dropdown]')) {
+                closeAllDropdowns();
+            }
+        });
 
         window.toggleSortOrder = function() {
             isSortAscending = !isSortAscending;
@@ -1423,34 +1423,34 @@
             const safeId = escapeHtml(art.id || '');
 
             const imageCountBadge = (art.imageUrls && art.imageUrls.length > 1)
-                ? `<span class="absolute bottom-3 left-3 px-2.5 py-1 rounded-full bg-black/75 text-[10px] font-mono text-white flex items-center gap-1 z-10"><span class="material-symbols-outlined text-[14px]">photo_library</span> ${Number(art.imageUrls.length)}</span>`
+                ? `<span class="absolute bottom-3 left-3 px-2.5 py-1 rounded-full bg-black/75 text-[10px] font-bold text-white flex items-center gap-1 z-10"><span class="material-symbols-outlined text-[14px]">photo_library</span> ${Number(art.imageUrls.length)}</span>`
                 : '';
             const soldBadge = art.isSold
-                ? `<span class="absolute top-3 left-3 px-3 py-1 rounded-full bg-black/80 text-white border border-white/20 text-[10px] font-mono uppercase tracking-widest z-10 pointer-events-none">Sold</span>`
+                ? `<span class="absolute top-3 left-3 px-3 py-1 rounded-full bg-m3-primary text-m3-onPrimary text-[10px] font-bold uppercase tracking-widest z-10 pointer-events-none">Sold</span>`
                 : '';
 
             card.innerHTML = `
-                <div class="w-full h-52 bg-black rounded-[18px] overflow-hidden flex items-center justify-center relative border border-m3-outline">
-                    ${previewImg ? `<img src="${previewImg}" alt="${safeTitle}" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" />` : `<span class="text-xs font-mono text-neutral-500">No Image</span>`}
+                <div class="w-full h-52 bg-m3-container rounded-[18px] overflow-hidden flex items-center justify-center relative border border-m3-outline">
+                    ${previewImg ? `<img src="${previewImg}" alt="${safeTitle}" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" />` : `<span class="text-xs font-semibold text-m3-variant">No Image</span>`}
                     ${soldBadge}
                     ${imageCountBadge}
                     ${isAuthenticated ? `
                         <div class="absolute top-3 right-3 flex gap-1.5 z-20" onclick="event.stopPropagation()">
-                            <button onclick="toggleSoldStatus('${safeId}', ${!art.isSold})" title="${art.isSold ? 'Mark Available' : 'Mark Sold'}" class="w-8 h-8 rounded-full bg-black/80 text-white hover:bg-black flex items-center justify-center transition-colors cursor-pointer"><span class="material-symbols-outlined text-[16px]">check_circle</span></button>
-                            <button onclick="openEditModal('${safeId}')" title="Edit" class="w-8 h-8 rounded-full bg-black/80 text-white hover:bg-black flex items-center justify-center transition-colors cursor-pointer"><span class="material-symbols-outlined text-[16px]">edit</span></button>
-                            <button onclick="deleteArtRecord('${safeId}')" title="Delete" class="w-8 h-8 rounded-full bg-black/80 text-white hover:bg-black flex items-center justify-center transition-colors cursor-pointer"><span class="material-symbols-outlined text-[16px]">delete</span></button>
+                            <button onclick="toggleSoldStatus('${safeId}', ${!art.isSold})" title="${art.isSold ? 'Mark Available' : 'Mark Sold'}" class="w-8 h-8 rounded-full bg-m3-surface/90 text-m3-on border border-m3-outline hover:bg-m3-primary hover:text-m3-onPrimary flex items-center justify-center transition-colors cursor-pointer"><span class="material-symbols-outlined text-[16px]">check_circle</span></button>
+                            <button onclick="openEditModal('${safeId}')" title="Edit" class="w-8 h-8 rounded-full bg-m3-surface/90 text-m3-on border border-m3-outline hover:bg-m3-primary hover:text-m3-onPrimary flex items-center justify-center transition-colors cursor-pointer"><span class="material-symbols-outlined text-[16px]">edit</span></button>
+                            <button onclick="deleteArtRecord('${safeId}')" title="Delete" class="w-8 h-8 rounded-full bg-m3-surface/90 text-m3-on border border-m3-outline hover:bg-m3-primary hover:text-m3-onPrimary flex items-center justify-center transition-colors cursor-pointer"><span class="material-symbols-outlined text-[16px]">delete</span></button>
                         </div>
                     ` : ''}
                 </div>
                 <div>
                     <div class="flex justify-between items-start gap-2">
-                        <h4 class="font-medium text-base text-m3-on leading-snug">${safeTitle}</h4>
-                        <span class="text-xs font-mono text-m3-variant shrink-0">${safeYear}</span>
+                        <h4 class="font-bold text-base text-m3-on leading-snug">${safeTitle}</h4>
+                        <span class="text-xs font-semibold text-m3-variant shrink-0">${safeYear}</span>
                     </div>
-                    <p class="text-xs text-m3-variant mt-0.5">${safeMedium}</p>
-                    <div class="flex flex-wrap items-center gap-2 mt-3 font-mono text-[11px]">
+                    <p class="text-xs font-medium text-m3-variant mt-0.5">${safeMedium}</p>
+                    <div class="flex flex-wrap items-center gap-2 mt-3 text-[11px] font-semibold">
                         ${art.dimensions ? `<span class="text-m3-variant bg-m3-container border border-m3-outline px-2.5 py-1 rounded-full">${safeDimensions}</span>` : ''}
-                        ${art.price ? `<span class="text-m3-on font-semibold bg-m3-container border border-m3-outline px-2.5 py-1 rounded-full">${safePrice}</span>` : ''}
+                        ${(art.price && !art.isSold) ? `<span class="text-m3-on font-bold bg-m3-container border border-m3-outline px-2.5 py-1 rounded-full">${safePrice}</span>` : ''}
                     </div>
                 </div>`;
             return card;
@@ -1464,30 +1464,27 @@
             const filteredArtworks = artworksList.filter(art => {
                 if (!gallerySearchQuery) return true;
                 const haystack = [
-                    art.title,
-                    art.medium,
-                    art.year,
-                    art.dimensions,
-                    art.price,
-                    art.desc
+                    art.title, art.medium, art.year, art.dimensions,
+                    art.isSold ? '' : art.price, art.desc
                 ].map(v => (v || '').toString().toLowerCase()).join(' ');
                 return haystack.includes(gallerySearchQuery);
             });
 
             if (filteredArtworks.length === 0) {
-                container.innerHTML = `<div class="m3-card py-20 text-center text-m3-variant font-mono text-xs">No collection items match your search.</div>`;
+                const msg = gallerySearchQuery
+                    ? 'No collection items match your search.'
+                    : 'No artworks added to the collection yet.';
+                container.innerHTML = `<div class="m3-card py-20 text-center text-m3-variant font-semibold text-sm">${msg}</div>`;
                 return;
             }
 
             if (gallerySortKey === 'price') {
                 const sortedByPrice = [...filteredArtworks].sort((a, b) => {
-                    const priceA = parsePriceNumber(a.price);
-                    const priceB = parsePriceNumber(b.price);
-
+                    const priceA = a.isSold ? null : parsePriceNumber(a.price);
+                    const priceB = b.isSold ? null : parsePriceNumber(b.price);
                     if (priceA === null && priceB === null) return 0;
                     if (priceA === null) return 1;
                     if (priceB === null) return -1;
-
                     return isSortAscending ? priceA - priceB : priceB - priceA;
                 });
 
@@ -1495,8 +1492,8 @@
                 section.className = "space-y-4";
                 section.innerHTML = `
                     <div class="flex items-center gap-3 border-b border-m3-outline pb-2.5">
-                        <h3 class="text-xl font-medium uppercase tracking-wider text-m3-on">Price: </h3>
-                        <span class="text-xs font-mono text-m3-variant">(${sortedByPrice.length} ${sortedByPrice.length === 1 ? 'item' : 'items'})</span>
+                        <h3 class="text-xl font-bold uppercase tracking-wider text-m3-on">Price</h3>
+                        <span class="text-xs font-semibold text-m3-variant">(${sortedByPrice.length} ${sortedByPrice.length === 1 ? 'item' : 'items'})</span>
                     </div>
                     <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6"></div>
                 `;
@@ -1515,7 +1512,6 @@
                 } else {
                     groupVal = (art[gallerySortKey] || 'Other').toString().trim() || 'Other';
                 }
-
                 if (!groups[groupVal]) groups[groupVal] = [];
                 groups[groupVal].push(art);
             });
@@ -1544,14 +1540,48 @@
                 section.className = "space-y-4";
                 section.innerHTML = `
                     <div class="flex items-center gap-3 border-b border-m3-outline pb-2.5">
-                        <h3 class="text-xl font-medium uppercase tracking-wider text-m3-on">${escapeHtml(key)}</h3>
-                        <span class="text-xs font-mono text-m3-variant">(${groups[key].length} ${groups[key].length === 1 ? 'item' : 'items'})</span>
+                        <h3 class="text-xl font-bold uppercase tracking-wider text-m3-on">${escapeHtml(key)}</h3>
+                        <span class="text-xs font-semibold text-m3-variant">(${groups[key].length} ${groups[key].length === 1 ? 'item' : 'items'})</span>
                     </div>
                     <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6"></div>
                 `;
                 const grid = section.querySelector('.grid');
                 groups[key].forEach(art => grid.appendChild(createArtworkCard(art)));
                 container.appendChild(section);
+            });
+        }
+
+        function renderAdminGalleryList() {
+            const listEl = document.getElementById('admin-gallery-list');
+            if (!listEl) return;
+            if (artworksList.length === 0) {
+                listEl.innerHTML = `<div class="text-m3-variant text-xs font-semibold py-2">No artworks added yet.</div>`;
+                return;
+            }
+            listEl.innerHTML = '';
+            artworksList.forEach(art => {
+                const safeId = escapeHtml(art.id || '');
+                const rawPreview = (art.imageUrls && art.imageUrls.length > 0) ? art.imageUrls[0] : art.imageUrl;
+                const previewImg = safeUrl(rawPreview, true);
+                const row = document.createElement('div');
+                row.className = "flex items-center justify-between gap-3 p-3 border border-m3-outline rounded-2xl bg-m3-low";
+                row.innerHTML = `
+                    <div class="flex items-center gap-3 min-w-0">
+                        <div class="w-11 h-11 rounded-xl overflow-hidden bg-m3-container border border-m3-outline shrink-0 flex items-center justify-center">
+                            ${previewImg ? `<img src="${previewImg}" class="w-full h-full object-cover" />` : `<span class="material-symbols-outlined text-m3-variant text-[18px]">image</span>`}
+                        </div>
+                        <div class="min-w-0">
+                            <div class="font-bold text-m3-on truncate">${escapeHtml(art.title || 'Untitled')}</div>
+                            <div class="text-[11px] font-medium text-m3-variant truncate">${escapeHtml(art.medium || 'Artwork')}${art.year ? ' • ' + escapeHtml(art.year) : ''}${art.isSold ? ' • SOLD' : ''}</div>
+                        </div>
+                    </div>
+                    <div class="flex items-center gap-1.5 shrink-0">
+                        <button onclick="toggleSoldStatus('${safeId}', ${!art.isSold})" class="px-3 py-1.5 rounded-full border border-m3-outline text-[10px] font-bold uppercase cursor-pointer transition-colors ${art.isSold ? 'bg-m3-primary text-m3-onPrimary border-m3-primary' : 'bg-m3-surface text-m3-on hover:bg-m3-container'}">${art.isSold ? 'Sold' : 'Mark Sold'}</button>
+                        <button onclick="openEditModal('${safeId}')" class="w-8 h-8 rounded-full border border-m3-outline bg-m3-surface hover:bg-m3-container text-m3-on flex items-center justify-center cursor-pointer transition-colors" title="Edit / Rename / Add Images"><span class="material-symbols-outlined text-[16px]">edit</span></button>
+                        <button onclick="deleteArtRecord('${safeId}')" class="w-8 h-8 rounded-full border border-m3-outline bg-m3-surface hover:bg-m3-container text-m3-variant hover:text-m3-on flex items-center justify-center cursor-pointer transition-colors" title="Delete"><span class="material-symbols-outlined text-[16px]">delete</span></button>
+                    </div>
+                `;
+                listEl.appendChild(row);
             });
         }
 
@@ -1581,30 +1611,21 @@
 
             function setRingProgress(progress) {
                 const clamped = Math.max(0, Math.min(1, progress));
-                const offset = RING_CIRCUMFERENCE * (1 - clamped);
-                ringCircle.style.strokeDashoffset = offset.toFixed(3);
+                ringCircle.style.strokeDashoffset = (RING_CIRCUMFERENCE * (1 - clamped)).toFixed(3);
             }
 
             function stopHoldTimer(resetRing = true) {
-                if (holdRafId !== null) {
-                    cancelAnimationFrame(holdRafId);
-                    holdRafId = null;
-                }
+                if (holdRafId !== null) { cancelAnimationFrame(holdRafId); holdRafId = null; }
                 holdStartTime = null;
                 dotBtn.classList.remove('is-holding');
                 if (resetRing) setRingProgress(0);
             }
 
             function tickHold(now) {
-                if (isAuthenticated || !isPointerDown || !isSpaceDown) {
-                    stopHoldTimer(true);
-                    return;
-                }
+                if (isAuthenticated || !isPointerDown || !isSpaceDown) { stopHoldTimer(true); return; }
                 if (holdStartTime === null) holdStartTime = now;
                 const elapsed = now - holdStartTime;
-                const progress = elapsed / HOLD_DURATION_MS;
-                setRingProgress(progress);
-
+                setRingProgress(elapsed / HOLD_DURATION_MS);
                 if (elapsed >= HOLD_DURATION_MS) {
                     holdCompleted = true;
                     suppressNextClick = true;
@@ -1617,10 +1638,7 @@
             }
 
             function syncHoldState() {
-                if (isAuthenticated) {
-                    stopHoldTimer(true);
-                    return;
-                }
+                if (isAuthenticated) { stopHoldTimer(true); return; }
                 if (isPointerDown && isSpaceDown && holdRafId === null && !holdCompleted) {
                     holdStartTime = performance.now();
                     dotBtn.classList.add('is-holding');
@@ -1672,18 +1690,12 @@
                 if (e.code !== 'Space' && e.key !== ' ') return;
                 if (isEditableTarget(e.target)) return;
                 if (isPointerDown) e.preventDefault();
-                if (!isSpaceDown) {
-                    isSpaceDown = true;
-                    syncHoldState();
-                }
+                if (!isSpaceDown) { isSpaceDown = true; syncHoldState(); }
             });
 
             window.addEventListener('keyup', (e) => {
                 if (e.code !== 'Space' && e.key !== ' ') return;
-                if (isSpaceDown) {
-                    isSpaceDown = false;
-                    syncHoldState();
-                }
+                if (isSpaceDown) { isSpaceDown = false; syncHoldState(); }
             });
 
             window.addEventListener('blur', () => {
@@ -1695,12 +1707,13 @@
             });
         })();
 
-        // Firestore Listeners (Public content only — no admin_users password listener)
+        // Firestore Listeners
         if (db) {
             try {
                 onSnapshot(query(collection(db, "artworks"), orderBy("createdAt", "desc")), (snapshot) => {
                     artworksList = snapshot.docs.map(d => ({ id: d.id, ...d.data() }));
                     renderGroupedGallery();
+                    renderAdminGalleryList();
                 }, (error) => console.error("Artworks snapshot error:", error));
 
                 onSnapshot(collection(db, "social_links"), (snapshot) => {
@@ -1741,8 +1754,8 @@
                 container.innerHTML = `
                     <div class="m3-card p-14 text-center space-y-3">
                         <span class="material-symbols-outlined text-4xl text-m3-variant">image</span>
-                        <h3 class="text-lg font-medium text-m3-on">No active exhibit posted yet.</h3>
-                        <p class="text-xs text-m3-variant max-w-sm mx-auto">Log in as admin to configure the home exhibit poster, dates, and location.</p>
+                        <h3 class="text-lg font-bold text-m3-on">No active exhibit posted yet.</h3>
+                        <p class="text-xs font-medium text-m3-variant max-w-sm mx-auto">Log in as admin to configure the home exhibit poster, dates, and location.</p>
                     </div>`;
                 return;
             }
@@ -1779,7 +1792,7 @@
                    </span>`;
 
             const mapPanelHtml = hasMaps
-                ? `<div id="home-map-options" class="hidden flex-wrap justify-center gap-2 pt-2 font-mono text-xs">
+                ? `<div id="home-map-options" class="hidden flex-wrap justify-center gap-2 pt-2 text-xs font-semibold">
                         ${mapLinks.map(m => `
                             <a href="${escapeHtml(m.url)}" target="_blank" rel="noopener noreferrer" class="px-4 py-2 rounded-full border border-m3-outline bg-m3-low hover:bg-m3-primary hover:text-m3-onPrimary text-m3-on transition-colors flex items-center gap-1.5">
                                 <span class="material-symbols-outlined text-[15px]">${m.icon}</span>
@@ -1791,13 +1804,13 @@
 
             container.innerHTML = `
                 <div class="m3-card p-5 sm:p-8 space-y-6 max-w-2xl mx-auto text-center">
-                    <div class="w-full bg-black rounded-[20px] overflow-hidden flex items-center justify-center border border-m3-outline p-3 sm:p-4">
-                        ${posterSrc ? `<img src="${posterSrc}" alt="${safeName || 'Exhibit Poster'}" class="max-h-[70vh] w-auto h-auto min-h-[260px] object-contain rounded-xl" />` : `<span class="text-xs font-mono text-neutral-500 py-12">No Poster Image</span>`}
+                    <div class="w-full bg-m3-container rounded-[20px] overflow-hidden flex items-center justify-center border border-m3-outline p-3 sm:p-4">
+                        ${posterSrc ? `<img src="${posterSrc}" alt="${safeName || 'Exhibit Poster'}" class="max-h-[70vh] w-auto h-auto min-h-[260px] object-contain rounded-xl" />` : `<span class="text-xs font-semibold text-m3-variant py-12">No Poster Image</span>`}
                     </div>
                     <div class="space-y-3">
-                        <h3 class="text-2xl sm:text-3xl font-light text-m3-on tracking-tight">${safeName}</h3>
-                        <div class="flex flex-wrap justify-center gap-2.5 pt-1 font-mono text-xs">
-                            <span class="px-4 py-1.5 border rounded-full font-medium ${dateClass}">${safeStart} &mdash; ${safeEnd} ${isExpired ? '(Ended)' : ''}</span>
+                        <h3 class="text-2xl sm:text-3xl font-bold text-m3-on tracking-tight">${safeName}</h3>
+                        <div class="flex flex-wrap justify-center gap-2.5 pt-1 text-xs font-semibold">
+                            <span class="px-4 py-1.5 border rounded-full ${dateClass}">${safeStart} &mdash; ${safeEnd} ${isExpired ? '(Ended)' : ''}</span>
                             ${locationHtml}
                         </div>
                         ${mapPanelHtml}
@@ -1811,7 +1824,7 @@
             container.innerHTML = '';
 
             if (historyList.length === 0) {
-                container.innerHTML = `<div class="m3-card p-10 text-center text-m3-variant font-mono text-xs">No history items added yet.</div>`;
+                container.innerHTML = `<div class="m3-card p-10 text-center text-m3-variant font-semibold text-sm">No history items added yet.</div>`;
                 return;
             }
 
@@ -1825,18 +1838,15 @@
             Object.keys(categories).forEach(cat => {
                 const catBlock = document.createElement('div');
                 catBlock.className = "m3-card p-6 sm:p-8 space-y-4";
-                catBlock.innerHTML = `<h3 class="text-[11px] font-mono uppercase tracking-[0.2em] text-m3-variant border-b border-m3-outline pb-3">${escapeHtml(cat)}</h3><ul class="text-m3-on/90 space-y-3"></ul>`;
+                catBlock.innerHTML = `<h3 class="text-xs font-bold uppercase tracking-[0.16em] text-m3-variant border-b border-m3-outline pb-3">${escapeHtml(cat)}</h3><ul class="text-m3-on/90 font-medium space-y-3"></ul>`;
                 const ul = catBlock.querySelector('ul');
-
                 categories[cat].sort((a, b) => (b.year || '').localeCompare(a.year || ''));
-
                 categories[cat].forEach(h => {
                     const li = document.createElement('li');
                     li.className = "flex items-start gap-3";
-                    li.innerHTML = `<span class="w-1.5 h-1.5 rounded-full bg-m3-primary mt-2 shrink-0"></span><span class="leading-relaxed"><strong class="text-m3-on font-semibold font-mono text-xs mr-1.5">${escapeHtml(h.year)}:</strong> ${escapeHtml(h.desc)}</span>`;
+                    li.innerHTML = `<span class="w-1.5 h-1.5 rounded-full bg-m3-primary mt-2 shrink-0"></span><span class="leading-relaxed"><strong class="text-m3-on font-bold text-xs mr-1.5">${escapeHtml(h.year)}:</strong> ${escapeHtml(h.desc)}</span>`;
                     ul.appendChild(li);
                 });
-
                 container.appendChild(catBlock);
             });
         }
@@ -1845,7 +1855,7 @@
             const container = document.getElementById('contact-socials-list');
             if (!container) return;
             if (socialLinksList.length === 0) {
-                container.innerHTML = `<span class="text-xs text-m3-variant font-mono">No socials added yet.</span>`;
+                container.innerHTML = `<span class="text-xs text-m3-variant font-semibold">No socials added yet.</span>`;
                 return;
             }
             container.innerHTML = '';
@@ -1859,7 +1869,7 @@
                     <a href="${escapeHtml(href)}" target="_blank" rel="noopener noreferrer" class="flex items-center justify-center w-11 h-11 rounded-2xl bg-m3-low border border-m3-outline hover:bg-m3-container hover:scale-105 transition-all">
                         ${logo ? `<img src="${logo}" alt="${escapeHtml(soc.name)}" class="w-5 h-5 object-contain rounded grayscale group-hover:grayscale-0 transition-all" />` : `<span class="material-symbols-outlined text-[18px] text-m3-on">link</span>`}
                     </a>
-                    <div class="absolute left-1/2 -translate-x-1/2 bottom-full mb-2 hidden group-hover:flex flex-col bg-m3-primary text-m3-onPrimary text-[10px] font-mono p-2.5 rounded-xl shadow-xl whitespace-nowrap z-30 pointer-events-none">
+                    <div class="absolute left-1/2 -translate-x-1/2 bottom-full mb-2 hidden group-hover:flex flex-col bg-m3-primary text-m3-onPrimary text-[10px] font-semibold p-2.5 rounded-xl shadow-xl whitespace-nowrap z-30 pointer-events-none">
                         <span class="font-bold">${escapeHtml(soc.name)}</span>
                         <span class="opacity-80">${escapeHtml(soc.username)}</span>
                     </div>
@@ -1871,10 +1881,10 @@
         function renderAdminSocialsList() {
             const listEl = document.getElementById('admin-socials-list');
             if (!listEl) return;
-            listEl.innerHTML = socialLinksList.length === 0 ? `<div class="text-m3-variant text-[11px]">No records.</div>` : '';
+            listEl.innerHTML = socialLinksList.length === 0 ? `<div class="text-m3-variant text-xs font-semibold">No records.</div>` : '';
             socialLinksList.forEach(s => {
                 const item = document.createElement('div');
-                item.className = "flex justify-between items-center p-3 border border-m3-outline rounded-2xl bg-m3-low text-xs text-m3-on";
+                item.className = "flex justify-between items-center p-3 border border-m3-outline rounded-2xl bg-m3-low text-xs font-semibold text-m3-on";
                 item.innerHTML = `<span class="truncate pr-2">${escapeHtml(s.name)} (${escapeHtml(s.username)})</span> <button onclick="deleteSocial('${escapeHtml(s.id)}')" class="w-6 h-6 rounded-full hover:bg-m3-high flex items-center justify-center text-m3-variant hover:text-m3-on cursor-pointer shrink-0">&times;</button>`;
                 listEl.appendChild(item);
             });
@@ -1883,10 +1893,10 @@
         function renderAdminHistoryList() {
             const listEl = document.getElementById('admin-history-list');
             if (!listEl) return;
-            listEl.innerHTML = historyList.length === 0 ? `<div class="text-m3-variant text-[11px]">No records.</div>` : '';
+            listEl.innerHTML = historyList.length === 0 ? `<div class="text-m3-variant text-xs font-semibold">No records.</div>` : '';
             historyList.forEach(h => {
                 const item = document.createElement('div');
-                item.className = "flex justify-between items-center p-3 border border-m3-outline rounded-2xl bg-m3-low text-xs text-m3-on";
+                item.className = "flex justify-between items-center p-3 border border-m3-outline rounded-2xl bg-m3-low text-xs font-semibold text-m3-on";
                 item.innerHTML = `<span class="truncate pr-2">[${escapeHtml(h.category)}] ${escapeHtml(h.year)}</span> <button onclick="deleteHistory('${escapeHtml(h.id)}')" class="w-6 h-6 rounded-full hover:bg-m3-high flex items-center justify-center text-m3-variant hover:text-m3-on cursor-pointer shrink-0">&times;</button>`;
                 listEl.appendChild(item);
             });
@@ -1917,7 +1927,7 @@
             document.getElementById('edit-price').value = art.price || '';
             document.getElementById('edit-sold').checked = !!art.isSold;
             document.getElementById('edit-desc').value = art.desc || '';
-            document.getElementById('edit-url').value = art.imageUrl || '';
+            document.getElementById('edit-url').value = '';
             openModalById('edit-modal');
         };
 
@@ -1930,14 +1940,11 @@
         window.deleteSocial = (id) => showConfirmModal("Delete this social network link?", async () => await deleteDoc(doc(db, "social_links", id)));
         window.deleteHistory = (id) => showConfirmModal("Delete this history entry?", async () => await deleteDoc(doc(db, "history_records", id)));
 
-        // Magnetic Auto-Snap Slide-to-Enter Auth Logic (Firebase Auth)
+        // Magnetic Auto-Snap Slide-to-Enter Auth Logic
         const slideTrack = document.getElementById('slide-track');
         const slideHandle = document.getElementById('slide-handle');
         const slideFill = document.getElementById('slide-fill');
-        let isDragging = false;
-        let startX = 0;
-        let currentTranslate = 0;
-        let isAutoTriggered = false;
+        let isDragging = false, startX = 0, currentTranslate = 0, isAutoTriggered = false;
 
         async function handleLoginAction() {
             const email = document.getElementById('login-email').value.trim();
@@ -2173,26 +2180,34 @@
             closeEditModal();
         });
 
+        // Mailto Contact Form Handler (with CC + clear fields)
         document.getElementById('contact-form').addEventListener('submit', function(e) {
             e.preventDefault();
-            const btn = document.getElementById('contact-submit-btn');
             const statusMsg = document.getElementById('contact-status');
-            btn.disabled = true;
-            btn.innerText = "Sending Message...";
+            const name = document.getElementById('contact-user-name').value.trim();
+            const subjectInput = document.getElementById('contact-subject').value.trim();
+            const message = document.getElementById('contact-message').value.trim();
 
-            emailjs.sendForm('Sourabh_mazumdar', 'Sm_web', this)
-                .then(() => {
-                    statusMsg.innerText = "Message sent successfully!";
-                    statusMsg.classList.remove('hidden');
-                    document.getElementById('contact-form').reset();
-                }, (error) => {
-                    statusMsg.innerText = "Failed to send message: " + (error.text || "Check EmailJS credentials");
-                    statusMsg.classList.remove('hidden');
-                })
-                .finally(() => {
-                    btn.disabled = false;
-                    btn.innerText = "Send Message";
-                });
+            if (!message) {
+                statusMsg.innerText = 'Please enter a message before opening your mail app.';
+                statusMsg.classList.remove('hidden');
+                return;
+            }
+
+            const recipient = 'Sourabh.111066@gmail.com';
+            const cc = ['sourabh.mzmdr@gmail.com', 'beluga.billi12@gmail.com'].join(',');
+            const subject = encodeURIComponent(subjectInput || (name ? `Inquiry from ${name}` : 'Website Inquiry'));
+            const bodyLines = [
+                message,
+                name ? `\n— ${name}` : ''
+            ].join('');
+            const body = encodeURIComponent(bodyLines);
+
+            window.location.href = `mailto:${recipient}?cc=${encodeURIComponent(cc)}&subject=${subject}&body=${body}`;
+
+            this.reset();
+            statusMsg.innerText = `Opening your mail app to ${recipient} (CC: sourabh.mzmdr@gmail.com, beluga.billi12@gmail.com).`;
+            statusMsg.classList.remove('hidden');
         });
     </script>
 </body>
